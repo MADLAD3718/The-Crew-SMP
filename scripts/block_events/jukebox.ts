@@ -48,6 +48,8 @@ world.afterEvents.playerInteractWithBlock.subscribe(event => {
     const stringLocation = Vec3.toString(location);
     const recordPlayer = block.getComponent(BlockComponentTypes.RecordPlayer);
     const sound = RecordSounds[RecordMap[stringLocation] ?? "none"];
+    if (!sound) return;
+
     if (recordPlayer?.isPlaying())
         dimension.playSound(sound, block.center());
     else {
