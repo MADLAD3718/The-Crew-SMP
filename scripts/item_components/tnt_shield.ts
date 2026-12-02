@@ -16,7 +16,7 @@ world.beforeEvents.entityHurt.subscribe(event => {
     const hdirection = Vec3.normalize(Vec3.from(direction.x, 0, direction.z));
     if (Vec3.dot(hdirection, hview) > -0.5 || !hurtEntity.isSneaking) return;
 
-    event.cancel = isUsingTNTShield(event.hurtEntity);
+    if (isUsingTNTShield(event.hurtEntity)) event.cancel = true;
 }, {
     allowedDamageCauses: [
         EntityDamageCause.entityAttack,
