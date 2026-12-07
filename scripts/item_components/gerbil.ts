@@ -7,7 +7,7 @@ const PickupTimes: Record<string, number> = {};
 
 world.afterEvents.playerInteractWithEntity.subscribe(event => {
     const { player, target, itemStack } = event;
-    if (!target.isValid || !player.isValid || !itemStack ||
+    if (!target.isValid || !player.isValid || itemStack ||
         !target.matches({ type: "tcsmp:gerbil" }) ||
         target.getComponent(EntityComponentTypes.IsBaby)) return;
 
@@ -31,14 +31,14 @@ world.afterEvents.playerInteractWithEntity.subscribe(event => {
 
 const gerbilComponent: ItemCustomComponent = {
     onUseOn(event) {
-        const { source, itemStack, faceLocation, block, blockFace } = event;
+        const { source, itemStack, faceLocation, block } = event;
         if (!source.isValid || !(source instanceof Player)) return;
 
         const lastPickedUpTime = PickupTimes[source.id] ?? 0;
         if (system.currentTick - lastPickedUpTime < PICKUP_DELAY) return;
 
-        const offset = Vec3.saturate(Vec3.fromDirection(blockFace));
-        const target = Vec3.add(block, faceLocation, offset);
+        const offset = Vec3.sub(Vec3.One, faceLocation);
+        const target = Vec3.add(block, offset);
         const gerbil = source.dimension.spawnEntity("tcsmp:gerbil", target);
 
         gerbil.nameTag = itemStack.nameTag ?? "§G§E§R§B§I§L";
