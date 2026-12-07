@@ -20,13 +20,11 @@ world.beforeEvents.playerInteractWithBlock.subscribe(event => {
     if (!recordPlayer.isPlaying()) {
         if (!event.itemStack) return;
 
-        const recordSound = RecordSounds[event.itemStack.typeId];
-        if (!recordSound) return;
-
         RecordMap[Vec3.toString(location)] = event.itemStack.typeId;
 
         // Actionbar message recreation in place until https://mojira.dev/BDS-23085 is fixed.
-        if (world.getDynamicProperty("servermode")) {
+        const recordSound = RecordSounds[event.itemStack.typeId];
+        if (recordSound && world.getDynamicProperty("servermode")) {
             const descKey = recordSound.replace('.', '_');
 
             system.run(() => {
