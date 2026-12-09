@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Plachetnica Jungle
 item.tcsmp:acacia_sailboat.name=Plachetnica Acacia
 item.tcsmp:dark_oak_sailboat.name=Plachetnica z tmavého dubu
 item.tcsmp:mangrove_sailboat.name=Mangrovová plachetnica
+item.tcsmp:poplar_sailboat.name=Topoľová plachetnica
 item.tcsmp:cherry_sailboat.name=Čerešňová plachetnica
 item.tcsmp:pale_oak_sailboat.name=Svetlá dubová plachetnica
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Stlačte :_input_key.jump: pre výstup z 
 action.hint.exit.tcsmp:acacia_sailboat=Stlačte :_input_key.jump: pre výstup z plachetnice
 action.hint.exit.tcsmp:dark_oak_sailboat=Stlačte :_input_key.jump: pre výstup z plachetnice
 action.hint.exit.tcsmp:mangrove_sailboat=Stlačte :_input_key.jump: pre výstup z plachetnice
+action.hint.exit.tcsmp:poplar_sailboat=Stlačte :_input_key.jump: pre výstup z plachetnice
 action.hint.exit.tcsmp:cherry_sailboat=Stlačte :_input_key.jump: pre výstup z plachetnice
 action.hint.exit.tcsmp:pale_oak_sailboat=Stlačte :_input_key.jump: pre výstup z plachetnice
 
@@ -208,7 +210,7 @@ info.waystone.invalid="%s" nie je platný názov waystone
 info.waystone.preexists.global=Waystone "%s" už existuje
 info.waystone.preexists.private=Private Waystone "%s" už existuje
 
-info.return_scroll.no_waystones=Nemáte žiadne dostupné cestné kamene, na ktoré by ste sa mohli vrátiť
+info.return_scroll.no_waystones=Nemáte žiadne dostupné prechodové kamene, na ktoré by ste sa mohli vrátiť
 
 itemGroup.tcsmp:waystones=Cestné kamene
 itemGroup.tcsmp:spell_scrolls=Spell Scrolls

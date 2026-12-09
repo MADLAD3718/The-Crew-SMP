@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Barca a vela nella giungla
 item.tcsmp:acacia_sailboat.name=Barca a vela in acacia
 item.tcsmp:dark_oak_sailboat.name=Barca a vela in rovere scuro
 item.tcsmp:mangrove_sailboat.name=Barca a vela di mangrovie
+item.tcsmp:poplar_sailboat.name=Barca a vela in pioppo
 item.tcsmp:cherry_sailboat.name=Barca a vela in ciliegio
 item.tcsmp:pale_oak_sailboat.name=Barca a vela in rovere pallido
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Premi :_input_key.jump: per uscire dalla 
 action.hint.exit.tcsmp:acacia_sailboat=Premi :_input_key.jump: per uscire dalla barca a vela
 action.hint.exit.tcsmp:dark_oak_sailboat=Premi :_input_key.jump: per uscire dalla barca a vela
 action.hint.exit.tcsmp:mangrove_sailboat=Premi :_input_key.jump: per uscire dalla barca a vela
+action.hint.exit.tcsmp:poplar_sailboat=Premi :_input_key.jump: per uscire dalla barca a vela
 action.hint.exit.tcsmp:cherry_sailboat=Premi :_input_key.jump: per uscire dalla barca a vela
 action.hint.exit.tcsmp:pale_oak_sailboat=Premi :_input_key.jump: per uscire dalla barca a vela
 

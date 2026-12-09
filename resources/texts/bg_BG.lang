@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Платноходка от джунглата
 item.tcsmp:acacia_sailboat.name=Акациева платноходка
 item.tcsmp:dark_oak_sailboat.name=Платноходка от тъмен дъб
 item.tcsmp:mangrove_sailboat.name=Мангрова платноходка
+item.tcsmp:poplar_sailboat.name=Платноходка Топола
 item.tcsmp:cherry_sailboat.name=Черешова платноходка
 item.tcsmp:pale_oak_sailboat.name=Платноходка от светъл дъб
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Натиснете :_input_key.jump:, з�
 action.hint.exit.tcsmp:acacia_sailboat=Натиснете :_input_key.jump:, за да излезете от платноходката
 action.hint.exit.tcsmp:dark_oak_sailboat=Натиснете :_input_key.jump:, за да излезете от платноходката
 action.hint.exit.tcsmp:mangrove_sailboat=Натиснете :_input_key.jump:, за да излезете от платноходката
+action.hint.exit.tcsmp:poplar_sailboat=Натиснете :_input_key.jump:, за да излезете от платноходката
 action.hint.exit.tcsmp:cherry_sailboat=Натиснете :_input_key.jump:, за да излезете от платноходката
 action.hint.exit.tcsmp:pale_oak_sailboat=Натиснете :_input_key.jump:, за да излезете от платноходката
 
@@ -198,7 +200,7 @@ form.setup.waystone.private=Частен Waystone
 form.setup.waystone.name=Име на Waystone:
 form.setup.waystone.submit=Изпратете
 
-form.edit.waystone.title=Редактиране на Waystone
+form.edit.waystone.title=Редактирайте Waystone
 
 form.interact.waystone.title=Waystone Network
 form.interact.waystone.private=Собственик: %s

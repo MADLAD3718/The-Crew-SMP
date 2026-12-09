@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Jungle sejlbåd
 item.tcsmp:acacia_sailboat.name=Acacia sejlbåd
 item.tcsmp:dark_oak_sailboat.name=Mørk Eg Sejlbåd
 item.tcsmp:mangrove_sailboat.name=Mangrove sejlbåd
+item.tcsmp:poplar_sailboat.name=Poplar sejlbåd
 item.tcsmp:cherry_sailboat.name=Cherry sejlbåd
 item.tcsmp:pale_oak_sailboat.name=Bleg eg sejlbåd
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Tryk på :_input_key.jump: for at forlade
 action.hint.exit.tcsmp:acacia_sailboat=Tryk på :_input_key.jump: for at forlade sejlbåden
 action.hint.exit.tcsmp:dark_oak_sailboat=Tryk på :_input_key.jump: for at forlade sejlbåden
 action.hint.exit.tcsmp:mangrove_sailboat=Tryk på :_input_key.jump: for at forlade sejlbåden
+action.hint.exit.tcsmp:poplar_sailboat=Tryk på :_input_key.jump: for at forlade sejlbåden
 action.hint.exit.tcsmp:cherry_sailboat=Tryk på :_input_key.jump: for at forlade sejlbåden
 action.hint.exit.tcsmp:pale_oak_sailboat=Tryk på :_input_key.jump: for at forlade sejlbåden
 

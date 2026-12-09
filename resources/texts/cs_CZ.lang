@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Plachetnice Jungle
 item.tcsmp:acacia_sailboat.name=Akátová plachetnice
 item.tcsmp:dark_oak_sailboat.name=Tmavý dub plachetnice
 item.tcsmp:mangrove_sailboat.name=Mangrovová plachetnice
+item.tcsmp:poplar_sailboat.name=Topolová plachetnice
 item.tcsmp:cherry_sailboat.name=Cherry Plachetnice
 item.tcsmp:pale_oak_sailboat.name=Plachetnice z světlého dubu
 
@@ -82,7 +83,7 @@ item.record_obama.desc=George Vide - Obama
 item.record_straight_facts.desc=George Vide - Přímá fakta
 
 item.spawn_egg.entity.tcsmp:gerbil.name=Potěr pískomilů
-item.spawn_egg.entity.tcsmp:unicorn.name=Potěr jednorožce
+item.spawn_egg.entity.tcsmp:unicorn.name=Výtěr jednorožce
 item.spawn_egg.entity.tcsmp:seal.name=Tulení potěrové vejce
 item.spawn_egg.entity.tcsmp:barnacle.name=Barnacle Spawn Egg
 item.spawn_egg.entity.tcsmp:faded_skeleton.name=Vybledlé vejce kostry
@@ -110,7 +111,7 @@ entity.tcsmp:gerbil.name=pískomil
 entity.tcsmp:unicorn.name=Jednorožec
 entity.tcsmp:seal.name=Těsnění
 entity.tcsmp:barnacle.name=Barnacle
-entity.tcsmp:lightning_bottle.name=Láhev blesku
+entity.tcsmp:lightning_bottle.name=Láhev o' Lightning
 entity.tcsmp:tempered_warp_crystal.name=Temperovaný warp krystal
 entity.tcsmp:faded_zombie.name=Vybledlý zombie
 entity.tcsmp:faded_skeleton.name=Vybledlá kostra
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Stisknutím :_input_key.jump: opustíte p
 action.hint.exit.tcsmp:acacia_sailboat=Stisknutím :_input_key.jump: opustíte plachetnici
 action.hint.exit.tcsmp:dark_oak_sailboat=Stisknutím :_input_key.jump: opustíte plachetnici
 action.hint.exit.tcsmp:mangrove_sailboat=Stisknutím :_input_key.jump: opustíte plachetnici
+action.hint.exit.tcsmp:poplar_sailboat=Stisknutím :_input_key.jump: opustíte plachetnici
 action.hint.exit.tcsmp:cherry_sailboat=Stisknutím :_input_key.jump: opustíte plachetnici
 action.hint.exit.tcsmp:pale_oak_sailboat=Stisknutím :_input_key.jump: opustíte plachetnici
 

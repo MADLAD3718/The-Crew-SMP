@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Viidakon purjevene
 item.tcsmp:acacia_sailboat.name=Acacia-purjevene
 item.tcsmp:dark_oak_sailboat.name=Dark Oak Sailboat
 item.tcsmp:mangrove_sailboat.name=Mangrove-purjevene
+item.tcsmp:poplar_sailboat.name=Poppelipurjevene
 item.tcsmp:cherry_sailboat.name=Kirsikkapurjevene
 item.tcsmp:pale_oak_sailboat.name=Vaalean tammisen purjevene
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Paina :_input_key.jump: poistuaksesi purj
 action.hint.exit.tcsmp:acacia_sailboat=Paina :_input_key.jump: poistuaksesi purjeveneestä
 action.hint.exit.tcsmp:dark_oak_sailboat=Paina :_input_key.jump: poistuaksesi purjeveneestä
 action.hint.exit.tcsmp:mangrove_sailboat=Paina :_input_key.jump: poistuaksesi purjeveneestä
+action.hint.exit.tcsmp:poplar_sailboat=Paina :_input_key.jump: poistuaksesi purjeveneestä
 action.hint.exit.tcsmp:cherry_sailboat=Paina :_input_key.jump: poistuaksesi purjeveneestä
 action.hint.exit.tcsmp:pale_oak_sailboat=Paina :_input_key.jump: poistuaksesi purjeveneestä
 
@@ -143,7 +145,7 @@ action.setup.faction_invite.cancel=Peruuta
 
 action.join.faction.fail=Olet jo ryhmässä!
 action.join.faction.invalid=%s ei ole enää olemassa!
-action.join.faction.title=Ryhmän kutsu
+action.join.faction.title=Ryhmäkutsu
 action.join.faction.accept=Liity §%s%s§r:iin
 action.join.faction.reject=Hylkää
 
@@ -200,7 +202,7 @@ form.setup.waystone.submit=Lähetä
 
 form.edit.waystone.title=Muokkaa Waystonea
 
-form.interact.waystone.title=Waystone Network
+form.interact.waystone.title=Waystone verkko
 form.interact.waystone.private=Omistaja: %s
 form.interact.waystone.global=Maailmanlaajuinen
 

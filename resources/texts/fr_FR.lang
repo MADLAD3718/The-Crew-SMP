@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Voilier de la jungle
 item.tcsmp:acacia_sailboat.name=Voilier Acacia
 item.tcsmp:dark_oak_sailboat.name=Voilier en chêne foncé
 item.tcsmp:mangrove_sailboat.name=Voilier Mangrove
+item.tcsmp:poplar_sailboat.name=Voilier en peuplier
 item.tcsmp:cherry_sailboat.name=Voilier Cerise
 item.tcsmp:pale_oak_sailboat.name=Voilier en chêne pâle
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Appuyez sur :_input_key.jump : pour sorti
 action.hint.exit.tcsmp:acacia_sailboat=Appuyez sur :_input_key.jump : pour sortir du voilier
 action.hint.exit.tcsmp:dark_oak_sailboat=Appuyez sur :_input_key.jump : pour sortir du voilier
 action.hint.exit.tcsmp:mangrove_sailboat=Appuyez sur :_input_key.jump : pour sortir du voilier
+action.hint.exit.tcsmp:poplar_sailboat=Appuyez sur :_input_key.jump : pour sortir du voilier
 action.hint.exit.tcsmp:cherry_sailboat=Appuyez sur :_input_key.jump : pour sortir du voilier
 action.hint.exit.tcsmp:pale_oak_sailboat=Appuyez sur :_input_key.jump : pour sortir du voilier
 

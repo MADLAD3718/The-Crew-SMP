@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Veleiro na selva
 item.tcsmp:acacia_sailboat.name=Veleiro de acácia
 item.tcsmp:dark_oak_sailboat.name=Veleiro Carvalho Escuro
 item.tcsmp:mangrove_sailboat.name=Veleiro de mangue
+item.tcsmp:poplar_sailboat.name=Veleiro de álamo
 item.tcsmp:cherry_sailboat.name=Veleiro Cereja
 item.tcsmp:pale_oak_sailboat.name=Veleiro de carvalho claro
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Pressione :_input_key.jump: para sair do 
 action.hint.exit.tcsmp:acacia_sailboat=Pressione :_input_key.jump: para sair do veleiro
 action.hint.exit.tcsmp:dark_oak_sailboat=Pressione :_input_key.jump: para sair do veleiro
 action.hint.exit.tcsmp:mangrove_sailboat=Pressione :_input_key.jump: para sair do veleiro
+action.hint.exit.tcsmp:poplar_sailboat=Pressione :_input_key.jump: para sair do veleiro
 action.hint.exit.tcsmp:cherry_sailboat=Pressione :_input_key.jump: para sair do veleiro
 action.hint.exit.tcsmp:pale_oak_sailboat=Pressione :_input_key.jump: para sair do veleiro
 
@@ -205,7 +207,7 @@ form.interact.waystone.private=Proprietário: %s
 form.interact.waystone.global=Globais
 
 info.waystone.invalid="%s" não é um nome de waystone válido
-info.waystone.preexists.global=A pedra de passagem "%s" já existe
+info.waystone.preexists.global=A pedra de referência "%s" já existe
 info.waystone.preexists.private=A Waystone Privada "%s" já existe
 
 info.return_scroll.no_waystones=Você não tem pedras de passagem disponíveis para retornar

@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=ジャングルヨット
 item.tcsmp:acacia_sailboat.name=アカシアヨット
 item.tcsmp:dark_oak_sailboat.name=ダークオークのヨット
 item.tcsmp:mangrove_sailboat.name=マングローブヨット
+item.tcsmp:poplar_sailboat.name=ポプラヨット
 item.tcsmp:cherry_sailboat.name=チェリーヨット
 item.tcsmp:pale_oak_sailboat.name=ペールオークのヨット
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=:_input_key.jump: を押してヨット�
 action.hint.exit.tcsmp:acacia_sailboat=:_input_key.jump: を押してヨットから降ります
 action.hint.exit.tcsmp:dark_oak_sailboat=:_input_key.jump: を押してヨットから降ります
 action.hint.exit.tcsmp:mangrove_sailboat=:_input_key.jump: を押してヨットから降ります
+action.hint.exit.tcsmp:poplar_sailboat=:_input_key.jump: を押してヨットから降ります
 action.hint.exit.tcsmp:cherry_sailboat=:_input_key.jump: を押してヨットから降ります
 action.hint.exit.tcsmp:pale_oak_sailboat=:_input_key.jump: を押してヨットから降ります
 
@@ -150,7 +152,7 @@ action.join.faction.reject=拒否する
 action.create.faction.title=派閥の作成
 action.create.faction.name=派閥名
 action.create.faction.name_placeholder=最大16文字...
-action.create.faction.submit=作成する
+action.create.faction.submit=作成
 action.create.faction.success=ファクション§%s%s§r が正常に作成されました!
 action.create.faction.fail=ファクション「§%s%s§r」は無効です。ファクションの作成に失敗しました
 

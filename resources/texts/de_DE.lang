@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Dschungel-Segelboot
 item.tcsmp:acacia_sailboat.name=Akaziensegelboot
 item.tcsmp:dark_oak_sailboat.name=Segelboot aus dunkler Eiche
 item.tcsmp:mangrove_sailboat.name=Mangroven-Segelboot
+item.tcsmp:poplar_sailboat.name=Pappel-Segelboot
 item.tcsmp:cherry_sailboat.name=Kirschsegelboot
 item.tcsmp:pale_oak_sailboat.name=Segelboot aus heller Eiche
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Drücken Sie :_input_key.jump:, um das Se
 action.hint.exit.tcsmp:acacia_sailboat=Drücken Sie :_input_key.jump:, um das Segelboot zu verlassen
 action.hint.exit.tcsmp:dark_oak_sailboat=Drücken Sie :_input_key.jump:, um das Segelboot zu verlassen
 action.hint.exit.tcsmp:mangrove_sailboat=Drücken Sie :_input_key.jump:, um das Segelboot zu verlassen
+action.hint.exit.tcsmp:poplar_sailboat=Drücken Sie :_input_key.jump:, um das Segelboot zu verlassen
 action.hint.exit.tcsmp:cherry_sailboat=Drücken Sie :_input_key.jump:, um das Segelboot zu verlassen
 action.hint.exit.tcsmp:pale_oak_sailboat=Drücken Sie :_input_key.jump:, um das Segelboot zu verlassen
 
@@ -246,7 +248,7 @@ subtitles.entity.faded_skeleton.wilter=Das verblasste Skelett verwelkt
 subtitles.entity.faded_zombie.ambient=Der verblasste Zombie stöhnt
 subtitles.entity.faded_zombie.death=Verblasster Zombie stirbt
 subtitles.entity.faded_zombie.hurt=Der verblasste Zombie tut weh
-subtitles.entity.faded_zombie.wilter=Verblasste Zombies verwelken
+subtitles.entity.faded_zombie.wilter=Verblasster Zombie verwelkt
 subtitles.entity.seal.ambient=Siegel bellt
 subtitles.entity.seal.hurt=Das Siegel tut weh
 subtitles.entity.seal.death=Robbe stirbt

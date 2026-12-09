@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Orman Yelkenlisi
 item.tcsmp:acacia_sailboat.name=Akasya Yelkenlisi
 item.tcsmp:dark_oak_sailboat.name=Koyu Meşe Yelkenli
 item.tcsmp:mangrove_sailboat.name=Mangrov Yelkenlisi
+item.tcsmp:poplar_sailboat.name=Kavak Yelkenli
 item.tcsmp:cherry_sailboat.name=Kiraz Yelkenli
 item.tcsmp:pale_oak_sailboat.name=Soluk Meşe Yelkenli
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Yelkenliden çıkmak için :_input_key.ju
 action.hint.exit.tcsmp:acacia_sailboat=Yelkenliden çıkmak için :_input_key.jump: tuşuna basın
 action.hint.exit.tcsmp:dark_oak_sailboat=Yelkenliden çıkmak için :_input_key.jump: tuşuna basın
 action.hint.exit.tcsmp:mangrove_sailboat=Yelkenliden çıkmak için :_input_key.jump: tuşuna basın
+action.hint.exit.tcsmp:poplar_sailboat=Yelkenliden çıkmak için :_input_key.jump: tuşuna basın
 action.hint.exit.tcsmp:cherry_sailboat=Yelkenliden çıkmak için :_input_key.jump: tuşuna basın
 action.hint.exit.tcsmp:pale_oak_sailboat=Yelkenliden çıkmak için :_input_key.jump: tuşuna basın
 
@@ -205,7 +207,7 @@ form.interact.waystone.private=Sahip: %s
 form.interact.waystone.global=Küresel
 
 info.waystone.invalid="%s" geçerli bir yol taşı adı değil
-info.waystone.preexists.global=Yol taşı "%s" zaten mevcut
+info.waystone.preexists.global=Yoltaşı "%s" zaten mevcut
 info.waystone.preexists.private=Özel Yol Taşı "%s" zaten mevcut
 
 info.return_scroll.no_waystones=Geri dönebileceğiniz kullanılabilir yol taşınız yok

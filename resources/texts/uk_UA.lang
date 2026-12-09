@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Джунглі Вітрильник
 item.tcsmp:acacia_sailboat.name=Акацієвий вітрильник
 item.tcsmp:dark_oak_sailboat.name=Вітрильник темний дуб
 item.tcsmp:mangrove_sailboat.name=Мангровий вітрильник
+item.tcsmp:poplar_sailboat.name=Вітрильник Тополя
 item.tcsmp:cherry_sailboat.name=Вишневий вітрильник
 item.tcsmp:pale_oak_sailboat.name=Світлий дубовий вітрильник
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Натисніть :_input_key.jump:, щ�
 action.hint.exit.tcsmp:acacia_sailboat=Натисніть :_input_key.jump:, щоб вийти з вітрильника
 action.hint.exit.tcsmp:dark_oak_sailboat=Натисніть :_input_key.jump:, щоб вийти з вітрильника
 action.hint.exit.tcsmp:mangrove_sailboat=Натисніть :_input_key.jump:, щоб вийти з вітрильника
+action.hint.exit.tcsmp:poplar_sailboat=Натисніть :_input_key.jump:, щоб вийти з вітрильника
 action.hint.exit.tcsmp:cherry_sailboat=Натисніть :_input_key.jump:, щоб вийти з вітрильника
 action.hint.exit.tcsmp:pale_oak_sailboat=Натисніть :_input_key.jump:, щоб вийти з вітрильника
 

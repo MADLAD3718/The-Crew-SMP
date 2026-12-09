@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Dzsungel vitorlás
 item.tcsmp:acacia_sailboat.name=Akác vitorlás
 item.tcsmp:dark_oak_sailboat.name=Sötét tölgy vitorlás
 item.tcsmp:mangrove_sailboat.name=Mangrove vitorlás
+item.tcsmp:poplar_sailboat.name=Nyárfa vitorlás
 item.tcsmp:cherry_sailboat.name=Cseresznye vitorlás
 item.tcsmp:pale_oak_sailboat.name=Halványtölgy vitorlás
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Nyomja meg a :_input_key.jump: gombot, ho
 action.hint.exit.tcsmp:acacia_sailboat=Nyomja meg a :_input_key.jump: gombot, hogy kilépjen a vitorlásból
 action.hint.exit.tcsmp:dark_oak_sailboat=Nyomja meg a :_input_key.jump: gombot, hogy kilépjen a vitorlásból
 action.hint.exit.tcsmp:mangrove_sailboat=Nyomja meg a :_input_key.jump: gombot, hogy kilépjen a vitorlásból
+action.hint.exit.tcsmp:poplar_sailboat=Nyomja meg a :_input_key.jump: gombot, hogy kilépjen a vitorlásból
 action.hint.exit.tcsmp:cherry_sailboat=Nyomja meg a :_input_key.jump: gombot, hogy kilépjen a vitorlásból
 action.hint.exit.tcsmp:pale_oak_sailboat=Nyomja meg a :_input_key.jump: gombot, hogy kilépjen a vitorlásból
 
@@ -139,7 +141,7 @@ action.setup.faction_invite.no_factions=Nem vagy tagja egyetlen frakciónak sem!
 action.setup.faction_invite.message=Meghívó üzenet
 action.setup.faction_invite.message_placeholder=Gyere, csatlakozz %s-hoz!
 action.setup.faction_invite.submit=Erősítse meg
-action.setup.faction_invite.cancel=Mégsem
+action.setup.faction_invite.cancel=Mégse
 
 action.join.faction.fail=Máris egy frakcióban vagy!
 action.join.faction.invalid=%s már nem létezik!

@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Velero de la selva
 item.tcsmp:acacia_sailboat.name=Velero Acacia
 item.tcsmp:dark_oak_sailboat.name=Velero de roble oscuro
 item.tcsmp:mangrove_sailboat.name=Velero de manglar
+item.tcsmp:poplar_sailboat.name=Velero de álamo
 item.tcsmp:cherry_sailboat.name=Velero Cereza
 item.tcsmp:pale_oak_sailboat.name=Velero de roble pálido
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Pulsa :_input_key.jump: para salir del ve
 action.hint.exit.tcsmp:acacia_sailboat=Pulsa :_input_key.jump: para salir del velero
 action.hint.exit.tcsmp:dark_oak_sailboat=Pulsa :_input_key.jump: para salir del velero
 action.hint.exit.tcsmp:mangrove_sailboat=Pulsa :_input_key.jump: para salir del velero
+action.hint.exit.tcsmp:poplar_sailboat=Pulsa :_input_key.jump: para salir del velero
 action.hint.exit.tcsmp:cherry_sailboat=Pulsa :_input_key.jump: para salir del velero
 action.hint.exit.tcsmp:pale_oak_sailboat=Pulsa :_input_key.jump: para salir del velero
 

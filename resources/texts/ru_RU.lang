@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Джунгли Парусник
 item.tcsmp:acacia_sailboat.name=Акация Парусник
 item.tcsmp:dark_oak_sailboat.name=Парусник из темного дуба
 item.tcsmp:mangrove_sailboat.name=Мангровый парусник
+item.tcsmp:poplar_sailboat.name=Парусник из тополя
 item.tcsmp:cherry_sailboat.name=Вишневый парусник
 item.tcsmp:pale_oak_sailboat.name=Парусник из бледного дуба
 
@@ -54,7 +55,7 @@ item.sailboat.dyed.white=\n§r§7Белый парус
 item.sailboat.dyed.orange=\n§r§7Оранжевый парус
 item.sailboat.dyed.magenta=\n§r§7Пурпурный парус
 item.sailboat.dyed.light_blue=\n§r§7Светло-синий парус
-item.sailboat.dyed.yellow=\n§r§7Желтый парус
+item.sailboat.dyed.yellow=\n§r§7Жёлтый парус
 item.sailboat.dyed.lime=\n§r§7Лаймовый парус
 item.sailboat.dyed.pink=\n§r§7Розовый парус
 item.sailboat.dyed.gray=\n§r§7Серый парус
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Нажмите :_input_key.jump:, что�
 action.hint.exit.tcsmp:acacia_sailboat=Нажмите :_input_key.jump:, чтобы выйти из парусника.
 action.hint.exit.tcsmp:dark_oak_sailboat=Нажмите :_input_key.jump:, чтобы выйти из парусника.
 action.hint.exit.tcsmp:mangrove_sailboat=Нажмите :_input_key.jump:, чтобы выйти из парусника.
+action.hint.exit.tcsmp:poplar_sailboat=Нажмите :_input_key.jump:, чтобы выйти из парусника.
 action.hint.exit.tcsmp:cherry_sailboat=Нажмите :_input_key.jump:, чтобы выйти из парусника.
 action.hint.exit.tcsmp:pale_oak_sailboat=Нажмите :_input_key.jump:, чтобы выйти из парусника.
 

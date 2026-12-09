@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=丛林帆船
 item.tcsmp:acacia_sailboat.name=相思帆船
 item.tcsmp:dark_oak_sailboat.name=深色橡木帆船
 item.tcsmp:mangrove_sailboat.name=红树林帆船
+item.tcsmp:poplar_sailboat.name=杨木帆船
 item.tcsmp:cherry_sailboat.name=樱桃帆船
 item.tcsmp:pale_oak_sailboat.name=淡橡木帆船
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=按 :_input_key.jump: 退出帆船
 action.hint.exit.tcsmp:acacia_sailboat=按 :_input_key.jump: 退出帆船
 action.hint.exit.tcsmp:dark_oak_sailboat=按 :_input_key.jump: 退出帆船
 action.hint.exit.tcsmp:mangrove_sailboat=按 :_input_key.jump: 退出帆船
+action.hint.exit.tcsmp:poplar_sailboat=按 :_input_key.jump: 退出帆船
 action.hint.exit.tcsmp:cherry_sailboat=按 :_input_key.jump: 退出帆船
 action.hint.exit.tcsmp:pale_oak_sailboat=按 :_input_key.jump: 退出帆船
 

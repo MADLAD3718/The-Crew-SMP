@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Ιστιοφόρο ζούγκλα
 item.tcsmp:acacia_sailboat.name=Ιστιοπλοϊκό Acacia
 item.tcsmp:dark_oak_sailboat.name=Dark Oak Sailboat
 item.tcsmp:mangrove_sailboat.name=Ιστιοφόρο Mangrove
+item.tcsmp:poplar_sailboat.name=Ιστιοφόρο Poplar
 item.tcsmp:cherry_sailboat.name=Cherry Sailboat
 item.tcsmp:pale_oak_sailboat.name=Ιστιοφόρο Pale Oak
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Πατήστε :_input_key.jump: για �
 action.hint.exit.tcsmp:acacia_sailboat=Πατήστε :_input_key.jump: για έξοδο από το ιστιοφόρο
 action.hint.exit.tcsmp:dark_oak_sailboat=Πατήστε :_input_key.jump: για έξοδο από το ιστιοφόρο
 action.hint.exit.tcsmp:mangrove_sailboat=Πατήστε :_input_key.jump: για έξοδο από το ιστιοφόρο
+action.hint.exit.tcsmp:poplar_sailboat=Πατήστε :_input_key.jump: για έξοδο από το ιστιοφόρο
 action.hint.exit.tcsmp:cherry_sailboat=Πατήστε :_input_key.jump: για έξοδο από το ιστιοφόρο
 action.hint.exit.tcsmp:pale_oak_sailboat=Πατήστε :_input_key.jump: για έξοδο από το ιστιοφόρο
 
@@ -149,7 +151,7 @@ action.join.faction.reject=Απόρριψη
 
 action.create.faction.title=Δημιουργία Faction
 action.create.faction.name=Όνομα φατρίας
-action.create.faction.name_placeholder=Μέγιστος αριθμός 16 χαρακτήρων...
+action.create.faction.name_placeholder=Έως 16 χαρακτήρες...
 action.create.faction.submit=Δημιουργία
 action.create.faction.success=Η παράταξη §%s%s§r δημιουργήθηκε με επιτυχία!
 action.create.faction.fail=Η παράταξη "§%s%s§r" δεν είναι έγκυρη, απέτυχε η δημιουργία της φατρίας
@@ -218,7 +220,7 @@ itemGroup.tcsmp:sailboats=Ιστιοφόρα
 subtitles.entity.wolf.pet=Γούνινα βολάν
 subtitles.block.waystone.travel=τσούχτρες Waystone
 subtitles.item.spell_scroll.cast=Ενεργές ορθογραφίας
-subtitles.item.katana.draw=Ο Κατάνα κληρώνει
+subtitles.item.katana.draw=Ο Κατάνα τραβάει
 subtitles.item.katana.dash=Το Katana κάθετο
 subtitles.item.grappling_hook.retract=Το Grappling Hook ανασύρεται
 subtitles.item.grappling_hook.charge=Αυξάνονται οι χρεώσεις του Grappling Hook

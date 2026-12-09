@@ -39,6 +39,7 @@ item.tcsmp:jungle_sailboat.name=Perahu Layar Hutan
 item.tcsmp:acacia_sailboat.name=Perahu Layar Akasia
 item.tcsmp:dark_oak_sailboat.name=Perahu Layar Ek Gelap
 item.tcsmp:mangrove_sailboat.name=Perahu Layar Bakau
+item.tcsmp:poplar_sailboat.name=Perahu Layar Poplar
 item.tcsmp:cherry_sailboat.name=Perahu Layar Ceri
 item.tcsmp:pale_oak_sailboat.name=Perahu Layar Ek Pucat
 
@@ -129,6 +130,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Tekan :_input_key.jump: untuk keluar dari
 action.hint.exit.tcsmp:acacia_sailboat=Tekan :_input_key.jump: untuk keluar dari perahu layar
 action.hint.exit.tcsmp:dark_oak_sailboat=Tekan :_input_key.jump: untuk keluar dari perahu layar
 action.hint.exit.tcsmp:mangrove_sailboat=Tekan :_input_key.jump: untuk keluar dari perahu layar
+action.hint.exit.tcsmp:poplar_sailboat=Tekan :_input_key.jump: untuk keluar dari perahu layar
 action.hint.exit.tcsmp:cherry_sailboat=Tekan :_input_key.jump: untuk keluar dari perahu layar
 action.hint.exit.tcsmp:pale_oak_sailboat=Tekan :_input_key.jump: untuk keluar dari perahu layar
 
