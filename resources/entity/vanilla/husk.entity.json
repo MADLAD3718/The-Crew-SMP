@@ -6,8 +6,8 @@
       "min_engine_version": "1.21.130",
       "materials": { "default": "husk" },
       "textures": {
-        "default": "textures/entity/vanilla/zombie/husk",
-        "baby": "textures/entity/vanilla/zombie/husk_baby"
+        "default": "textures/entity/zombie/husk",
+        "baby": "textures/entity/zombie/husk_baby"
       },
       "geometry": {
         "default": "geometry.zombie.husk.v1.8",
