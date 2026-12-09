@@ -6,24 +6,23 @@
       "scripts": {
         "parent_setup": "c.item_slot == 'main_hand' ? { v.use_attachable_animations_main_hand = 1.0; } : { v.use_attachable_animations_off_hand = 1.0; };",
         "initialize": [
-          "v.main_hand_first_person_pos_x = 1.1953128888;",
-          "v.main_hand_first_person_pos_y = -16.1559317111;",
-          "v.main_hand_first_person_pos_z = -0.5;",
-          "v.main_hand_first_person_rot_x = 0.0;",
-          "v.main_hand_first_person_rot_y = 0.0;",
-          "v.main_hand_first_person_rot_z = -5.0;",
-          "v.off_hand_first_person_pos_x = -3.1953128888;",
-          "v.off_hand_first_person_pos_y = -16.1559317111;",
-          "v.off_hand_first_person_pos_z = -0.5;",
-          "v.off_hand_first_person_rot_x = 0.0;",
-          "v.off_hand_first_person_rot_y = 0.0;",
-          "v.off_hand_first_person_rot_z = 5.0;",
-          "v.is_in_offhand = c.item_slot == 'off_hand';"
+          "variable.main_hand_first_person_pos_x = 1.1953128888;",
+          "variable.main_hand_first_person_pos_y = -16.1559317111;",
+          "variable.main_hand_first_person_pos_z = -0.5;",
+          "variable.main_hand_first_person_rot_x = 0.0;",
+          "variable.main_hand_first_person_rot_y = 0.0;",
+          "variable.main_hand_first_person_rot_z = -5.0;",
+          "variable.off_hand_first_person_pos_x = -3.1953128888;",
+          "variable.off_hand_first_person_pos_y = -16.1559317111;",
+          "variable.off_hand_first_person_pos_z = -0.5;",
+          "variable.off_hand_first_person_rot_x = 0.0;",
+          "variable.off_hand_first_person_rot_y = 0.0;",
+          "variable.off_hand_first_person_rot_z = 5.0;"
         ],
         "pre_animation": [
-          "v.is_blocking_main_hand = q.blocking && !q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield', 'tcsmp:tnt_shield') && q.is_item_name_any('slot.weapon.mainhand', 'minecraft:shield');",
-          "v.is_blocking_off_hand = q.blocking && q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield');",
-          "v.is_first_person = c.is_first_person;"
+          "variable.is_blocking_main_hand = query.blocking && !query.is_item_name_any('slot.weapon.offhand', 'minecraft:shield', 'tcsmp:tnt_shield') || query.item_remaining_use_duration('main_hand') > 0.0;",
+          "variable.is_blocking_off_hand = query.blocking && query.item_remaining_use_duration('main_hand') <= 0.0;",
+          "variable.is_first_person = c.is_first_person;"
         ]
       },
       "render_controllers": [ "controller.render.shield" ]

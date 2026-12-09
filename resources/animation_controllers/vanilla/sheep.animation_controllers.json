@@ -7,25 +7,47 @@
         "default": {
           "animations": [
             {
-              "walk": "query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0)"
+              "walk": "q.modified_move_speed"
             }
           ],
           "transitions": [
             {
-              "grazing": "query.is_grazing"
+              "grazing": "q.is_grazing && !q.is_baby"
+            },
+            {
+              "baby_grazing": "q.is_grazing && q.is_baby"
             }
           ]
         },
         "grazing": {
           "animations": [
             {
-              "walk": "query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0)"
+              "walk": "q.modified_move_speed"
             },
             "grazing"
           ],
           "transitions": [
             {
-              "default": "query.all_animations_finished"
+              "default": "q.all_animations_finished"
+            },
+            {
+              "baby_grazing": "q.is_baby"
+            }
+          ]
+        },
+        "baby_grazing": {
+          "animations": [
+            {
+              "walk": "q.modified_move_speed"
+            },
+            "baby_grazing"
+          ],
+          "transitions": [
+            {
+              "default": "q.all_animations_finished"
+            },
+            {
+              "grazing": "!q.is_baby"
             }
           ]
         }

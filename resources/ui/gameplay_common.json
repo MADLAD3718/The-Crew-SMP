@@ -1,0 +1,12 @@
+{
+  "namespace": "gameplay",
+  "bundle_tooltip/header_stack": {
+    "offset": [ 5, 4 ]
+  },
+  "bundle_tooltip_factory_wrapper": {
+    "offset": [ 0, 20 ]
+  },
+  "bundle_cursor_tooltip/tooltip": {
+    "offset": [ 0, -20 ]
+  }
+}

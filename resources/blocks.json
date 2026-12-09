@@ -1,7 +1,245 @@
 {
-    "format_version": [1, 21, 40],
+    "format_version": [ 1, 21, 40 ],
+    "acacia_standing_sign": {
+        "carried_textures": "acacia_sign_carried"
+    },
+    "acacia_wall_sign": {
+        "carried_textures": "acacia_sign_carried"
+    },
+    "bamboo_sapling": {
+        "carried_textures": "bamboo_sapling"
+    },
+    "bamboo_standing_sign": {
+        "carried_textures": "bamboo_sign_carried"
+    },
+    "bamboo_wall_sign": {
+        "carried_textures": "bamboo_sign_carried"
+    },
+    "bee_nest": {
+        "sound": "wood"
+    },
+    "beehive": {
+        "sound": "wood"
+    },
+    "birch_standing_sign": {
+        "carried_textures": "birch_sign_carried"
+    },
+    "birch_wall_sign": {
+        "carried_textures": "birch_sign_carried"
+    },
+    "black_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "blackstone_double_slab": {
+        "textures": {
+            "down": "blackstone_top",
+            "side": "blackstone",
+            "up": "blackstone_top"
+        }
+    },
+    "blackstone_slab": {
+        "textures": {
+            "down": "blackstone_top",
+            "side": "blackstone",
+            "up": "blackstone_top"
+        }
+    },
+    "blackstone_stairs": {
+        "textures": {
+            "down": "blackstone_top",
+            "side": "blackstone",
+            "up": "blackstone_top"
+        }
+    },
+    "blackstone_wall": {
+        "textures": {
+            "down": "blackstone_top",
+            "side": "blackstone",
+            "up": "blackstone_top"
+        }
+    },
+    "blue_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "brain_coral_block": {
+        "sound": "coral"
+    },
+    "brown_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "bubble_coral_block": {
+        "sound": "coral"
+    },
+    "candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "carrots": {
+        "carried_textures": "carrots_carried"
+    },
+    "cherry_standing_sign": {
+        "carried_textures": "cherry_sign_carried"
+    },
+    "cherry_wall_sign": {
+        "carried_textures": "cherry_sign_carried"
+    },
+    "crimson_standing_sign": {
+        "carried_textures": "crimson_sign_carried"
+    },
+    "crimson_wall_sign": {
+        "carried_textures": "crimson_sign_carried"
+    },
+    "crying_obsidian": {
+        "isotropic": false
+    },
+    "cyan_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "darkoak_standing_sign": {
+        "carried_textures": "darkoak_sign_carried"
+    },
+    "darkoak_wall_sign": {
+        "carried_textures": "darkoak_sign_carried"
+    },
+    "fire_coral_block": {
+        "sound": "coral"
+    },
+    "gray_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "green_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "horn_coral_block": {
+        "sound": "coral"
+    },
+    "jungle_standing_sign": {
+        "carried_textures": "jungle_sign_carried"
+    },
+    "jungle_wall_sign": {
+        "carried_textures": "jungle_sign_carried"
+    },
+    "light_blue_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "light_gray_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "lime_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "lit_blast_furnace": {
+        "carried_textures": {
+            "down": "blast_furnace_top",
+            "east": "blast_furnace_side",
+            "north": "blast_furnace_side",
+            "south": "blast_furnace_front_on",
+            "up": "blast_furnace_top",
+            "west": "blast_furnace_side"
+        }
+    },
+    "lit_furnace": {
+        "carried_textures": {
+            "down": "furnace_top",
+            "east": "furnace_side",
+            "north": "furnace_side",
+            "south": "furnace_front_on",
+            "up": "furnace_top",
+            "west": "furnace_side"
+        }
+    },
+    "lit_smoker": {
+        "carried_textures": {
+            "down": "smoker_top",
+            "east": "smoker_side",
+            "north": "smoker_side",
+            "south": "smoker_front_on",
+            "up": "smoker_top",
+            "west": "smoker_side"
+        }
+    },
+    "pale_oak_standing_sign": {
+        "carried_textures": "pale_oak_sign_carried"
+    },
+    "pale_oak_wall_sign": {
+        "carried_textures": "pale_oak_sign_carried"
+    },
+    "poplar_standing_sign": {
+        "carried_textures": "poplar_sign_carried"
+    },
+    "poplar_wall_sign": {
+        "carried_textures": "poplar_sign_carried"
+    },
+    "magenta_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "mangrove_standing_sign": {
+        "carried_textures": "mangrove_sign_carried"
+    },
+    "mangrove_wall_sign": {
+        "carried_textures": "mangrove_sign_carried"
+    },
+    "obsidian": {
+        "isotropic": false
+    },
+    "orange_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "pink_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "potatoes": {
+        "carried_textures": "potatoes_carried"
+    },
+    "powered_comparator": {
+        "carried_textures": "comparator_carried"
+    },
+    "powered_repeater": {
+        "carried_textures": "repeater_carried"
+    },
+    "purple_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "red_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "spruce_standing_sign": {
+        "carried_textures": "spruce_sign_carried"
+    },
+    "spruce_wall_sign": {
+        "carried_textures": "spruce_sign_carried"
+    },
+    "standing_sign": {
+        "carried_textures": "sign_carried"
+    },
+    "tube_coral_block": {
+        "sound": "coral"
+    },
+    "unpowered_comparator": {
+        "carried_textures": "comparator_carried"
+    },
+    "unpowered_repeater": {
+        "carried_textures": "repeater_carried"
+    },
+    "tripWire": {
+        "carried_textures": "trip_wire_carried"
+    },
+    "yellow_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
+    "wall_sign": {
+        "carried_textures": "sign_carried"
+    },
+    "warped_standing_sign": {
+        "carried_textures": "warped_sign_carried"
+    },
+    "warped_wall_sign": {
+        "carried_textures": "warped_sign_carried"
+    },
+    "white_candle_cake": {
+        "carried_textures": "cake_carried"
+    },
     "tcsmp:tomato": {
-        "sound" : "grass"
+        "sound": "grass"
     },
     "tcsmp:overworld_waystone": {
         "sound": "waystone"

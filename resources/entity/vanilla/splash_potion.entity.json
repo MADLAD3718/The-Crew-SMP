@@ -34,6 +34,7 @@
         "weaving": "geometry.potion_bottle_splash_weaving",
         "oozing": "geometry.potion_bottle_splash_oozing",
         "infested": "geometry.potion_bottle_splash_infested",
+        "freezing":"geometry.potion_bottle_splash_freezing",
         "default": "geometry.potion_bottle_splash"
       }
     }

@@ -10,37 +10,33 @@
                     ],
                     "transitions": [
                         {
-                            "use": "variable.item_use_normalized > 0.0"
+                            "use": "(v.melee_spear_equipped && q.item_remaining_use_duration('main_hand') > 0.0) || (q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear') && q.item_remaining_use_duration('off_hand') > 0.0)"
                         },
                         {
-                            "attack": "variable.attack_time > 0.0"
+                            "attack": "v.melee_spear_equipped && v.attack_time > 0.0"
                         }
                     ]
                 },
                 "use": {
                     "animations": [
-                        "third_person_melee_spear_hold",
                         "third_person_melee_spear_use"
                     ],
                     "transitions": [
                         {
-                            "hold": "variable.item_use_normalized == 0.0"
+                            "hold": "(!v.melee_spear_equipped || q.item_remaining_use_duration('main_hand') <= 0.0) && (!q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear') || q.item_remaining_use_duration('off_hand') <= 0.0)"
                         }
                     ]
                 },
                 "attack": {
                     "animations": [
-                        "third_person_melee_spear_hold",
                         "third_person_melee_spear_attack"
                     ],
                     "transitions": [
                         {
-                            "hold": "variable.attack_time == 0.0"
+                            "hold": "v.attack_time == 0.0"
                         },
                         {
-                            // Allow transitioning from attack to use for smoother animation, since a spear can be used while its attack
-                            // animation is still playing. The reverse transition is unnecessary, as attacking while using is not possible.
-                            "use": "variable.item_use_normalized > 0.0"
+                            "use": "v.melee_spear_equipped && q.item_remaining_use_duration('main_hand') > 0.0"
                         }
                     ]
                 }
@@ -55,7 +51,7 @@
                     ],
                     "transitions": [
                         {
-                            "vr_attack": "variable.is_using_vr"
+                            "vr_attack": "v.is_using_vr"
                         }
                     ]
                 },
@@ -65,7 +61,28 @@
                     ],
                     "transitions": [
                         {
-                            "default": "!variable.is_using_vr"
+                            "default": "!v.is_using_vr"
+                        }
+                    ]
+                }
+            }
+        },
+        "controller.animation.player.first_person_map": {
+            "initial_state": "default",
+            "states": {
+                "default": {
+                    "animations": [
+                        {
+                            "first_person_map_hold": "v.two_handed_map"
+                        },
+                        {
+                            "first_person_map_hold_attack": "v.two_handed_map"
+                        },
+                        {
+                            "first_person_map_hold_main_hand": "v.mainhand_map_or_photo && !v.two_handed_map"
+                        },
+                        {
+                            "first_person_map_hold_off_hand": "v.offhand_map_or_photo && (!q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow') || !(v.item_use_normalized > 0 && v.item_use_normalized < 1.0))"
                         }
                     ]
                 }
@@ -78,12 +95,12 @@
                     "animations": [
                         "first_person_default_main_hand",
                         {
-                            "first_person_attack_rotation_default": "!(query.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident') && query.can_damage_nearby_mobs) && !variable.melee_spear_equipped"
+                            "first_person_attack_rotation_default": "!(q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident') && q.can_damage_nearby_mobs) && !v.melee_spear_equipped"
                         }
                     ],
                     "transitions": [
                         {
-                            "attachable": "variable.use_attachable_animations_main_hand"
+                            "attachable": "v.use_attachable_animations_main_hand"
                         }
                     ]
                 },
@@ -91,12 +108,12 @@
                     "animations": [
                         "first_person_item_main_hand",
                         {
-                            "first_person_attack_rotation_item": "!(query.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident') && query.can_damage_nearby_mobs) && !variable.melee_spear_equipped"
+                            "first_person_attack_rotation_item": "!(q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident') && q.can_damage_nearby_mobs) && !v.melee_spear_equipped"
                         }
                     ],
                     "transitions": [
                         {
-                            "default": "!variable.use_attachable_animations_main_hand"
+                            "default": "!v.use_attachable_animations_main_hand"
                         }
                     ]
                 }
@@ -111,7 +128,7 @@
                     ],
                     "transitions": [
                         {
-                            "attachable": "variable.use_attachable_animations_off_hand"
+                            "attachable": "v.use_attachable_animations_off_hand"
                         }
                     ]
                 },
@@ -121,7 +138,7 @@
                     ],
                     "transitions": [
                         {
-                            "default": "!variable.use_attachable_animations_off_hand"
+                            "default": "!v.use_attachable_animations_off_hand"
                         }
                     ]
                 }
@@ -183,7 +200,10 @@
                 },
                 "charging": {
                     "animations": [
-                        "third_person_katana_charge"
+                        "third_person_katana_charge",
+                        {
+                            "third_person_katana_charge_leftarm": "!v.offhand_shield_equipped"
+                        }
                     ],
                     "transitions": [
                         {
@@ -207,9 +227,6 @@
             "initial_state": "default",
             "states": {
                 "default": {
-                    "animations": [
-                        "first_person_weild_katana_leftarm"
-                    ],
                     "transitions": [
                         {
                             "charging": "v.katana_is_charging"
@@ -219,7 +236,9 @@
                 "charging": {
                     "animations": [
                         "first_person_weild_katana",
-                        "first_person_weild_katana_leftarm"
+                        {
+                            "first_person_weild_katana_leftarm": "!v.offhand_shield_equipped"
+                        }
                     ],
                     "transitions": [
                         {
@@ -234,53 +253,6 @@
                     "transitions": [
                         {
                             "default": "q.any_animation_finished || q.get_equipped_item_name != 'katana' || q.main_hand_item_use_duration != 0.0"
-                        }
-                    ]
-                }
-            }
-        },
-        "controller.animation.player.first_person_map": {
-            "initial_state": "default",
-            "states": {
-                "default": {
-                    "transitions": [
-                        {
-                            "one_hand": "v.off_hand_map_equipped || v.off_hand_shield_equipped"
-                        },
-                        {
-                            "two_hand": "!v.off_hand_map_equipped && !v.off_hand_shield_equipped"
-                        }
-                    ]
-                },
-                "one_hand": {
-                    "animations": [
-                        {
-                            "first_person_map_hold_main_hand": "v.main_hand_map_equipped"
-                        },
-                        {
-                            "first_person_map_hold_off_hand": "v.off_hand_map_equipped"
-                        }
-                    ],
-                    "transitions": [
-                        {
-                            "default": "!v.main_hand_map_equipped && !v.off_hand_map_equipped"
-                        },
-                        {
-                            "two_hand": "!v.off_hand_map_equipped && !v.off_hand_shield_equipped"
-                        }
-                    ]
-                },
-                "two_hand": {
-                    "animations": [
-                        "first_person_map_hold",
-                        "first_person_map_hold_attack"
-                    ],
-                    "transitions": [
-                        {
-                            "default": "!v.main_hand_map_equipped && !v.off_hand_map_equipped"
-                        },
-                        {
-                            "one_hand": "v.off_hand_map_equipped || v.off_hand_shield_equipped"
                         }
                     ]
                 }
@@ -306,49 +278,82 @@
                     ]
                 },
                 "first_person": {
+                    "variables": {
+                        "offhand_uses_mirrored_pose": {
+                            "input": "q.is_item_name_any('slot.weapon.offhand', 'minecraft:bow', 'minecraft:crossbow', 'minecraft:spyglass', 'minecraft:trident') || q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear')"
+                        },
+                        "offhand_spear_equipped": {
+                            "input": "q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear')"
+                        },
+                        "keep_offhand_spear_static": {
+                            "input": "q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear') && q.item_remaining_use_duration('main_hand') > 0.0 && !q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow')"
+                        },
+                        "mainhand_crossbow_active": {
+                            "input": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow') && q.item_remaining_use_duration('main_hand') > 0.0"
+                        },
+                        "hide_offhand_arm": {
+                            "input": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') && q.item_remaining_use_duration('main_hand') > 0.0"
+                        },
+                        "first_person_y_rotation_factor": {
+                            "input": "-45.0 + math.sin(math.sqrt(v.attack_time) * 180.0) * -70.0"
+                        },
+                        "first_person_z_rotation_factor": {
+                            "input": "math.sin(math.pow(v.attack_time, 2.0) * 180.0) * 20.0"
+                        },
+                        "main_hand_item_just_swapped": {
+                            "input": "q.get_equipped_item_name('main_hand') != (v.previous_held_item_main_hand ?? q.get_equipped_item_name('main_hand')) ? 1.0 : 0.0"
+                        },
+                        "off_hand_item_just_swapped": {
+                            "input": "q.get_equipped_item_name('off_hand') != (v.previous_held_item_off_hand ?? q.get_equipped_item_name('off_hand')) ? 1.0 : 0.0"
+                        },
+                        "use_attachable_animations_main_hand": {
+                            "input": "v.main_hand_item_just_swapped ? 0.0 : (v.use_attachable_animations_main_hand ?? 0.0)"
+                        },
+                        "use_attachable_animations_off_hand": {
+                            "input": "v.off_hand_item_just_swapped ? 0.0 : (v.use_attachable_animations_off_hand ?? 0.0)"
+                        },
+                        "previous_held_item_main_hand": {
+                            "input": "q.get_equipped_item_name('main_hand')"
+                        },
+                        "previous_held_item_off_hand": {
+                            "input": "q.get_equipped_item_name('off_hand')"
+                        }
+                    },
                     "animations": [
                         "first_person_base_pose",
                         {
-                            "first_person_attack_controller": "!v.main_hand_map_equipped"
+                            "first_person_attack_controller": "v.attack_time > 0.0 && !v.mainhand_map_or_photo"
                         },
                         {
-                            "first_person_empty_hand": "!v.main_hand_map_equipped"
+                            "first_person_empty_hand": "!v.mainhand_map_or_photo"
                         },
                         {
-                            "first_person_item_main_hand_controller": "v.main_hand_item_equipped && !v.main_hand_map_equipped"
+                            "first_person_item_main_hand_controller": "!q.is_item_name_any('slot.weapon.mainhand', '') && !v.mainhand_map_or_photo"
                         },
                         {
-                            "first_person_item_off_hand_controller": "v.off_hand_item_equipped && !v.off_hand_map_equipped"
+                            "first_person_item_off_hand_controller": "!q.is_item_name_any('slot.weapon.offhand', '') && !v.offhand_map_or_photo"
+                        },
+                        "first_person_map_controller",
+                        {
+                            "first_person_bow_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow') && v.item_use_normalized > 0 || v.offhand_bow_active"
                         },
                         {
-                            "first_person_breathing_bob": "v.bob_animation"
+                            "first_person_crossbow_equipped": "v.mainhand_crossbow_active || v.offhand_crossbow_active"
                         },
                         {
-                            "first_person_map_controller": "v.main_hand_map_equipped || v.off_hand_map_equipped"
+                            "first_person_crossbow_hold": "(q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow') && q.item_is_charged && v.attack_time == 0 && q.item_remaining_use_duration('off_hand') == 0.0) || (q.is_item_name_any('slot.weapon.mainhand', 'tcsmp:grappling_hook') && v.grappling_hook_is_charged)"
                         },
                         {
-                            "first_person_bow_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow') && v.item_use_normalized > 0"
+                            "first_person_trident_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident') && q.item_remaining_use_duration('main_hand') > 0.0 || q.is_item_name_any('slot.weapon.offhand', 'minecraft:trident') && q.item_remaining_use_duration('off_hand') > 0.0"
                         },
                         {
-                            "first_person_crossbow_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow') && q.item_remaining_use_duration > 0.0"
-                        },
-                        {
-                            "first_person_crossbow_hold": "!v.off_hand_shield_equipped && v.attack_time == 0 && ((q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow') && q.item_is_charged) || (q.is_item_name_any('slot.weapon.mainhand', 'tcsmp:grappling_hook') && v.grappling_hook_is_charged))"
-                        },
-                        {
-                            "first_person_trident_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident') && v.item_use_normalized > 0"
-                        },
-                        {
-                            "first_person_melee_spear_controller": "v.melee_spear_equipped && v.main_hand_item_equipped"
+                            "first_person_melee_spear_controller": "v.melee_spear_equipped || v.offhand_spear_equipped"
                         },
                         {
                             "first_person_swap_item": "!q.blocking"
                         },
                         {
                             "first_person_shield_block": "q.blocking"
-                        },
-                        {
-                            "first_person_walk": "v.bob_animation"
                         },
                         {
                             "first_person_grappling_hook_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'tcsmp:grappling_hook') && v.grappling_hook_is_charging"
@@ -405,6 +410,26 @@
                     ]
                 },
                 "third_person": {
+                    "variables": {
+                        "offhand_crossbow_has_priority": {
+                            "input": "q.is_item_name_any('slot.weapon.offhand', 'minecraft:crossbow') && q.item_is_charged('off_hand') && !(q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow') && q.item_is_charged('main_hand'))"
+                        },
+                        "offhand_trident_active": {
+                            "input": "q.is_item_name_any('slot.weapon.offhand', 'minecraft:trident') && q.item_remaining_use_duration('off_hand') > 0.0"
+                        },
+                        "offhand_spyglass_active": {
+                            "input": "q.is_item_name_any('slot.weapon.offhand', 'minecraft:spyglass') && q.item_remaining_use_duration('off_hand') > 0.0"
+                        },
+                        "offhand_spear_equipped": {
+                            "input": "q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear')"
+                        },
+                        "mainhand_shield_equipped": {
+                            "input": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:shield', 'tcsmp:tnt_shield')"
+                        },
+                        "offhand_shield_equipped": {
+                            "input": "q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield', 'tcsmp:tnt_shield')"
+                        }
+                    },
                     "animations": [
                         "humanoid_base_pose",
                         {
@@ -426,17 +451,7 @@
                         },
                         "holding",
                         {
-                            // Refers to Trident-like items, for the Spear, see "melee_spear" animations.
-                            "brandish_spear": "v.is_brandishing_spear"
-                        },
-                        {
-                            "holding_spyglass": "v.is_holding_spyglass"
-                        },
-                        {
                             "charging": "q.is_charging"
-                        },
-                        {
-                            "third_person_melee_spear_controller": "v.melee_spear_equipped"
                         },
                         {
                             "sneaking": "q.is_sneaking && !q.is_sleeping && v.swim_amount <= 0.0 && !q.is_emoting"
@@ -446,58 +461,92 @@
                             "damage_nearby_mobs": "v.damage_nearby_mobs"
                         },
                         {
-                            "swimming": "v.swim_amount > 0.0 && q.is_in_water && !v.melee_spear_equipped"
+                            "swimming": "v.swim_amount > 0.0 && q.is_in_water && !v.melee_spear_equipped && !v.offhand_spear_equipped"
                         },
                         {
-                            "swimming.no_right_arm": "v.swim_amount > 0.0 && q.is_in_water && v.melee_spear_equipped"
+                            "swimming.no_right_arm": "v.swim_amount > 0.0 && q.is_in_water && v.melee_spear_equipped && !v.offhand_spear_equipped"
+                        },
+                        {
+                            "swimming.no_left_arm": "v.swim_amount > 0.0 && q.is_in_water && !v.melee_spear_equipped && v.offhand_spear_equipped"
+                        },
+                        {
+                            "swimming.no_arms": "v.swim_amount > 0.0 && q.is_in_water && v.melee_spear_equipped && v.offhand_spear_equipped"
                         },
                         {
                             "swimming.legs": "v.swim_amount > 0.0 && q.is_in_water"
                         },
                         {
-                            "crawling": "v.swim_amount > 0.0 && !q.is_in_water && !v.melee_spear_equipped"
+                            "crawling": "v.swim_amount > 0.0 && !q.is_in_water && !v.melee_spear_equipped && !v.offhand_spear_equipped"
                         },
                         {
-                            "crawling.no_right_arm": "v.swim_amount > 0.0 && !q.is_in_water && v.melee_spear_equipped"
+                            "crawling.no_right_arm": "v.swim_amount > 0.0 && !q.is_in_water && v.melee_spear_equipped && !v.offhand_spear_equipped"
+                        },
+                        {
+                            "crawling.no_left_arm": "v.swim_amount > 0.0 && !q.is_in_water && !v.melee_spear_equipped && v.offhand_spear_equipped"
+                        },
+                        {
+                            "crawling.no_arms": "v.swim_amount > 0.0 && !q.is_in_water && v.melee_spear_equipped && v.offhand_spear_equipped"
                         },
                         {
                             "crawling.legs": "v.swim_amount > 0.0 && !q.is_in_water"
                         },
                         {
-                            "use_item_progress": "( v.use_item_interval_progress > 0.0 ) || ( v.use_item_startup_progress > 0.0 ) && !v.is_brandishing_spear && !v.is_holding_spyglass && !v.is_tooting_goat_horn && !v.is_using_brush && !q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow')"
+                            "use_item_progress": "q.item_remaining_use_duration('main_hand') > 0.0 && ((v.use_item_interval_progress > 0.0) || (v.use_item_startup_progress > 0.0)) && !v.is_brandishing_spear && !v.is_holding_spyglass && !v.is_tooting_goat_horn && !v.is_using_brush && !q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow')"
+                        },
+                        {
+                            "use_item_progress_offhand": "q.item_remaining_use_duration('off_hand') > 0.0 && ((v.use_item_interval_progress > 0.0) || (v.use_item_startup_progress > 0.0)) && !v.is_brandishing_spear && !v.is_holding_spyglass && !v.is_tooting_goat_horn && !v.is_using_brush && !q.is_item_name_any('slot.weapon.offhand', 'minecraft:bow')"
                         },
                         {
                             "sleeping": "q.is_sleeping && q.is_alive"
                         },
                         {
-                            "attack.positions": "v.attack_time > 0.0 && !v.melee_spear_equipped"
+                            "attack.positions": "v.attack_time > 0.0 && !v.melee_spear_equipped || v.left_arm_attack_time > 0.0"
                         },
                         {
-                            "attack.rotations": "v.attack_time > 0.0 && !v.melee_spear_equipped"
+                            "attack.rotations": "v.attack_time > 0.0 && !v.melee_spear_equipped || v.left_arm_attack_time > 0.0"
                         },
                         {
-                            "shield_block_main_hand": "q.blocking && v.main_hand_shield_equipped && !v.off_hand_shield_equipped"
+                            "shield_block_main_hand": "v.mainhand_shield_equipped && (q.blocking && !v.offhand_shield_equipped || q.item_remaining_use_duration('main_hand') > 0.0)"
                         },
                         {
-                            "shield_block_off_hand": "q.blocking && v.off_hand_shield_equipped"
+                            "shield_block_off_hand": "v.offhand_shield_equipped && q.blocking && q.item_remaining_use_duration('main_hand') <= 0.0"
                         },
                         {
-                            "crossbow_controller": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow')"
+                            "crossbow_controller": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:crossbow') || q.is_item_name_any('slot.weapon.offhand', 'minecraft:crossbow')"
                         },
                         {
-                            "third_person_bow_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow') && v.item_use_normalized > 0 && v.item_use_normalized < 1.0"
+                            // Refers to Trident-like items, for the Spear, see "melee_spear" animations.
+                            "brandish_spear": "v.is_brandishing_spear"
                         },
                         {
-                            "tooting_goat_horn": "v.is_tooting_goat_horn"
+                            "holding_spyglass": "v.is_holding_spyglass"
                         },
                         {
-                            "holding_brush": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:brush')"
+                            "third_person_bow_equipped": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow') && q.item_remaining_use_duration('main_hand') > 0.0 || q.is_item_name_any('slot.weapon.offhand', 'minecraft:bow') && q.item_remaining_use_duration('off_hand') > 0.0"
                         },
                         {
-                            "brushing": "v.is_using_brush"
+                            "tooting_goat_horn": "v.is_tooting_goat_horn && q.item_remaining_use_duration('main_hand') > 0.0"
+                        },
+                        {
+                            "tooting_goat_horn_offhand": "v.is_tooting_goat_horn && q.item_remaining_use_duration('off_hand') > 0.0"
+                        },
+                        {
+                            "holding_brush": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:brush') || q.is_item_name_any('slot.weapon.offhand', 'minecraft:brush')"
+                        },
+                        {
+                            "brushing": "v.is_using_brush && q.item_remaining_use_duration('main_hand') > 0.0"
+                        },
+                        {
+                            "brushing_offhand": "v.is_using_brush && q.item_remaining_use_duration('off_hand') > 0.0"
                         },
                         {
                             "holding_heavy_core": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:heavy_core')"
+                        },
+                        {
+                            "holding_heavy_core_offhand": "q.is_item_name_any('slot.weapon.offhand', 'minecraft:heavy_core')"
+                        },
+                        {
+                            "third_person_melee_spear_controller": "v.melee_spear_equipped || v.offhand_melee_spear_equipped"
                         },
                         {
                             "grappling_hook_controller": "q.get_equipped_item_name == 'grappling_hook'"

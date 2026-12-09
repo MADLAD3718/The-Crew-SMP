@@ -5,7 +5,7 @@
       "loop": true,
       "bones": {
         "spear": {
-          "position": [ "c.item_slot == 'main_hand' ? -3.13 : 3.13", 2.0, 0.13 ],
+          "position": [ "c.item_slot == 'off_hand' ? 3.13 : -3.13", 2.0, 0.13 ],
           "rotation": [ 0.0, 35.0, 90.0 ],
           "scale": 0.68
         }

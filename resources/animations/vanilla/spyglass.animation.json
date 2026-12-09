@@ -17,7 +17,7 @@
       "loop": true,
       "bones": {
         "spyglass": {
-          "position": [ -0.5, 26.5, -4.5 ],
+          "position": [ "c.item_slot == 'off_hand' ? 2.5 : -0.5", 26.5, -4.5 ],
           "rotation": [
             { "y": -90.0 }
           ]

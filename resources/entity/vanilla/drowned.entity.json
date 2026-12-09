@@ -10,7 +10,15 @@
           "v.use_dedicated_baby_armor = true;"
         ],
         "pre_animation": [
-          "variable.tcos0 = (Math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) / variable.gliding_speed_value) * 57.3;"
+          // Body
+          "variable.tcos0 = (Math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) / variable.gliding_speed_value) * 57.3;",
+
+          // Riding
+          "v.riding_y_offset_baby_scaling = query.is_baby ? -0.5 : 0.0;",
+          "v.riding_y_offset_with_respect_to_player = 1.0;",
+          "v.riding_y_offset_on_vehicle_where_other_entites_can_stand = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'minecraft:strider') ? -3.0 : 0.0;",
+          "v.unscaled_riding_y_offset = v.riding_y_offset_with_respect_to_player + v.riding_y_offset_on_vehicle_where_other_entites_can_stand;",
+          "v.riding_y_offset = v.riding_y_offset_baby_scaling * math.abs(v.unscaled_riding_y_offset) + v.unscaled_riding_y_offset + v.riding_y_offset_baby_scaling * 0.2f;"
         ]
       }
     }

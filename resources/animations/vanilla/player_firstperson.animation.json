@@ -22,24 +22,16 @@
       "loop": true,
       "bones": {
         "leftarm": {
-          "position": [
-            0.0,
-            "v.off_hand_map_equipped ? 0.0 : (v.main_hand_map_equipped && !v.off_hand_shield_equipped ? -19.2 * (1.0 - v.player_arm_height) : -9.6 * (1.0 - c.player_offhand_arm_height))",
-            0.0
-          ]
+          "position": [ 0.0, "v.two_handed_map ? -19.2 * (1.0 - v.player_arm_height) : (v.offhand_map_or_photo ? -19.2 : -9.6) * (1.0 - c.player_offhand_arm_height)", 0.0 ]
         },
         "leftitem": {
-          "scale": "v.off_hand_item_visible"
+          "scale": "!v.off_hand_item_just_swapped"
         },
         "rightarm": {
-          "position": [
-            0.0,
-            "(v.main_hand_map_equipped ? -19.2 : -9.6) * (1.0 - v.player_arm_height)",
-            0.0
-          ]
+          "position": [ 0.0, "(v.mainhand_map_or_photo ? -19.2 : -9.6) * (1.0 - v.player_arm_height)", 0.0 ]
         },
         "rightitem": {
-          "scale": "v.main_hand_item_visible"
+          "scale": "!v.main_hand_item_just_swapped"
         }
       }
     },
@@ -47,24 +39,16 @@
       "loop": true,
       "bones": {
         "leftarm": {
-          "position": [
-            0.0,
-            "v.off_hand_map_equipped ? 0.0 : (v.main_hand_map_equipped && !v.off_hand_shield_equipped ? -19.2 * (1.0 - v.player_arm_height) : -9.6 * (1.0 - c.player_offhand_arm_height))",
-            0.0
-          ]
+          "position": [ 0.0, "q.item_remaining_use_duration('main_hand') > 0.0 ? 0.0 : (v.offhand_map_or_photo ? -19.2 : -9.6) * (1.0 - c.player_offhand_arm_height)", 0.0 ]
         },
         "leftitem": {
-          "scale": "v.off_hand_item_visible"
+          "scale": "!v.off_hand_item_just_swapped"
         },
         "rightarm": {
-          "position": [
-            0.0,
-            "(v.main_hand_map_equipped ? -19.2 : -9.6) * (1.0 - v.player_arm_height)",
-            0.0
-          ]
+          "position": [ 0.0, "!query.is_item_name_any('slot.weapon.offhand', 'minecraft:shield') || query.is_item_name_any('slot.weapon.mainhand', 'minecraft:shield') && query.item_remaining_use_duration('main_hand') > 0.0 ? (v.mainhand_map_or_photo ? -19.2 : -9.6) * (1.0 - v.player_arm_height)", 0.0 ]
         },
         "rightitem": {
-          "scale": "v.main_hand_item_visible"
+          "scale": "!v.main_hand_item_just_swapped"
         }
       }
     },
@@ -152,34 +136,20 @@
     "animation.player.first_person.attack_rotation": {
       "loop": true,
       "bones": {
-        "rightarm": {
-          "position": [
-            "-4.8 * math.sin(math.sqrt(variable.attack_time) * 180.0) + math.cos(variable.first_person_y_rotation_factor) * (math.cos(variable.first_person_z_rotation_factor) * -2.180725509 + math.sin(variable.first_person_z_rotation_factor) * -3.4970488991) + math.sin(variable.first_person_y_rotation_factor) * 0.8976121499 - this",
-            "6.4 * math.sin(math.sqrt(variable.attack_time) * 360.0) - math.sin(variable.first_person_z_rotation_factor) * -2.180725509 + math.cos(variable.first_person_z_rotation_factor) * -3.4970488991",
-            "6.4 * math.sin(variable.attack_time * 180.0) - math.sin(variable.first_person_y_rotation_factor) * (math.cos(variable.first_person_z_rotation_factor) * -2.180725509 + math.sin(variable.first_person_z_rotation_factor) * -3.4970488991) + math.cos(variable.first_person_y_rotation_factor) * 0.8976121499 - this"
-          ],
+        "leftarm": {
+          "position": [ "2.8232865666 + 4.8 * math.sin(math.sqrt(variable.attack_time) * 180.0) + math.cos(-variable.first_person_y_rotation_factor) * (math.cos(-variable.first_person_z_rotation_factor) * 2.180725509 + math.sin(-variable.first_person_z_rotation_factor) * -3.4970488991) + math.sin(-variable.first_person_y_rotation_factor) * 0.8976121499 - this", "3.4970488991 + 6.4 * math.sin(math.sqrt(variable.attack_time) * 360.0) - math.sin(-variable.first_person_z_rotation_factor) * 2.180725509 + math.cos(-variable.first_person_z_rotation_factor) * -3.4970488991", "0.9072981572 + 6.4 * math.sin(variable.attack_time * 180.0) - math.sin(-variable.first_person_y_rotation_factor) * (math.cos(-variable.first_person_z_rotation_factor) * 2.180725509 + math.sin(-variable.first_person_z_rotation_factor) * -3.4970488991) + math.cos(-variable.first_person_y_rotation_factor) * 0.8976121499 - this" ],
           "rotation": [
-            {
-              "y": "variable.first_person_y_rotation_factor"
-            },
-            {
-              "z": "variable.first_person_z_rotation_factor"
-            }
+            { "y": "-variable.first_person_y_rotation_factor" },
+            { "z": "-variable.first_person_z_rotation_factor" },
+            { "y": -45.0 }
           ]
         },
-        "leftarm": {
-          "position": [
-            "4.  * math.sin(math.sqrt(variable.attack_time) * 180.0) + math.cos(-variable.first_person_y_rotation_factor) * (math.cos(-variable.first_person_z_rotation_factor) * 2.180725509 + math.sin(-variable.first_person_z_rotation_factor) * -3.4970488991) + math.sin(-variable.first_person_y_rotation_factor) * 0.8976121499 - this",
-            "6.4 * math.sin(math.sqrt(variable.attack_time) * 360.0) - math.sin(-variable.first_person_z_rotation_factor) * 2.180725509 + math.cos(-variable.first_person_z_rotation_factor) * -3.4970488991",
-            "6.4 * math.sin(variable.attack_time * 180.0) - math.sin(-variable.first_person_y_rotation_factor) * (math.cos(-variable.first_person_z_rotation_factor) * 2.180725509 + math.sin(-variable.first_person_z_rotation_factor) * -3.4970488991) + math.cos(-variable.first_person_y_rotation_factor) * 0.8976121499 - this"
-          ],
+        "rightarm": {
+          "position": [ "-2.8232865666 - 4.8 * math.sin(math.sqrt(variable.attack_time) * 180.0) + math.cos(variable.first_person_y_rotation_factor) * (math.cos(variable.first_person_z_rotation_factor) * -2.180725509 + math.sin(variable.first_person_z_rotation_factor) * -3.4970488991) + math.sin(variable.first_person_y_rotation_factor) * 0.8976121499 - this", "3.4970488991 + 6.4 * math.sin(math.sqrt(variable.attack_time) * 360.0) - math.sin(variable.first_person_z_rotation_factor) * -2.180725509 + math.cos(variable.first_person_z_rotation_factor) * -3.4970488991", "0.9072981572 + 6.4 * math.sin(variable.attack_time * 180.0) - math.sin(variable.first_person_y_rotation_factor) * (math.cos(variable.first_person_z_rotation_factor) * -2.180725509 + math.sin(variable.first_person_z_rotation_factor) * -3.4970488991) + math.cos(variable.first_person_y_rotation_factor) * 0.8976121499 - this" ],
           "rotation": [
-            {
-              "y": "-variable.first_person_y_rotation_factor"
-            },
-            {
-              "z": "-variable.first_person_z_rotation_factor"
-            }
+            { "y": "variable.first_person_y_rotation_factor" },
+            { "z": "variable.first_person_z_rotation_factor" },
+            { "y": 45.0 }
           ]
         }
       }
@@ -260,31 +230,33 @@
       "loop": true,
       "override_previous_animation": true,
       "bones": {
-        "rightitem": {
+        "leftitem": {
           "position": [
-            "8.96 - 4.4570912 * (1.0 - variable.is_vertical_splitscreen * 0.5) + 0.3698288796 * variable.bow_charge_amount + 0.0088770444 * variable.bow_shake_amount - this",
-            "22.13510192 - 9.6 * math.clamp(1.0 - variable.item_use_duration * 0.4, 0.0, 1.0) + 0.1257875518 * variable.bow_charge_amount + 0.0596991761 * variable.bow_shake_amount - this",
-            "9.00295504 - 0.5069557097 * variable.bow_charge_amount + 0.0212886459 * variable.bow_shake_amount - this"
+            "-8.96 + (q.item_remaining_use_duration('off_hand') > 0.0 ? 4.4570912 * (1.0 - variable.is_vertical_splitscreen * 0.5) - 0.3698288796 * v.bow_charge_amount - 0.0088770444 * v.bow_shake_amount : 0.0) - this",
+            "19.2 + (q.item_remaining_use_duration('off_hand') > 0.0 ? 2.93510192 - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) + 0.1257875518 * v.bow_charge_amount + 0.0596991761 * v.bow_shake_amount : 0.0) - this",
+            "11.52 + (q.item_remaining_use_duration('off_hand') > 0.0 ? -2.51704496 - 0.5069557097 * v.bow_charge_amount + 0.0212886459 * variable.bow_shake_amount : 0.0) - this"
           ],
           "rotation": [
-            {
-              "x": -13.935
-            },
-            {
-              "y": -35.3
-            },
-            {
-              "z": 9.785
-            },
-            {
-              "y": 180.0
-            }
+            { "x": "q.item_remaining_use_duration('off_hand') > 0.0 ? -13.935" },
+            { "y": "q.item_remaining_use_duration('off_hand') > 0.0 ? 35.3" },
+            { "z": "q.item_remaining_use_duration('off_hand') > 0.0 ? -9.785" },
+            { "y": 180.0 }
           ],
-          "scale": [
-            1.0,
-            1.0,
-            "1.0 + variable.bow_charge_amount * 0.2"
-          ]
+          "scale": [ 1.0, 1.0, "1.0 + (q.item_remaining_use_duration('off_hand') > 0.0 ? v.bow_charge_amount * 0.2 : 0.0)" ]
+        },
+        "rightitem": {
+          "position": [
+            "8.96 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -4.4570912 * (1.0 - variable.is_vertical_splitscreen * 0.5) + 0.3698288796 * variable.bow_charge_amount + 0.0088770444 * variable.bow_shake_amount : 0.0) - this",
+            "19.2 + (q.item_remaining_use_duration('main_hand') > 0.0 ? 2.93510192 - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) + 0.1257875518 * v.bow_charge_amount + 0.0596991761 * v.bow_shake_amount : 0.0) - this",
+            "11.52 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -2.51704496 - 0.5069557097 * v.bow_charge_amount + 0.0212886459 * v.bow_shake_amount : 0.0) - this"
+          ],
+          "rotation": [
+            { "x": "q.item_remaining_use_duration('main_hand') > 0.0 ? -13.935 : 0.0" },
+            { "y": "q.item_remaining_use_duration('main_hand') > 0.0 ? -35.3 : 0.0" },
+            { "z": "q.item_remaining_use_duration('main_hand') > 0.0 ? 9.785 : 0.0" },
+            { "y": 180.0 }
+          ],
+          "scale": [ 1.0, 1.0, "1.0 + (q.item_remaining_use_duration('main_hand') > 0.0 ? v.bow_charge_amount * 0.2 : 0.0)" ]
         }
       }
     },
@@ -294,42 +266,44 @@
       "bones": {
         "leftarm": {
           "position": [
-            "-3.0 + variable.crossbow_charge_amount - this",
-            "-4.0 + variable.crossbow_charge_amount - 9.6 * math.clamp(1.0 - variable.item_use_duration * 0.4, 0.0, 1.0) - this",
-            "8.0 - 2.0 * variable.crossbow_charge_amount - this"
+            "-3.0 + v.crossbow_charge_amount - this",
+            "-4.0 + v.crossbow_charge_amount - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) - this",
+            "8.0 - 2.0 * v.crossbow_charge_amount - this"
           ],
           "rotation": [
-            "30.0 - 30.0 * variable.crossbow_charge_amount",
-            "10.0 * variable.crossbow_charge_amount",
+            "30.0 - 30.0 * v.crossbow_charge_amount",
+            "10.0 * v.crossbow_charge_amount",
             -110.0
           ],
           "scale": 0.68
         },
-        "rightitem": {
+        "leftitem": {
           "position": [
-            "8.96 - 7.6570912 * (1.0 - variable.is_vertical_splitscreen * 0.5) + 0.5814452336 * variable.crossbow_charge_amount + 0.0045450970 * variable.crossbow_shake_amount - this",
-            "17.689808 - 9.6 * math.clamp(1.0 - variable.item_use_duration * 0.4, 0.0, 1.0) + 0.0553060468 * variable.crossbow_charge_amount + 0.0596620190 * variable.crossbow_shake_amount - this",
-            "10.60295504 - 0.2616537435 * variable.crossbow_charge_amount + 0.0227109131 * variable.crossbow_shake_amount - this"
+            "-8.96 + (q.item_remaining_use_duration('off_hand') > 0.0 ? 7.6570912 * (1.0 - v.is_vertical_splitscreen * 0.5) - 0.5814452336 * v.crossbow_charge_amount - 0.0045450970 * v.crossbow_shake_amount : 0.0) - this",
+            "19.2 + (q.item_remaining_use_duration('off_hand') > 0.0 ? -1.510192 - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) + 0.0553060468 * v.crossbow_charge_amount + 0.0596620190 * v.crossbow_shake_amount : 0.0) - this",
+            "11.52 + (q.item_remaining_use_duration('off_hand') > 0.0 ? -0.91704496 - 0.2616537435 * v.crossbow_charge_amount + 0.0227109131 * v.crossbow_shake_amount : 0.0) - this"
           ],
           "rotation": [
-            {
-              "x": -11.935
-            },
-            {
-              "y": -65.3
-            },
-            {
-              "z": 9.785
-            },
-            {
-              "y": 180.0
-            }
+            { "x": "q.item_remaining_use_duration('off_hand') > 0.0 ? -11.935 : 0.0" },
+            { "y": "q.item_remaining_use_duration('off_hand') > 0.0 ? 65.3 : 0.0" },
+            { "z": "q.item_remaining_use_duration('off_hand') > 0.0 ? -9.785 : 0.0" },
+            { "y": 180.0 }
           ],
-          "scale": [
-            1.0,
-            1.0,
-            "1.0 + variable.crossbow_charge_amount * 0.2"
-          ]
+          "scale": [ 1.0, 1.0, "1.0 + (q.item_remaining_use_duration('off_hand') > 0.0 ? v.crossbow_charge_amount * 0.2 : 0.0)" ]
+        },
+        "rightitem": {
+          "position": [
+            "8.96 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -7.6570912 * (1.0 - v.is_vertical_splitscreen * 0.5) + 0.5814452336 * v.crossbow_charge_amount + 0.0045450970 * v.crossbow_shake_amount : 0.0) - this",
+            "19.2 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -1.510192 - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) + 0.0553060468 * v.crossbow_charge_amount + 0.0596620190 * v.crossbow_shake_amount : 0.0) - this",
+            "11.52 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -0.91704496 - 0.2616537435 * v.crossbow_charge_amount + 0.0227109131 * v.crossbow_shake_amount : 0.0) - this"
+          ],
+          "rotation": [
+            { "x": "q.item_remaining_use_duration('main_hand') > 0.0 ? -11.935 : 0.0" },
+            { "y": "q.item_remaining_use_duration('main_hand') > 0.0 ? -65.3 : 0.0" },
+            { "z": "q.item_remaining_use_duration('main_hand') > 0.0 ? 9.785 : 0.0" },
+            { "y": 180.0 }
+          ],
+          "scale": [ 1.0, 1.0, "1.0 + (q.item_remaining_use_duration('main_hand') > 0.0 ? v.crossbow_charge_amount * 0.2 : 0.0)" ]
         }
       }
     },
@@ -337,62 +311,72 @@
       "loop": true,
       "override_previous_animation": true,
       "bones": {
+        "leftitem": {
+          "position": [
+            "-8.96 + (q.item_remaining_use_duration('off_hand') > 0.0 ? 8.0 * (1.0 - v.is_vertical_splitscreen * 0.5) - 1.8491443980 * v.trident_charge_amount - 0.0089578869 * v.trident_shake_amount : 0.0) - this",
+            "19.2 + (q.item_remaining_use_duration('off_hand') > 0.0 ? 11.2 - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) + 2.1393304810 * v.trident_charge_amount + 0.0310262520 * v.trident_shake_amount : 0.0) - this",
+            "11.52 + (q.item_remaining_use_duration('off_hand') > 0.0 ? -1.6 - 1.4979753295 * v.trident_charge_amount + 0.0552681623 * v.trident_shake_amount : 0.0) - this" ],
+          "rotation": [
+            { "x": "q.item_remaining_use_duration('off_hand') > 0.0 ? -55.0 : 0.0" },
+            { "y": "q.item_remaining_use_duration('off_hand') > 0.0 ? 35.3 : 0.0" },
+            { "z": "q.item_remaining_use_duration('off_hand') > 0.0 ? -9.785 : 0.0" },
+            { "y": 180.0 }
+          ],
+          "scale": [ 1.0, 1.0, "1.0 + (q.item_remaining_use_duration('off_hand') > 0.0 ? v.trident_charge_amount * 0.2 : 0.0)" ]
+        },
         "rightitem": {
           "position": [
-            "8.96 - 8.0 * (1.0 - variable.is_vertical_splitscreen * 0.5) + 1.8491443980 * variable.trident_charge_amount + 0.0089578869 * variable.trident_shake_amount - this",
-            "30.4 - 9.6 * math.clamp(1.0 - variable.item_use_duration * 0.4, 0.0, 1.0) + 2.1393304810 * variable.trident_charge_amount + 0.0310262520 * variable.trident_shake_amount - this",
-            "9.92 - 1.4979753295 * variable.trident_charge_amount + 0.0552681623 * variable.trident_shake_amount - this"
-          ],
+            "8.96 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -8.0 * (1.0 - v.is_vertical_splitscreen * 0.5) + 1.8491443980 * v.trident_charge_amount + 0.0089578869 * v.trident_shake_amount : 0.0) - this",
+            "19.2 + (q.item_remaining_use_duration('main_hand') > 0.0 ? 11.2 - 9.6 * math.clamp(1.0 - v.item_use_duration * 0.4, 0.0, 1.0) + 2.1393304810 * v.trident_charge_amount + 0.0310262520 * v.trident_shake_amount : 0.0) - this",
+            "11.52 + (q.item_remaining_use_duration('main_hand') > 0.0 ? -1.6 - 1.4979753295 * v.trident_charge_amount + 0.0552681623 * v.trident_shake_amount : 0.0) - this" ],
           "rotation": [
-            {
-              "x": -55.0
-            },
-            {
-              "y": -35.3
-            },
-            {
-              "z": 9.785
-            },
-            {
-              "y": 180.0
-            }
+            { "x": "q.item_remaining_use_duration('main_hand') > 0.0 ? -55.0 : 0.0" },
+            { "y": "q.item_remaining_use_duration('main_hand') > 0.0 ? -35.3 : 0.0" },
+            { "z": "q.item_remaining_use_duration('main_hand') > 0.0 ? 9.785 : 0.0" },
+            { "y": 180.0 }
           ],
-          "scale": [
-            1.0,
-            1.0,
-            "1.0 + variable.trident_charge_amount * 0.2"
-          ]
-        }
+          "scale": [ 1.0, 1.0, "1.0 + (q.item_remaining_use_duration('main_hand') > 0.0 ? v.trident_charge_amount * 0.2 : 0.0)" ]
+        }      
       }
     },
     "animation.player.first_person.melee_spear_hold": {
       "loop": true,
       "bones": {
-        "rightitem": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ]
+        "leftarm": {
+          "position": [ 0.0, "v.offhand_spear_equipped ? -9.12 * (1.0 - c.player_offhand_arm_height) : 0.0", 0.0 ]
+        },
+        "rightarm": {
+          "position": [ 0.0, "v.melee_spear_equipped ? -9.12 * (1.0 - v.player_arm_height) : 0.0", 0.0 ]
         }
       }
     },
     "animation.player.first_person.melee_spear_use": {
       "loop": true,
       "bones": {
-        "rightitem": {
+        "leftitem": {
           "position": [
-            "v.melee_spear_use_item_rotation_y = math.clamp(math.inverse_lerp(0.5, 0.55, v.melee_spear_use_raise_progress), 0.0, 1.0) * -90.0 + v.melee_spear_use_sway_progress * 90.0 + v.melee_spear_use_sway_scale_slow * 2.0; return v.melee_spear_use_raise_progress * 2.4 + v.melee_spear_use_raise_progress_end * -0.8 + v.melee_spear_use_sway_progress * -1.6 + v.melee_spear_use_sway_scale_slow * 0.08 + 2.4 + math.cos(v.melee_spear_use_item_rotation_y) * -2.4;",
-            "v.melee_spear_use_item_rotation_x = math.ease_in_out_back(0.0, 65.0, v.melee_spear_use_raise_progress) + v.melee_spear_use_lower_progress * 35.0 + v.melee_spear_use_raise_back_progress * -100.0 + v.melee_spear_use_sway_scale_fast * 0.5; return v.melee_spear_use_raise_progress * -1.2 + v.melee_spear_use_raise_progress_middle * 1.2 + v.melee_spear_use_sway_scale_fast * 0.16 + 1.6 + math.cos(-v.melee_spear_use_item_rotation_x) * (-1.6 - 16.0 * v.melee_spear_use_hit_feedback_amount) + math.sin(-v.melee_spear_use_item_rotation_x) * -math.sin(v.melee_spear_use_item_rotation_y) * -2.4;",
-            "v.melee_spear_use_raise_progress_start * -0.8 + v.melee_spear_use_raise_progress_end * 0.8 + v.melee_spear_use_sway_scale_slow * -0.08 - math.sin(-v.melee_spear_use_item_rotation_x) * (-1.6 - 16.0 * v.melee_spear_use_hit_feedback_amount) + math.cos(-v.melee_spear_use_item_rotation_x) * -math.sin(v.melee_spear_use_item_rotation_y) * -2.4"
+            "v.fp_melee_spear_use_item_rotation_y = math.clamp(math.inverse_lerp(0.5, 0.55, v.melee_spear_use_raise_progress), 0.0, 1.0) * -90.0 + v.melee_spear_use_sway_progress * 90.0 + v.melee_spear_use_sway_scale_slow * 2.0; return v.offhand_melee_spear_equipped ? v.melee_spear_use_raise_progress * -2.4 + v.melee_spear_use_raise_progress_end * 0.8 + v.melee_spear_use_sway_progress * 1.6 + v.melee_spear_use_sway_scale_slow * -0.08 - 2.4 + math.cos(-v.fp_melee_spear_use_item_rotation_y) * 2.4 : 0.0;",
+
+            "v.fp_melee_spear_use_item_rotation_x = math.ease_in_out_back(0.0, 65.0, v.melee_spear_use_raise_progress) + v.melee_spear_use_lower_progress * 35.0 + v.melee_spear_use_raise_back_progress * -100.0 + v.melee_spear_use_sway_scale_fast * 0.5; return v.offhand_melee_spear_equipped ? v.melee_spear_use_raise_progress * -1.2 + v.melee_spear_use_raise_progress_middle * 1.2 + v.melee_spear_use_sway_scale_fast * 0.16 + 1.6 + math.cos(-v.fp_melee_spear_use_item_rotation_x) * (-1.6 - 16.0 * v.melee_spear_use_hit_feedback_amount) + math.sin(-v.fp_melee_spear_use_item_rotation_x) * -math.sin(v.fp_melee_spear_use_item_rotation_y) * -2.4 : 0.0;",
+
+            "v.offhand_melee_spear_equipped ? v.melee_spear_use_raise_progress_start * -0.8 + v.melee_spear_use_raise_progress_end * 0.8 + v.melee_spear_use_sway_scale_slow * -0.08 - math.sin(-v.fp_melee_spear_use_item_rotation_x) * (-1.6 - 16.0 * v.melee_spear_use_hit_feedback_amount) + math.cos(-v.fp_melee_spear_use_item_rotation_x) * -math.sin(v.fp_melee_spear_use_item_rotation_y) * -2.4 : 0.0"
           ],
           "rotation": [
-            {
-              "x": "v.melee_spear_use_item_rotation_x"
-            },
-            {
-              "y": "v.melee_spear_use_item_rotation_y"
-            }
+            { "x": "v.offhand_melee_spear_equipped ? v.fp_melee_spear_use_item_rotation_x : 0.0" },
+            { "y": "v.offhand_melee_spear_equipped ? -v.fp_melee_spear_use_item_rotation_y : 0.0" }
+          ]
+        },
+        "rightitem": {
+          "position": [
+            "v.offhand_melee_spear_equipped ? 0.0 : v.melee_spear_use_raise_progress * 2.4 + v.melee_spear_use_raise_progress_end * -0.8 + v.melee_spear_use_sway_progress * -1.6 + v.melee_spear_use_sway_scale_slow * 0.08 + 2.4 + math.cos(v.fp_melee_spear_use_item_rotation_y) * -2.4",
+
+            "v.offhand_melee_spear_equipped ? 0.0 : v.melee_spear_use_raise_progress * -1.2 + v.melee_spear_use_raise_progress_middle * 1.2 + v.melee_spear_use_sway_scale_fast * 0.16 + 1.6 + math.cos(-v.fp_melee_spear_use_item_rotation_x) * (-1.6 - 16.0 * v.melee_spear_use_hit_feedback_amount) + math.sin(-v.fp_melee_spear_use_item_rotation_x) * -math.sin(v.fp_melee_spear_use_item_rotation_y) * -2.4",
+
+            "v.offhand_melee_spear_equipped ? 0.0 : v.melee_spear_use_raise_progress_start * -0.8 + v.melee_spear_use_raise_progress_end * 0.8 + v.melee_spear_use_sway_scale_slow * -0.08 - math.sin(-v.fp_melee_spear_use_item_rotation_x) * (-1.6 - 16.0 * v.melee_spear_use_hit_feedback_amount) + math.cos(-v.fp_melee_spear_use_item_rotation_x) * -math.sin(v.fp_melee_spear_use_item_rotation_y) * -2.4"
+          ],
+          "rotation": [
+            { "x": "v.offhand_melee_spear_equipped ? 0.0 : v.fp_melee_spear_use_item_rotation_x" },
+            { "y": "v.offhand_melee_spear_equipped ? 0.0 : v.fp_melee_spear_use_item_rotation_y" }
           ]
         }
       }
@@ -478,28 +462,13 @@
       "override_previous_animation": true,
       "bones": {
         "leftarm": {
-          "position": [
-            "5.0 - this",
-            "variable.short_arm_offset_left",
-            "-this"
-          ],
-          "rotation": [
-            "-this",
-            "-this",
-            "-this"
-          ]
+          "position": [ "(variable.offhand_uses_mirrored_pose ? -8.5 : 5.0) - this", "(variable.offhand_uses_mirrored_pose ? -10.0 : 0.0) + variable.short_arm_offset_left", "(variable.offhand_uses_mirrored_pose ? 12.0 : 0.0) - this" ],
+          "rotation": [ "(variable.offhand_uses_mirrored_pose ? 95.0 + variable.is_using_vr * 7.5 : 0.0) - this", "(variable.offhand_uses_mirrored_pose ? 45.0 - variable.is_using_vr * 7.5 : 0.0) - this", "(variable.offhand_uses_mirrored_pose ? -115.0 + variable.is_using_vr * 2.5 : 0.0) - this" ],
+          "scale": [ "variable.hide_offhand_arm ? 0.0 : 1.0", "variable.hide_offhand_arm ? 0.0 : 1.0", "variable.hide_offhand_arm ? 0.0 : 1.0" ]
         },
         "leftitem": {
-          "position": [
-            "1.0 - this",
-            "-7.0 - this",
-            "-this"
-          ],
-          "rotation": [
-            "-this",
-            "-this",
-            "-this"
-          ]
+          "position": [ "1.0 - this", "-7.0 - this", "-this" ],
+          "rotation": [ "-this", "-this", "-this" ]
         }
       }
     },
@@ -507,112 +476,54 @@
       "loop": true,
       "bones": {
         "leftarm": {
-          "position": [
-            -10.24,
-            "-4.08 + variable.short_arm_offset_left",
-            11.52
-          ],
+          "position": [ -13.0632873666, "-7.5770488991 + variable.short_arm_offset_left", 10.6127018428 ],
           "rotation": [
-            {
-              "z": 120.0
-            },
-            {
-              "x": 200.0
-            },
-            {
-              "y": -135.0
-            },
-            {
-              "x": 180.0
-            },
-            {
-              "z": "-5.7295779513"
-            }
+            { "y": 45.0 },
+            { "z": 120.0 },
+            { "x": 200.0 },
+            { "y": -135.0 },
+            { "x": 180.0 },
+            { "z": "-5.7295779513" }
           ]
         },
         "rightarm": {
-          "position": [
-            10.24,
-            "-4.08 + variable.short_arm_offset_right",
-            11.52
-          ],
+          "position": [ 13.0632873666, "-7.5770488991 + variable.short_arm_offset_right", 10.6127018428 ],
           "rotation": [
-            {
-              "z": -120.0
-            },
-            {
-              "x": 200.0
-            },
-            {
-              "y": 135.0
-            },
-            {
-              "x": 180.0
-            },
-            {
-              "z": "5.7295779513"
-            }
+            { "y": -45.0 },
+            { "z": -120.0 },
+            { "x": 200.0 },
+            { "y": 135.0 },
+            { "x": 180.0 },
+            { "z": "5.7295779513" }
           ]
         }
       }
     },
-    "animation.player.first_person.item_main_hand": {
-      "loop": true,
+    "animation.player.first_person.item_main_hand" : {
+      "loop" : true,
       "override_previous_animation": true,
-      "bones": {
+      "bones" : {
         "rightarm": {
-          "position": [
-            "-this",
-            "-22.0 + variable.short_arm_offset_right",
-            "-this"
-          ],
-          "rotation": [
-            "-this",
-            "-this",
-            "-this"
-          ]
+          "position" : [ "-this", "-22.0 + variable.short_arm_offset_right", "-this" ],
+          "rotation": [ "-this", "-this", "-this" ]
         },
         "rightitem": {
-          "position": [
-            "8.96 - this",
-            "19.2 - this",
-            "11.52 - this"
-          ],
-          "rotation": [
-            "-this",
-            "180.0 - this",
-            "-this"
-          ]
+          "position" : [ "8.96 - this", "19.2 - this", "11.52 - this" ],
+          "rotation": [ "-this", "180.0 - this", "-this" ]
         }
       }
     },
-    "animation.player.first_person.item_off_hand": {
-      "loop": true,
+    "animation.player.first_person.item_off_hand" : {
+      "loop" : true,
       "override_previous_animation": true,
-      "bones": {
+      "bones" : {
         "leftarm": {
-          "position": [
-            "-this",
-            "-22.0 + variable.short_arm_offset_left",
-            "-this"
-          ],
-          "rotation": [
-            "-this",
-            "-this",
-            "-this"
-          ]
+          "position" : [ "-this", "-22.0 + variable.short_arm_offset_left", "-this" ],
+          "rotation": [ "-this", "-this", "-this" ]
         },
         "leftitem": {
-          "position": [
-            "-8.96 - this",
-            "19.2 - this",
-            "11.52 - this"
-          ],
-          "rotation": [
-            "-this",
-            "180.0 - this",
-            "-this"
-          ]
+          "position" : [ "-8.96 - this", "19.2 - this", "11.52 - this" ],
+          "rotation": [ "-this", "180.0 - this", "-this" ]
         }
       }
     },
@@ -621,57 +532,25 @@
       "override_previous_animation": true,
       "bones": {
         "leftarm": {
-          "position": [
-            "-10.2695116533 + 0.3185174505 * math.floor(variable.short_arm_offset_left) - this",
-            "6.16 - 8.0 * variable.map_angle + math.cos(variable.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(variable.short_arm_offset_left)) + math.sin(variable.map_angle * -85.0) * (-3.5016844246 + 0.2781156502 * math.floor(variable.short_arm_offset_left)) + variable.short_arm_offset_left",
-            "11.52 - math.sin(variable.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(variable.short_arm_offset_left)) + math.cos(variable.map_angle * -85.0) * (-3.5016844246 + 0.2781156502 * math.floor(variable.short_arm_offset_left)) - this"
-          ],
+          "position": [ "-10.2695116533 + 0.3185174505 * math.floor(v.short_arm_offset_left) - this", "6.16 - 8.0 * v.map_angle + math.cos(v.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(v.short_arm_offset_left)) + math.sin(v.map_angle * -85.0) * (-3.5016844246 + 0.2781156502 * math.floor(v.short_arm_offset_left)) + v.short_arm_offset_left", "11.52 - math.sin(v.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(v.short_arm_offset_left)) + math.cos(v.map_angle * -85.0) * (-3.5016844246 + 0.2781156502 * math.floor(v.short_arm_offset_left)) - this" ],
           "rotation": [
-            {
-              "x": "variable.map_angle * -85.0"
-            },
-            {
-              "y": "-182.0"
-            },
-            {
-              "x": 45.0
-            },
-            {
-              "z": -41.0
-            },
-            {
-              "x": 180.0
-            },
-            {
-              "z": "-5.7295779513"
-            }
+            { "x": "v.map_angle * -85.0" },
+            { "y": "-182.0" },
+            { "x": 45.0 },
+            { "z": -41.0 },
+            { "x": 180.0 },
+            { "z": "-5.7295779513" }
           ]
         },
         "rightarm": {
-          "position": [
-            "10.4887607967 - 0.3371419250 * math.floor(variable.short_arm_offset_right) - this",
-            "6.16 - 8.0 * variable.map_angle + math.cos(variable.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(variable.short_arm_offset_right)) + math.sin(variable.map_angle * -85.0) * (-2.7767895773 + 0.2552195203 * math.floor(variable.short_arm_offset_right)) + variable.short_arm_offset_right",
-            "11.52 - math.sin(variable.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(variable.short_arm_offset_right)) + math.cos(variable.map_angle * -85.0) * (-2.7767895773 + 0.2552195203 * math.floor(variable.short_arm_offset_right)) - this"
-          ],
+          "position": [ "10.4887607967 - 0.3371419250 * math.floor(v.short_arm_offset_right) - this", "6.16 - 8.0 * v.map_angle + math.cos(v.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(v.short_arm_offset_right)) + math.sin(v.map_angle * -85.0) * (-2.7767895773 + 0.2552195203 * math.floor(v.short_arm_offset_right)) + v.short_arm_offset_right", "11.52 - math.sin(v.map_angle * -85.0) * (-13.3234881541 + 0.2668301310 * math.floor(v.short_arm_offset_right)) + math.cos(v.map_angle * -85.0) * (-2.7767895773 + 0.2552195203 * math.floor(v.short_arm_offset_right)) - this" ],
           "rotation": [
-            {
-              "x": "variable.map_angle * -85.0"
-            },
-            {
-              "y": "-182.0"
-            },
-            {
-              "x": 45.0
-            },
-            {
-              "z": 41.0
-            },
-            {
-              "x": 180.0
-            },
-            {
-              "z": "5.7295779513"
-            }
+            { "x": "v.map_angle * -85.0" },
+            { "y": "-182.0" },
+            { "x": 45.0 },
+            { "z": 41.0 },
+            { "x": 180.0 },
+            { "z": "5.7295779513" }
           ]
         }
       }

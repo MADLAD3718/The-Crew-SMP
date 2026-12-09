@@ -22,7 +22,6 @@
       },
       "animations": {
         "wield": "animation.crossbow.wield",
-        "wield_offhand": "animation.crossbow.wield_offhand",
         "wield_first_person_pull": "animation.grappling_hook.wield_first_person_pull"
       },
       "scripts": {
@@ -40,9 +39,6 @@
         "animate": [
           {
             "wield": "c.item_slot == 'main_hand'"
-          },
-          {
-            "wield_offhand": "v.is_in_offhand"
           },
           {
             "wield_first_person_pull": "q.main_hand_item_use_duration > 0.0f && c.is_first_person && c.item_slot == 'main_hand'"

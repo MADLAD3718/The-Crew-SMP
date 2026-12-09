@@ -10,7 +10,7 @@
         "texture.pattern"
       ],
       "part_visibility": [
-        { "shield": "variable.is_first_person ? (query.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') ? query.main_hand_item_use_duration == 0.0 : 1.0) : 1.0" }
+        { "shield": "v.is_first_person ? (query.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow', 'tcsmp:grappling_hook') ? query.main_hand_item_use_duration == 0.0 : 1.0) : 1.0" }
       ]
     }
   }

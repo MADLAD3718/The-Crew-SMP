@@ -13,8 +13,8 @@
           "rotation": [ 28.65, 0.0, -28.65 ]
         },
         "body": {
-          "position": [ "math.sin(90.0 * variable.liedownamount) * 8.0 - 4.0 * variable.liedownamount", "math.cos(90.0 * variable.liedownamount) * 13.0 + 3.0 * variable.liedownamount - 13.0 + (math.sin(90.0 * variable.liedownamount) * 5.0 - math.cos(90.0 * variable.liedownamount) * 9.0 - variable.liedownamount * 9.0 + 9.0 + query.is_baby * 5.0) * variable.lieonplayer", "2.0 * variable.liedownamount" ],
-          "rotation": [ 0.0, 0.0, "math.lerprotate(0.0, 90.0, variable.liedownamount)" ]
+          "position": [ "math.sin(90.0 * v.liedownamount) * 8.0 - 4.0 * v.liedownamount", "math.cos(90.0 * v.liedownamount) * 13.0 + 3.0 * v.liedownamount - 13.0 + (math.sin(90.0 * v.liedownamount) * 5.0 - math.cos(90.0 * v.liedownamount) * 9.0 - v.liedownamount * 9.0 + 9.0 + q.is_baby * 5.0) * v.lieonplayer", "2.0 * v.liedownamount" ],
+          "rotation": [ 0.0, 0.0, "math.lerprotate(0.0, 90.0, v.liedownamount)" ]
         },
         "frontlegl": {
           "position": [ 0.0, -1.0, -1.5 ],
@@ -26,15 +26,15 @@
         },
         "head": {
           "position": [ -0.1, 0.0, -0.5 ],
-          "rotation": [ "math.lerprotate(0.0, -this, variable.liedownamount)", "math.lerprotate(0.0, 72.81 - this, variable.liedownamount)", "math.lerprotate(0.0, 17.19 - this, variable.liedownamount)" ]
+          "rotation": [ "math.lerprotate(0.0, -this, v.liedownamount)", "math.lerprotate(0.0, 72.81 - this, v.liedownamount)", "math.lerprotate(0.0, 17.19 - this, v.liedownamount)" ]
         },
         "tail1": {
           "position": [ 0.0, 0.0, 0.0 ],
-          "rotation": [ "math.lerprotate(0.0, 45.84 - this, variable.liedownamounttail)", 0.0, 0.0 ]
+          "rotation": [ "math.lerprotate(0.0, 45.84 - this, v.liedownamounttail)", 0.0, 0.0 ]
         },
         "tail2": {
-          "position": [ 0.0, "math.sin(math.lerprotate(51.57, 45.84, variable.liedownamounttail)) * -6.0 + math.cos(math.lerprotate(51.57, 45.84, variable.liedownamounttail)) * -5.0 + 5.0", "math.sin(math.lerprotate(51.57, 45.84, variable.liedownamounttail)) * -5.0 + math.cos(math.lerprotate(51.57, 45.84, variable.liedownamounttail)) * 6.0 - 6.0" ],
-          "rotation": [ "math.lerprotate(0.0, -68.76 - this, variable.liedownamounttail)", 0.0, 0.0 ]
+          "position": [ 0.0, "math.sin(math.lerprotate(51.57, 45.84, v.liedownamounttail)) * -6.0 + math.cos(math.lerprotate(51.57, 45.84, v.liedownamounttail)) * -5.0 + 5.0", "math.sin(math.lerprotate(51.57, 45.84, v.liedownamounttail)) * -5.0 + math.cos(math.lerprotate(51.57, 45.84, v.liedownamounttail)) * 6.0 - 6.0" ],
+          "rotation": [ "math.lerprotate(0.0, -68.76 - this, v.liedownamounttail)", 0.0, 0.0 ]
         }
       }
     },
@@ -79,22 +79,22 @@
       "bones": {
         "backlegl": {
           "position": [ 0.0, 1.0, 0.0 ],
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "backlegr": {
           "position": [ 0.0, 1.0, 0.0 ],
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "body": {
           "position": [ 0.0, -1.0, 0.0 ]
         },
         "frontlegl": {
           "position": [ 0.0, 1.0, 0.0 ],
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "frontlegr": {
           "position": [ 0.0, 1.0, 0.0 ],
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "head": {
           "position": [ 0.0, -1.0, 0.0 ]
@@ -104,7 +104,7 @@
         },
         "tail2": {
           "position": [ 0.0, -3.0, -6.0 ],
-          "rotation": [ "9.0 + math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 57.3) * 27.0 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "9.0 + math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 57.3) * 27.0 * q.modified_move_speed - this", 0.0, 0.0 ]
         }
       }
     },
@@ -112,23 +112,23 @@
       "loop": true,
       "bones": {
         "backlegl": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "backlegr": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 17.19) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 17.19) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "frontlegl": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 197.19) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 197.19) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "frontlegr": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "tail1": {
           "rotation": [ "90.0 - this", 0.0, 0.0 ]
         },
         "tail2": {
           "position": [ 0.0, -3.0, -6.0 ],
-          "rotation": [ "9.0 + math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 57.3) * 18.0 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "9.0 + math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 57.3) * 18.0 * q.modified_move_speed - this", 0.0, 0.0 ]
         }
       }
     },
@@ -136,20 +136,20 @@
       "loop": true,
       "bones": {
         "backlegl": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "backlegr": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "frontlegl": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17 + 180.0) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "frontlegr": {
-          "rotation": [ "math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 38.17) * 57.3 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 38.17) * 57.3 * q.modified_move_speed - this", 0.0, 0.0 ]
         },
         "tail2": {
           "position": [ 0.0, -2.80799, -6.18749 ],
-          "rotation": [ "47.43 + math.cos(query.modified_distance_moved / (query.model_scale * 16.0) * 57.3) * 45.0 * query.modified_move_speed * (query.is_baby ? 0.23 / 0.35 : 1.0) - this", 0.0, 0.0 ]
+          "rotation": [ "47.43 + math.cos(q.modified_distance_moved / (q.model_scale * 16.0) * 57.3) * 45.0 * q.modified_move_speed - this", 0.0, 0.0 ]
         }
       }
     }

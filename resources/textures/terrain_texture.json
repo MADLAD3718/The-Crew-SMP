@@ -2,6 +2,82 @@
   "resource_pack_name": "tcsmp",
   "texture_name": "atlas.terrain",
   "texture_data": {
+    "acacia_sign_carried": {
+      "textures": "textures/items/sign_acacia"
+    },
+    "bamboo_sign_carried": {
+      "textures": "textures/items/bamboo_sign"
+    },
+    "birch_sign_carried": {
+      "textures": "textures/items/sign_birch"
+    },
+    "cake_carried": {
+      "textures": "textures/items/cake"
+    },
+    "carrots_carried": {
+      "textures": "textures/items/carrot"
+    },
+    "cherry_sign" : {
+      "textures" : "textures/blocks/cherry_planks"
+    },
+    "cherry_sign_carried": {
+      "textures": "textures/items/cherry_sign"
+    },
+    "comparator_carried": {
+      "textures": "textures/items/comparator"
+    },
+    "crimson_sign_carried": {
+      "textures": "textures/items/sign_crimson"
+    },
+    "darkoak_sign_carried": {
+      "textures": "textures/items/sign_darkoak"
+    },
+    "grass_carried_top": {
+      "textures": {
+        "overlay_color": "#79c05a",
+        "path": "textures/blocks/grass_top"
+      }
+    },
+    "jungle_sign_carried": {
+      "textures": "textures/items/sign_jungle"
+    },
+    "pale_oak_sign_carried": {
+      "textures": "textures/items/pale_oak_sign"
+    },
+    "poplar_sign_carried": {
+      "textures": "textures/items/poplar_sign"
+    },
+    "mangrove_sign_carried": {
+      "textures": "textures/items/mangrove_sign"
+    },
+    "potatoes_carried": {
+      "textures": "textures/items/potato"
+    },
+    "repeater_carried": {
+      "textures": "textures/items/repeater"
+    },
+    "sign_carried": {
+      "textures": "textures/items/sign"
+    },
+    "spruce_sign_carried": {
+      "textures": "textures/items/sign_spruce"
+    },
+    "structure_block": {
+      "textures": [
+        "textures/blocks/structure_block",
+        "textures/blocks/structure_block_save",
+        "textures/blocks/structure_block_load",
+        "textures/blocks/structure_block_corner",
+        "textures/blocks/structure_block_data",
+        "textures/blocks/structure_block_export"
+      ]
+    },
+    "trip_wire_carried": {
+      "textures": "textures/items/string"
+    },
+    "warped_sign_carried": {
+      "textures": "textures/items/sign_warped"
+    },
     "overworld_waystone_interior": {
       "textures": "textures/blocks/waystones/overworld_waystone_interior"
     },

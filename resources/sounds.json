@@ -1,21 +1,21 @@
 {
     "block_sounds": {
         "waystone": {
-            "events" : {
-                "default" : "",
-                "place" : {
-                    "sound" : "place.waystone"
+            "events": {
+                "default": "",
+                "place": {
+                    "sound": "place.waystone"
                 },
-                "break" : {
-                    "sound" : "break.waystone",
-                    "volume" : 0.75
+                "break": {
+                    "sound": "break.waystone",
+                    "volume": 0.75
                 },
-                "item.use.on" : {
-                    "sound" : "use.waystone"
+                "item.use.on": {
+                    "sound": "use.waystone"
                 }
             },
-            "pitch" : 1.0,
-            "volume" : 1.0
+            "pitch": 1.0,
+            "volume": 1.0
         }
     },
     "entity_sounds": {
@@ -34,47 +34,53 @@
                 "volume": 1.0
             },
             "tcsmp:unicorn": {
-                "events" : {
-                    "ambient" : {
-                        "sound" : "mob.unicorn.idle",
-                        "volume" : 1.0
+                "events": {
+                    "ambient": {
+                        "sound": "mob.unicorn.idle",
+                        "volume": 1.0
                     },
-                    "breathe" : {
-                        "pitch" : 1.0,
-                        "sound" : "mob.horse.breathe",
-                        "volume" : 1.0
+                    "breathe": {
+                        "pitch": 1.0,
+                        "sound": "mob.horse.breathe",
+                        "volume": 1.0
                     },
-                    "death" : {
-                        "pitch" : 0.90,
-                        "sound" : "mob.unicorn.death",
-                        "volume" : 0.50
+                    "death": {
+                        "pitch": 0.90,
+                        "sound": "mob.unicorn.death",
+                        "volume": 0.50
                     },
-                    "eat" : {
-                        "pitch" : [ 0.80, 1.20 ],
-                        "sound" : "mob.unicorn.eat",
-                        "volume" : [ 0.50, 1.50 ]
+                    "eat": {
+                        "pitch": [
+                            0.80,
+                            1.20
+                        ],
+                        "sound": "mob.unicorn.eat",
+                        "volume": [
+                            0.50,
+                            1.50
+                        ]
                     },
-                    "hurt" : {
-                        "sound" : "mob.unicorn.hit",
-                        "volume" : 0.450
+                    "hurt": {
+                        "sound": "mob.unicorn.hit",
+                        "volume": 0.450
                     },
-                    "jump" : {
-                        "pitch" : 1.0,
-                        "sound" : "mob.horse.jump",
-                        "volume" : 0.40
+                    "jump": {
+                        "pitch": 1.0,
+                        "sound": "mob.horse.jump",
+                        "volume": 0.40
                     },
-                    "land" : {
-                        "pitch" : 1.0,
-                        "sound" : "mob.horse.land",
-                        "volume" : 0.40
+                    "land": {
+                        "pitch": 1.0,
+                        "sound": "mob.horse.land",
+                        "volume": 0.40
                     },
-                    "saddle" : {
-                        "pitch" : 1.0,
-                        "sound" : "mob.horse.leather",
-                        "volume" : 0.60
+                    "saddle": {
+                        "pitch": 1.0,
+                        "sound": "mob.horse.leather",
+                        "volume": 0.60
                     },
-                    "mad" : "mob.unicorn.angry",
-                    "unsaddle" : "mob.unsaddle"
+                    "mad": "mob.unicorn.angry",
+                    "unsaddle": "mob.unsaddle"
                 },
                 "pitch": [
                     0.80,
@@ -89,69 +95,90 @@
                 "pitch": 1.0,
                 "volume": 1.0
             },
-            "tcsmp:barnacle" : {
-                "events" : {
-                    "ambient" : {
+            "tcsmp:barnacle": {
+                "events": {
+                    "ambient": {
                         "sound": "mob.barnacle.ambient",
-                        "pitch": [ 0.60, 0.80 ],
+                        "pitch": [
+                            0.60,
+                            0.80
+                        ],
                         "volume": 1.0
                     },
-                    "death" : {
+                    "death": {
                         "sound": "mob.barnacle.death",
-                        "pitch": [ 0.60, 0.80 ],
+                        "pitch": [
+                            0.60,
+                            0.80
+                        ],
                         "volume": 1.0
                     },
-                    "hurt" : {
+                    "hurt": {
                         "sound": "mob.barnacle.hurt",
-                        "pitch": [ 0.60, 0.80 ],
+                        "pitch": [
+                            0.60,
+                            0.80
+                        ],
                         "volume": 1.0
                     },
                     "attack": {
                         "sound": "mob.barnacle.attack",
-                        "pitch": [ 0.70, 0.90 ],
+                        "pitch": [
+                            0.70,
+                            0.90
+                        ],
                         "volume": 0.75
                     }
                 },
-                "pitch" : 1.0,
-                "volume" : 1.0
+                "pitch": 1.0,
+                "volume": 1.0
             },
-            "tcsmp:faded_skeleton" : {
-                "events" : {
-                    "ambient" : "mob.faded_skeleton.say",
-                    "death" : "mob.faded_skeleton.death",
-                    "hurt" : {
-                        "sound" : "mob.faded_skeleton.hurt",
-                        "volume" : 0.70
+            "tcsmp:faded_skeleton": {
+                "events": {
+                    "ambient": "mob.faded_skeleton.say",
+                    "death": "mob.faded_skeleton.death",
+                    "hurt": {
+                        "sound": "mob.faded_skeleton.hurt",
+                        "volume": 0.70
                     },
-                    "step" : {
-                        "pitch" : 1.0,
-                        "sound" : "mob.faded_skeleton.step",
-                        "volume" : 1.0
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.faded_skeleton.step",
+                        "volume": 1.0
                     }
                 },
-                "pitch" : [ 0.80, 1.20 ],
-                "volume" : 1.0
+                "pitch": [
+                    0.80,
+                    1.20
+                ],
+                "volume": 1.0
             },
-            "tcsmp:faded_zombie" : {
-                "events" : {
-                    "ambient" : "mob.faded_zombie.say",
-                    "death" : "mob.faded_zombie.death",
-                    "hurt" : "mob.faded_zombie.hurt",
-                    "step" : {
-                        "pitch" : 1.0,
-                        "sound" : "mob.faded_zombie.step",
-                        "volume" : 0.450
+            "tcsmp:faded_zombie": {
+                "events": {
+                    "ambient": "mob.faded_zombie.say",
+                    "death": "mob.faded_zombie.death",
+                    "hurt": "mob.faded_zombie.hurt",
+                    "step": {
+                        "pitch": 1.0,
+                        "sound": "mob.faded_zombie.step",
+                        "volume": 0.450
                     }
                 },
-                "pitch" : [ 0.80, 1.20 ],
-                "volume" : 1.0
+                "pitch": [
+                    0.80,
+                    1.20
+                ],
+                "volume": 1.0
             },
             "tcsmp:seal": {
                 "events": {
                     "ambient": "mob.seal.say",
                     "hurt": {
                         "sound": "mob.seal.hurt",
-                        "pitch": [0.8, 1.2]
+                        "pitch": [
+                            0.8,
+                            1.2
+                        ]
                     },
                     "death": "mob.seal.death"
                 },
@@ -162,6 +189,11 @@
     },
     "individual_event_sounds": {
         "events": {
+            "crossbow.loading.end": {
+                "sound": "crossbow.loading.end",
+                "volume": 1.0,
+                "pitch": 1.0
+            },
             "lt.reaction.epaste2": {
                 "sound": "record.drop_it",
                 "pitch": 1.0,

@@ -16,12 +16,17 @@
 		"animation.player.katana.charge": {
 			"loop": true,
 			"bones": {
+				"rightArm": {
+					"rotation": [ "- 60.0 - this + v.katana_use_norm * 50", "- 15.0 - this", "- 2.5 - this" ]
+				}
+			}
+		},
+		"animation.player.katana.charge_leftarm": {
+			"loop": true,
+			"bones": {
 				"leftArm": {
 					"rotation": [ "-this - 65.0 + v.katana_use_norm * 50.0", "-this", "-this + 35.0 + v.katana_use_norm * 10.0" ],
 					"position": [ 0, 0, 0.5 ]
-				},
-				"rightArm": {
-					"rotation": [ "- 60.0 - this + v.katana_use_norm * 50", "- 15.0 - this", "- 2.5 - this" ]
 				}
 			}
 		},
@@ -103,11 +108,14 @@
 		"animation.player.attack.positions": {
 			"loop": true,
 			"bones": {
+				"body": {
+					"rotation": [ 0.0, "v.left_arm_attack_body_rot_y = math.sin(math.sqrt(v.left_arm_attack_time) * 360.0) * -11.46;", 0.0 ]
+				},
 				"leftarm": {
-					"rotation": [ 0.0, "query.is_sneaking ? variable.attack_body_rot_y", 0.0 ]
+					"rotation": [ 0.0, "q.is_sneaking ? v.attack_body_rot_y", 0.0 ]
 				},
 				"rightarm": {
-					"rotation": [ 0.0, "query.is_sneaking ? variable.attack_body_rot_y", 0.0 ]
+					"rotation": [ 0.0, "q.is_sneaking ? v.attack_body_rot_y", 0.0 ]
 				}
 			}
 		},
@@ -115,13 +123,13 @@
 			"loop": true,
 			"bones": {
 				"body": {
-					"rotation": [ 0.0, "variable.attack_body_rot_y", 0.0 ]
+					"rotation": [ 0.0, "v.attack_body_rot_y + v.left_arm_attack_body_rot_y", 0.0 ]
 				},
 				"leftarm": {
-					"rotation": [ "variable.attack_body_rot_y", 0.0, 0.0 ]
+					"rotation": [ "math.sin(1.0 - math.pow(1.0 - v.left_arm_attack_time, 3.0) * 180.0) * 68.75 - math.sin(v.left_arm_attack_time * 180.0) * -((q.is_gliding ? -45.0 : q.target_x_rotation * v.inversion_factor * (1.0 - v.swim_amount)) - 40.10) * 0.75 + v.attack_body_rot_y", "v.left_arm_attack_body_rot_y * 2.0", "math.sin(v.left_arm_attack_time * 180.0) * 22.92" ]
 				},
 				"rightarm": {
-					"rotation": [ "math.sin(1.0 - math.pow(1.0 - variable.attack_time, 3.0) * 180.0) * 68.75 - math.sin(variable.attack_time * 180.0) * -((query.is_gliding ? -45.0 : query.target_x_rotation * variable.inversion_factor * (1.0 - variable.swim_amount)) - 40.10) * 0.75", "variable.attack_body_rot_y * 2.0", "math.sin(variable.attack_time * 180.0) * -22.92" ]
+					"rotation": [ "math.sin(1.0 - math.pow(1.0 - v.attack_time, 3.0) * 180.0) * 68.75 - math.sin(v.attack_time * 180.0) * -((q.is_gliding ? -45.0 : q.target_x_rotation * v.inversion_factor * (1.0 - v.swim_amount)) - 40.10) * 0.75 - v.left_arm_attack_body_rot_y", "v.attack_body_rot_y * 2.0", "math.sin(v.attack_time * 180.0) * -22.92" ]
 				}
 			}
 		},
@@ -129,21 +137,21 @@
 			"loop": true,
 			"bones": {
 				"body": {
-					"position": [ 0.0, "4.0 * (query.is_riding || variable.is_paperdoll || query.is_emoting ? -4.0 : -5.0 + math.cos(math.lerp(query.target_x_rotation, 0.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0))))", 0.0 ],
-					"rotation": [ 0.0, 0.0, "variable.is_upside_down = 1.0; variable.inversion_factor = -1.0; return 180.0;" ]
+					"position": [ 0.0, "4.0 * (q.is_riding || v.is_paperdoll || q.is_emoting ? -4.0 : -5.0 + math.cos(math.lerp(q.target_x_rotation, 0.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0))))", 0.0 ],
+					"rotation": [ 0.0, 0.0, "v.is_upside_down = 1.0; v.inversion_factor = -1.0; return 180.0;" ]
 				},
 				"leftarm": {
-					"rotation": [ 0.0, 0.0, "query.is_sneaking ? 180.0" ]
+					"rotation": [ 0.0, 0.0, "q.is_sneaking ? 180.0" ]
 				},
 				"leftleg": {
-					"position": [ -3.8, "4.0 * (query.is_riding || variable.is_paperdoll || query.is_emoting ? 2.0 : 1.0 + math.cos(math.lerp(query.target_x_rotation, 0.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0))))", 0.0 ],
+					"position": [ -3.8, "4.0 * (q.is_riding || v.is_paperdoll || q.is_emoting ? 2.0 : 1.0 + math.cos(math.lerp(q.target_x_rotation, 0.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0))))", 0.0 ],
 					"rotation": [ 0.0, 0.0, 180.0 ]
 				},
 				"rightarm": {
-					"rotation": [ 0.0, 0.0, "query.is_sneaking ? 180.0" ]
+					"rotation": [ 0.0, 0.0, "q.is_sneaking ? 180.0" ]
 				},
 				"rightleg": {
-					"position": [ 3.8, "4.0 * (query.is_riding || variable.is_paperdoll || query.is_emoting ? 2.0 : 1.0 + math.cos(math.lerp(query.target_x_rotation, 0.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0))))", 0.0 ],
+					"position": [ 3.8, "4.0 * (q.is_riding || v.is_paperdoll || q.is_emoting ? 2.0 : 1.0 + math.cos(math.lerp(q.target_x_rotation, 0.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0))))", 0.0 ],
 					"rotation": [ 0.0, 0.0, 180.0 ]
 				}
 			}
@@ -152,10 +160,10 @@
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "-math.sin(query.life_time * 76.776372) * 2.865", 0.0, "-(math.cos(query.life_time * 103.13244) * 2.865 + 2.865)" ]
+					"rotation": [ "-math.sin(q.life_time * 76.776372) * 2.865", 0.0, "-(math.cos(q.life_time * 103.13244) * 2.865 + 2.865)" ]
 				},
 				"rightarm": {
-					"rotation": [ "math.sin(query.life_time * 76.776372) * 2.865", 0.0, "math.cos(query.life_time * 103.13244) * 2.865 + 2.865" ]
+					"rotation": [ "math.sin(q.life_time * 76.776372) * 2.865", 0.0, "math.cos(q.life_time * 103.13244) * 2.865 + 2.865" ]
 				}
 			}
 		},
@@ -163,10 +171,10 @@
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "-90.0 + math.lerp(query.target_x_rotation * variable.inversion_factor, -45.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0)) - math.sin(query.life_time * 76.776372) * 2.865 - this", "(variable.swim_amount > 0.0 ? -this) + 28.65 + math.clamp(query.target_y_rotation * variable.inversion_factor, -45.0, 45.0)", "variable.swim_amount > 0.0 ? math.lerp(-(math.cos(query.life_time * 103.13244) * 2.865 + 2.865), 0.0, variable.swim_amount) - this" ]
+					"rotation": [ "-90.0 + math.lerp(q.target_x_rotation * v.inversion_factor, -45.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0)) - math.sin(q.life_time * 76.776372) * 2.865 - this", "(v.swim_amount > 0.0 ? -this) + (q.item_remaining_use_duration('off_hand') > 0.0 ? 5.73 : 28.65) + math.clamp(q.target_y_rotation * v.inversion_factor, -45.0, 45.0)", "v.swim_amount > 0.0 ? math.lerp(-(math.cos(q.life_time * 103.13244) * 2.865 + 2.865), 0.0, v.swim_amount) - this" ]
 				},
 				"rightarm": {
-					"rotation": [ "-90.0 + math.lerp(query.target_x_rotation * variable.inversion_factor, -45.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0)) + math.sin(query.life_time * 76.776372) * 2.865 - this", "(variable.swim_amount > 0.0 ? -this) - 5.73 + math.clamp(query.target_y_rotation * variable.inversion_factor, -45.0, 45.0)", "variable.swim_amount > 0.0 ? math.lerp(math.cos(query.life_time * 103.13244) * 2.865 + 2.865, 0.0, variable.swim_amount) - this" ]
+					"rotation": [ "-90.0 + math.lerp(q.target_x_rotation * v.inversion_factor, -45.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0)) + math.sin(q.life_time * 76.776372) * 2.865 - this", "(v.swim_amount > 0.0 ? -this) + (q.item_remaining_use_duration('off_hand') > 0.0 ? -28.65 : -5.73) + math.clamp(q.target_y_rotation * v.inversion_factor, -45.0, 45.0)", "v.swim_amount > 0.0 ? math.lerp(math.cos(q.life_time * 103.13244) * 2.865 + 2.865, 0.0, v.swim_amount) - this" ]
 				}
 			}
 		},
@@ -174,8 +182,8 @@
 			"loop": true,
 			"bones": {
 				"cape": {
-					"position": [ 0.0, "query.get_root_locator_offset('armor_offset.default_neck', 1) + ((query.armor_texture_slot(1) != -1 && !variable.is_paperdoll) ? 0.85)", "(query.armor_texture_slot(1) != -1 && !variable.is_paperdoll) ? 1.01" ],
-					"rotation": [ "variable.is_paperdoll ? -6.0 : math.lerp(0.0, -106.0, query.cape_flap_amount)", 0.0, 0.0 ]
+					"position": [ 0.0, "q.get_root_locator_offset('armor_offset.default_neck', 1) + ((q.armor_texture_slot(1) != -1 && !v.is_paperdoll) ? 0.85)", "(q.armor_texture_slot(1) != -1 && !v.is_paperdoll) ? 1.1" ],
+					"rotation": [ "v.is_paperdoll ? -6.0 : math.lerp(0.0, -106.0, q.cape_flap_amount)", 0.0, 0.0 ]
 				}
 			}
 		},
@@ -184,10 +192,10 @@
 			"override_previous_animation": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "math.lerp(-55.62, -90.0, 1.0 - variable.item_use_normalized) - math.sin(query.life_time * 76.776372) * 2.865", "math.lerp(22.92, 48.70, 1.0 - variable.item_use_normalized)", "-math.cos(query.life_time * 103.13244) * 2.865 + 2.865" ]
+					"rotation": [ "(q.item_remaining_use_duration('off_hand') > 0.0 ? -55.62 : math.lerp(-55.62, -90.0, 1.0 - q.item_remaining_use_duration('main_hand', 1.0))) - math.sin(q.life_time * 76.776372) * 2.865", "q.item_remaining_use_duration('off_hand') > 0.0 ? 45.84 : math.lerp(22.92, 48.70, 1.0 - q.item_remaining_use_duration('main_hand', 1.0))", "-math.cos(q.life_time * 103.13244) * 2.865 + 2.865" ]
 				},
 				"rightarm": {
-					"rotation": [ "-55.62 + math.sin(query.life_time * 76.776372) * 2.865", -45.84, "math.cos(query.life_time * 103.13244) * 2.865 + 2.865" ]
+					"rotation": [ "(q.item_remaining_use_duration('off_hand') > 0.0 ? math.lerp(-55.62, -90.0, 1.0 - q.item_remaining_use_duration('off_hand', 1.0)) : -55.62) + math.sin(q.life_time * 76.776372) * 2.865", "q.item_remaining_use_duration('off_hand') > 0.0 ? math.lerp(-22.92, -48.70, 1.0 - q.item_remaining_use_duration('off_hand', 1.0)) : -45.84", "math.cos(q.life_time * 103.13244) * 2.865 + 2.865" ]
 				}
 			}
 		},
@@ -195,10 +203,10 @@
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "-85.94 + (variable.swim_amount <= 0.0 ? query.is_sneaking * 0.0) + math.lerp(query.target_x_rotation * variable.inversion_factor, -45.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0)) - math.sin(query.life_time * 76.776372) * 2.865 - this", "34.38 + math.clamp(query.target_y_rotation * variable.inversion_factor, -45.0, 45.0) + query.is_sneaking * variable.attack_body_rot_y - this", "variable.swim_amount > 0.0 ? math.lerp(-(math.cos(query.life_time * 103.13244) * 2.865 + 2.865), 0.0, variable.swim_amount) - this" ]
+					"rotation": [ "(v.offhand_crossbow_has_priority ? -84.27 : -85.94) + (v.swim_amount <= 0.0 ? q.is_sneaking * 0.0) + math.lerp(q.target_x_rotation * v.inversion_factor, -45.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0)) - math.sin(q.life_time * 76.776372) * 2.865 - this", "(v.offhand_crossbow_has_priority ? 17.19 : 34.38) + math.clamp(q.target_y_rotation * v.inversion_factor, -45.0, 45.0) + q.is_sneaking * v.attack_body_rot_y - this", "v.swim_amount > 0.0 ? math.lerp(-(math.cos(q.life_time * 103.13244) * 2.865 + 2.865), 0.0, v.swim_amount) - this" ]
 				},
 				"rightarm": {
-					"rotation": [ "-84.27 + (variable.swim_amount <= 0.0 ? query.is_sneaking * 0.0) + math.lerp(query.target_x_rotation * variable.inversion_factor, -45.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0)) + math.sin(query.life_time * 76.776372) * 2.865 - this", "-17.19 + math.clamp(query.target_y_rotation * variable.inversion_factor, -45.0, 45.0) + query.is_sneaking * variable.attack_body_rot_y - this", "variable.swim_amount > 0.0 ? math.lerp(math.cos(query.life_time * 103.13244) * 2.865 + 2.865, 0.0, variable.swim_amount) - this" ]
+					"rotation": [ "(v.offhand_crossbow_has_priority ? -85.94 : -84.27) + (v.swim_amount <= 0.0 ? q.is_sneaking * 0.0) + math.lerp(q.target_x_rotation * v.inversion_factor, -45.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0)) + math.sin(q.life_time * 76.776372) * 2.865 - this", "(v.offhand_crossbow_has_priority ? -34.38 : -17.19) + math.clamp(q.target_y_rotation * v.inversion_factor, -45.0, 45.0) + q.is_sneaking * v.attack_body_rot_y - this", "v.swim_amount > 0.0 ? math.lerp(math.cos(q.life_time * 103.13244) * 2.865 + 2.865, 0.0, v.swim_amount) - this" ]
 				}
 			}
 		},
@@ -209,14 +217,36 @@
 					"rotation": [ 0.0, "v.attack_body_rot_y", 0.0 ]
 				},
 				"leftarm": {
-					"rotation": [ 0.0, "!query.is_sneaking ? -v.attack_body_rot_y", 0.0 ]
+					"rotation": [ "q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear') ? math.clamp(v.tp_melee_spear_base_arm_rotation_x + q.target_x_rotation, -120.0, 30.0) - this : 0.0", "(q.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear') ? math.clamp(q.target_y_rotation + 5.73, -60.0, 60.0) - this) + (!q.is_sneaking ? -v.attack_body_rot_y : 0.0)", 0.0 ]
 				},
 				"rightarm": {
-					"rotation": [ "v.melee_spear_attack_raise_scale * 90.0 + v.melee_spear_attack_thrust_scale * -120.0 + v.melee_spear_attack_recover_scale * 30.0", "!query.is_sneaking ? -v.attack_body_rot_y", 0.0 ]
+					"rotation": [ "math.clamp(v.tp_melee_spear_base_arm_rotation_x + q.target_x_rotation, -120.0, 30.0) + v.melee_spear_attack_raise_scale * 90.0 + v.melee_spear_attack_thrust_scale * -120.0 + v.melee_spear_attack_recover_scale * 30.0 - this", "math.clamp(q.target_y_rotation - 5.73, -60.0, 60.0) + (!q.is_sneaking ? -v.attack_body_rot_y : 0.0) - this", 0.0 ]
 				},
 				"rightitem": {
-					"position": [ "v.melee_spear_attack_item_rotation_x = 70.0 * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale); return 0.0;", "-1.0 + math.cos(v.melee_spear_attack_item_rotation_x) + math.sin(v.melee_spear_attack_item_rotation_x) * (1.0 - 16.0 * v.kinetic_weapon_forward_movement * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale))", "-1.0 - math.sin(v.melee_spear_attack_item_rotation_x) + math.cos(v.melee_spear_attack_item_rotation_x) * (1.0 - 16.0 * v.kinetic_weapon_forward_movement * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale))" ],
+					"position": [
+						"v.melee_spear_attack_item_rotation_x = 70.0 * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale); v.tp_melee_spear_attack_forward_movement = -16.0 * v.kinetic_weapon_forward_movement * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale);",
+						"-1.0 + math.cos(v.melee_spear_attack_item_rotation_x) + math.sin(v.melee_spear_attack_item_rotation_x) * (1.0 + v.tp_melee_spear_attack_forward_movement)",
+						"-1.0 - math.sin(v.melee_spear_attack_item_rotation_x) + math.cos(v.melee_spear_attack_item_rotation_x) * (1.0 + v.tp_melee_spear_attack_forward_movement)"
+					],
 					"rotation": [ "v.melee_spear_attack_item_rotation_x", 0.0, 0.0 ]
+				}
+			}
+		},
+		"animation.player.holding_heavy_core": {
+			"loop": true,
+			"bones": {
+				"rightItem": {
+					"position": [ "1.0 / 0.7", 0.0, 0.0 ],
+					"scale": 0.7
+				}
+			}
+		},
+		"animation.player.holding_heavy_core_offhand": {
+			"loop": true,
+			"bones": {
+				"leftItem": {
+					"position": [ "2.0 / 0.7", 0.0, 0.0 ],
+					"scale": 0.7
 				}
 			}
 		},
@@ -224,16 +254,16 @@
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "variable.tcos0", 0.0, 0.0 ]
+					"rotation": [ "v.tcos0", 0.0, 0.0 ]
 				},
 				"leftleg": {
-					"rotation": [ "variable.tcos0 * -1.4", -0.1, -0.1 ]
+					"rotation": [ "v.tcos0 * -1.4", -0.1, -0.1 ]
 				},
 				"rightarm": {
-					"rotation": [ "-variable.tcos0", 0.0, 0.0 ]
+					"rotation": [ "-v.tcos0", 0.0, 0.0 ]
 				},
 				"rightleg": {
-					"rotation": [ "variable.tcos0 * 1.4", 0.1, 0.1 ]
+					"rotation": [ "v.tcos0 * 1.4", 0.1, 0.1 ]
 				}
 			}
 		},
@@ -241,7 +271,7 @@
 			"loop": true,
 			"bones": {
 				"head": {
-					"rotation": [ "!variable.is_paperdoll ? math.lerp(-query.target_x_rotation, -45.0, math.clamp(variable.swim_amount + query.is_gliding, 0.0, 1.0)) : -query.target_x_rotation", "-query.target_y_rotation + (!query.is_sneaking || variable.swim_amount > 0.0 ? -variable.attack_body_rot_y)", "query.is_sneaking && variable.swim_amount <= 0.0 ? 180.0" ]
+					"rotation": [ "!v.is_paperdoll ? math.lerp(-q.target_x_rotation, -45.0, math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0)) : -q.target_x_rotation", "-q.target_y_rotation + (!q.is_sneaking || v.swim_amount > 0.0 ? -v.attack_body_rot_y)", "q.is_sneaking && v.swim_amount <= 0.0 ? 180.0" ]
 				}
 			}
 		},
@@ -249,10 +279,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "variable.tcos0 * -1.4", -0.1, -0.1 ]
+					"rotation": [ "v.tcos0 * -1.4", -0.1, -0.1 ]
 				},
 				"rightleg": {
-					"rotation": [ "variable.tcos0 * 1.4", 0.1, 0.1 ]
+					"rotation": [ "v.tcos0 * 1.4", 0.1, 0.1 ]
 				}
 			}
 		},
@@ -260,10 +290,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "-variable.tcos0", -0.1, -0.1 ]
+					"rotation": [ "-v.tcos0", -0.1, -0.1 ]
 				},
 				"rightleg": {
-					"rotation": [ "variable.tcos0", 0.1, 0.1 ]
+					"rotation": [ "v.tcos0", 0.1, 0.1 ]
 				}
 			}
 		},
@@ -271,10 +301,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "variable.tcos0", -0.1, -0.1 ]
+					"rotation": [ "v.tcos0", -0.1, -0.1 ]
 				},
 				"rightleg": {
-					"rotation": [ "variable.tcos0", 0.1, 0.1 ]
+					"rotation": [ "v.tcos0", 0.1, 0.1 ]
 				}
 			}
 		},
@@ -293,10 +323,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "-81.0 - this", "-18.0 - this", "(variable.is_upside_down ? 180.0) - this" ]
+					"rotation": [ "-81.0 - this", "-18.0 - this", "(v.is_upside_down ? 180.0) - this" ]
 				},
 				"rightleg": {
-					"rotation": [ "-81.0 - this", "18.0 - this", "(variable.is_upside_down ? 180.0) - this" ]
+					"rotation": [ "-81.0 - this", "18.0 - this", "(v.is_upside_down ? 180.0) - this" ]
 				}
 			}
 		},
@@ -304,7 +334,7 @@
 			"loop": true,
 			"bones": {
 				"rightarm": {
-					"rotation": [ "-36.0 + math.clamp(query.target_x_rotation * variable.inversion_factor, -80.0, 25.0)", "-30.0 + math.clamp(query.target_y_rotation * variable.inversion_factor, -30.0, 30.0)", 0.0 ]
+					"rotation": [ "-36.0 + math.clamp(q.target_x_rotation * v.inversion_factor, -80.0, 25.0)", "-30.0 + math.clamp(q.target_y_rotation * v.inversion_factor, -30.0, 30.0)", 0.0 ]
 				},
 				"rightitem": {
 					"position": [ 0.8729527007, -3.1449233586, 0.0829987026 ],
@@ -319,11 +349,11 @@
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "!query.item_is_charged ? -36.0 + math.clamp(query.target_x_rotation * variable.inversion_factor, -80.0, 25.0)", "!query.item_is_charged ? 30.0 + math.clamp(query.target_y_rotation * variable.inversion_factor, -30.0, 30.0)", 0.0 ]
+					"rotation": [ "!q.item_is_charged ? -36.0 + math.clamp(q.target_x_rotation * v.inversion_factor, -80.0, 25.0)", "!q.item_is_charged ? 30.0 + math.clamp(q.target_y_rotation * v.inversion_factor, -30.0, 30.0)", 0.0 ]
 				},
 				"leftitem": {
-					"position": [ -0.8729527007, "!query.item_is_charged ? -3.1449233586 : -2.5615986005", "!query.item_is_charged ? 0.0829987026 : 0.0" ],
-					"rotation": [ { "x": "!query.item_is_charged ? -45.0" }, {
+					"position": [ -0.8729527007, "!q.item_is_charged ? -3.1449233586 : -2.5615986005", "!q.item_is_charged ? 0.0829987026 : 0.0" ],
+					"rotation": [ { "x": "!q.item_is_charged ? -45.0" }, {
 							"z": 65.0
 						}
 					]
@@ -334,7 +364,7 @@
 			"loop": true,
 			"bones": {
 				"body": {
-					"position": [ 0.0, "variable.body_height = query.get_default_bone_pivot('rightleg',1) == 0.0 || query.get_default_bone_pivot('leftleg',1) == 0.0 ? 12.0 : query.get_default_bone_pivot('body',1) - query.get_default_bone_pivot('rightleg',1); return variable.is_upside_down ? -1.0 : variable.body_height * -0.12241 - 1.53108 + query.get_default_bone_pivot('body',1) / -11.25;", 0.0 ],
+					"position": [ 0.0, "v.body_height = q.get_default_bone_pivot('rightleg',1) == 0.0 || q.get_default_bone_pivot('leftleg',1) == 0.0 ? 12.0 : q.get_default_bone_pivot('body',1) - q.get_default_bone_pivot('rightleg',1); return v.is_upside_down ? -1.0 : v.body_height * -0.12241 - 1.53108 + q.get_default_bone_pivot('body',1) / -11.25;", 0.0 ],
 					"rotation": [ 28.64788, 0.0, 0.0 ]
 				},
 				"head": {
@@ -351,7 +381,7 @@
 					"rotation": [ 22.91831, 0.0, 0.0 ]
 				},
 				"leftleg": {
-					"position": [ 0.0, "!variable.is_upside_down ? query.get_default_bone_pivot('body',1) / -11.25 : -4.0", "variable.body_height * 0.47942 - 1.75304" ]
+					"position": [ 0.0, "!v.is_upside_down ? q.get_default_bone_pivot('body',1) / -11.25 : -4.0", "v.body_height * 0.47942 - 1.75304" ]
 				},
 				"rightarm": {
 					"position": [ 0.0, 0.24483, -0.95885 ],
@@ -361,38 +391,63 @@
 					"rotation": [ 22.91831, 0.0, 0.0 ]
 				},
 				"rightleg": {
-					"position": [ 0.0, "!variable.is_upside_down ? query.get_default_bone_pivot('body',1) / -11.25 : -4.0", "variable.body_height * 0.47942 - 1.75304" ]
+					"position": [ 0.0, "!v.is_upside_down ? q.get_default_bone_pivot('body',1) / -11.25 : -4.0", "v.body_height * 0.47942 - 1.75304" ]
 				}
 			}
 		},
 		"animation.player.swim": {
-			"anim_time_update": "query.modified_distance_moved / 20.0",
+			"anim_time_update": "q.modified_distance_moved / 20.0",
 			"animation_length": 1.3,
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "math.lerp(0.0, 90.0 * (query.anim_time < 1.1 ? math.clamp((query.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - query.anim_time) / 0.2) - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (query.anim_time < 0.7 ? query.anim_time / 0.7 : math.clamp((1.1 - query.anim_time) / 0.4, 0.0, 1.0)) - this, variable.swim_amount)" ]
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
 				},
 				"rightarm": {
-					"rotation": [ "math.lerp(0.0, 90.0 * (query.anim_time < 1.1 ? math.clamp((query.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - query.anim_time) / 0.2) - this, variable.swim_amount)", "math.lerp(0.0, 180.0 - this, variable.swim_amount)", "math.lerprotate(0.0, -180.0 - 107.18873 * (query.anim_time < 0.7 ? query.anim_time / 0.7 : math.clamp((1.1 - query.anim_time) / 0.4, 0.0, 1.0)) - this, variable.swim_amount)" ]
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerp(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, -180.0 - 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
 				},
 				"root": {
-					"position": [ 0.0, "(math.sin(math.lerp(-90.0, query.target_x_rotation * variable.inversion_factor, variable.swim_amount)) + 1.0 - variable.swim_amount) * (variable.is_upside_down ? 21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * variable.swim_amount", "math.cos(math.lerp(-90.0, query.target_x_rotation * variable.inversion_factor, variable.swim_amount)) * (variable.is_upside_down ? -21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625" ],
-					"rotation": [ "variable.swim_amount * (90.0 * variable.inversion_factor + query.target_x_rotation)", 0.0, 0.0 ]
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * (90.0 * v.inversion_factor + q.target_x_rotation)", 0.0, 0.0 ]
 				}
 			}
 		},
 		"animation.player.swim.no_right_arm": {
-			"anim_time_update": "query.modified_distance_moved / 20.0",
+			"anim_time_update": "q.modified_distance_moved / 20.0",
 			"animation_length": 1.3,
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "math.lerp(0.0, 90.0 * (query.anim_time < 1.1 ? math.clamp((query.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - query.anim_time) / 0.2) - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (query.anim_time < 0.7 ? query.anim_time / 0.7 : math.clamp((1.1 - query.anim_time) / 0.4, 0.0, 1.0)) - this, variable.swim_amount)" ]
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
 				},
 				"root": {
-					"position": [ 0.0, "(math.sin(math.lerp(-90.0, query.target_x_rotation * variable.inversion_factor, variable.swim_amount)) + 1.0 - variable.swim_amount) * (variable.is_upside_down ? 21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * variable.swim_amount", "math.cos(math.lerp(-90.0, query.target_x_rotation * variable.inversion_factor, variable.swim_amount)) * (variable.is_upside_down ? -21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625" ],
-					"rotation": [ "variable.swim_amount * (90.0 * variable.inversion_factor + query.target_x_rotation)", 0.0, 0.0 ]
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * (90.0 * v.inversion_factor + q.target_x_rotation)", 0.0, 0.0 ]
+				}
+			}
+		},
+		"animation.player.swim.no_left_arm": {
+			"anim_time_update": "q.modified_distance_moved / 20.0",
+			"animation_length" : 1.3,
+			"loop" : true,
+			"bones": {
+				"rightarm": {
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerp(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, -180.0 - 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
+				},
+				"root": {
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * (90.0 * v.inversion_factor + q.target_x_rotation)", 0.0, 0.0 ]
+				}
+			}
+		},
+		"animation.player.swim.no_arms": {
+			"anim_time_update": "q.modified_distance_moved / 20.0",
+			"animation_length" : 1.3,
+			"loop" : true,
+			"bones": {
+				"root": {
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, q.target_x_rotation * v.inversion_factor, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * (90.0 * v.inversion_factor + q.target_x_rotation)", 0.0, 0.0 ]
 				}
 			}
 		},
@@ -400,10 +455,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "math.lerp(0.0, math.cos(query.modified_distance_moved * 19.09859 + 180.0) * 17.18873 - this, variable.swim_amount)", "(-0.1 - this) * variable.swim_amount", "(-0.1 + (variable.is_upside_down ? 180.0) - this) * variable.swim_amount" ]
+					"rotation": [ "math.lerp(0.0, math.cos(q.modified_distance_moved * 19.09859 + 180.0) * 17.18873 - this, v.swim_amount)", "(-0.1 - this) * v.swim_amount", "(-0.1 + (v.is_upside_down ? 180.0) - this) * v.swim_amount" ]
 				},
 				"rightleg": {
-					"rotation": [ "math.lerp(0.0, math.cos(query.modified_distance_moved * 19.09859) * 17.18873 - this, variable.swim_amount)", "(0.1 - this) * variable.swim_amount", "(0.1 + (variable.is_upside_down ? 180.0) - this) * variable.swim_amount" ]
+					"rotation": [ "math.lerp(0.0, math.cos(q.modified_distance_moved * 19.09859) * 17.18873 - this, v.swim_amount)", "(0.1 - this) * v.swim_amount", "(0.1 + (v.is_upside_down ? 180.0) - this) * v.swim_amount" ]
 				}
 			}
 		},
@@ -411,10 +466,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "math.lerp(0.0, math.cos(query.modified_distance_moved * 19.09859) * 17.18873 - this, variable.swim_amount)", "(-0.1 - this) * variable.swim_amount", "(-0.1 - this) * variable.swim_amount" ]
+					"rotation": [ "math.lerp(0.0, math.cos(q.modified_distance_moved * 19.09859) * 17.18873 - this, v.swim_amount)", "(-0.1 - this) * v.swim_amount", "(-0.1 - this) * v.swim_amount" ]
 				},
 				"rightleg": {
-					"rotation": [ "math.lerp(0.0, math.cos(query.modified_distance_moved * 19.09859) * 17.18873 - this, variable.swim_amount)", "(0.1 - this) * variable.swim_amount", "(0.1 - this) * variable.swim_amount" ]
+					"rotation": [ "math.lerp(0.0, math.cos(q.modified_distance_moved * 19.09859) * 17.18873 - this, v.swim_amount)", "(0.1 - this) * v.swim_amount", "(0.1 - this) * v.swim_amount" ]
 				}
 			}
 		},
@@ -422,41 +477,66 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ 0.0, "(-0.1 - this) * variable.swim_amount", "(-0.1 - this) * variable.swim_amount" ]
+					"rotation": [ 0.0, "(-0.1 - this) * v.swim_amount", "(-0.1 - this) * v.swim_amount" ]
 				},
 				"rightleg": {
-					"rotation": [ 0.0, "(0.1 - this) * variable.swim_amount", "(0.1 - this) * variable.swim_amount" ]
+					"rotation": [ 0.0, "(0.1 - this) * v.swim_amount", "(0.1 - this) * v.swim_amount" ]
 				}
 			}
 		},
 		"animation.player.crawl": {
-			"anim_time_update": "query.modified_distance_moved / 20.0",
+			"anim_time_update": "q.modified_distance_moved / 20.0",
 			"animation_length": 1.3,
 			"loop": true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "math.lerp(0.0, 90.0 * (query.anim_time < 1.1 ? math.clamp((query.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - query.anim_time) / 0.2) - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (query.anim_time < 0.7 ? query.anim_time / 0.7 : math.clamp((1.1 - query.anim_time) / 0.4, 0.0, 1.0)) - this, variable.swim_amount)" ]
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
 				},
 				"rightarm": {
-					"rotation": [ "math.lerp(0.0, 90.0 * (query.anim_time < 1.1 ? math.clamp((query.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - query.anim_time) / 0.2) - this, variable.swim_amount)", "math.lerp(0.0, 180.0 - this, variable.swim_amount)", "math.lerprotate(0.0, -180.0 - 107.18873 * (query.anim_time < 0.7 ? query.anim_time / 0.7 : math.clamp((1.1 - query.anim_time) / 0.4, 0.0, 1.0)) - this, variable.swim_amount)" ]
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerp(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, -180.0 - 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
 				},
 				"root": {
-					"position": [ 0.0, "(math.sin(math.lerp(-90.0, 0.0, variable.swim_amount)) + 1.0 - variable.swim_amount) * (variable.is_upside_down ? 21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * variable.swim_amount", "math.cos(math.lerp(-90.0, 0.0, variable.swim_amount)) * (variable.is_upside_down ? -21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625" ],
-					"rotation": [ "variable.swim_amount * 90.0 * variable.inversion_factor", 0.0, 0.0 ]
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, 0.0, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, 0.0, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * 90.0 * v.inversion_factor", 0.0, 0.0 ]
 				}
 			}
 		},
 		"animation.player.crawl.no_right_arm": {
-			"anim_time_update": "query.modified_distance_moved / 20.0",
-			"animation_length": 1.3,
-			"loop": true,
+			"anim_time_update": "q.modified_distance_moved / 20.0",
+			"animation_length" : 1.3,
+			"loop" : true,
 			"bones": {
 				"leftarm": {
-					"rotation": [ "math.lerp(0.0, 90.0 * (query.anim_time < 1.1 ? math.clamp((query.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - query.anim_time) / 0.2) - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 - this, variable.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (query.anim_time < 0.7 ? query.anim_time / 0.7 : math.clamp((1.1 - query.anim_time) / 0.4, 0.0, 1.0)) - this, variable.swim_amount)" ]
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, 180.0 + 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
 				},
 				"root": {
-					"position": [ 0.0, "(math.sin(math.lerp(-90.0, 0.0, variable.swim_amount)) + 1.0 - variable.swim_amount) * (variable.is_upside_down ? 21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * variable.swim_amount", "math.cos(math.lerp(-90.0, 0.0, variable.swim_amount)) * (variable.is_upside_down ? -21.0 : query.get_default_bone_pivot('body', 1)) / 1.40625" ],
-					"rotation": [ "variable.swim_amount * 90.0 * variable.inversion_factor", 0.0, 0.0 ]
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, 0.0, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, 0.0, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * 90.0 * v.inversion_factor", 0.0, 0.0 ]
+				}
+			}
+		},
+		"animation.player.crawl.no_left_arm": {
+			"anim_time_update": "q.modified_distance_moved / 20.0",
+			"animation_length" : 1.3,
+			"loop" : true,
+			"bones": {
+				"rightarm": {
+					"rotation": [ "math.lerp(0.0, 90.0 * (q.anim_time < 1.1 ? math.clamp((q.anim_time - 0.7) / 0.4, 0.0, 1.0) : (1.3 - q.anim_time) / 0.2) - this, v.swim_amount)", "math.lerp(0.0, 180.0 - this, v.swim_amount)", "math.lerprotate(0.0, -180.0 - 107.18873 * (q.anim_time < 0.7 ? q.anim_time / 0.7 : math.clamp((1.1 - q.anim_time) / 0.4, 0.0, 1.0)) - this, v.swim_amount)" ]
+				},
+				"root": {
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, 0.0, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, 0.0, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * 90.0 * v.inversion_factor", 0.0, 0.0 ]
+				}
+			}
+		},
+		"animation.player.crawl.no_arms": {
+			"anim_time_update": "q.modified_distance_moved / 20.0",
+			"animation_length" : 1.3,
+			"loop" : true,
+			"bones": {
+				"root": {
+					"position": [ 0.0, "(math.sin(math.lerp(-90.0, 0.0, v.swim_amount)) + 1.0 - v.swim_amount) * (v.is_upside_down ? 21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625 + 5.0 * v.swim_amount", "math.cos(math.lerp(-90.0, 0.0, v.swim_amount)) * (v.is_upside_down ? -21.0 : q.get_default_bone_pivot('body', 1)) / 1.40625" ],
+					"rotation": [ "v.swim_amount * 90.0 * v.inversion_factor", 0.0, 0.0 ]
 				}
 			}
 		},
@@ -464,10 +544,10 @@
 			"loop": true,
 			"bones": {
 				"leftleg": {
-					"rotation": [ "math.lerp(0.0, math.cos(query.modified_distance_moved * 19.09859 + 180.0) * 17.18873 - this, variable.swim_amount)", "(-0.1 - this) * variable.swim_amount", "(-0.1 + (variable.is_upside_down ? 180.0) - this) * variable.swim_amount" ]
+					"rotation": [ "math.lerp(0.0, math.cos(q.modified_distance_moved * 19.09859 + 180.0) * 17.18873 - this, v.swim_amount)", "(-0.1 - this) * v.swim_amount", "(-0.1 + (v.is_upside_down ? 180.0) - this) * v.swim_amount" ]
 				},
 				"rightleg": {
-					"rotation": [ "math.lerp(0.0, math.cos(query.modified_distance_moved * 19.09859) * 17.18873 - this, variable.swim_amount)", "(0.1 - this) * variable.swim_amount", "(0.1 + (variable.is_upside_down ? 180.0) - this) * variable.swim_amount" ]
+					"rotation": [ "math.lerp(0.0, math.cos(q.modified_distance_moved * 19.09859) * 17.18873 - this, v.swim_amount)", "(0.1 - this) * v.swim_amount", "(0.1 + (v.is_upside_down ? 180.0) - this) * v.swim_amount" ]
 				}
 			}
 		}

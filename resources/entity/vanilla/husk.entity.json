@@ -3,11 +3,11 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "minecraft:husk",
-      "min_engine_version": "1.12.0",
+      "min_engine_version": "1.21.130",
       "materials": { "default": "husk" },
       "textures": {
-        "default": "textures/entity/zombie/husk",
-        "baby": "textures/entity/zombie/husk_baby"
+        "default": "textures/entity/vanilla/zombie/husk",
+        "baby": "textures/entity/vanilla/zombie/husk_baby"
       },
       "geometry": {
         "default": "geometry.zombie.husk.v1.8",
@@ -33,6 +33,13 @@
           // Items
           "v.item_use_duration = query.is_using_item ? ((v.item_use_duration ?? 0.0) + query.delta_time * 20.0) : 0.0;",
           "v.item_use_normalized = v.item_use_duration / query.main_hand_item_max_duration;",
+
+          // Riding
+          "v.riding_y_offset_baby_scaling = query.is_baby ? -0.5 : 0.0;",
+          "v.riding_y_offset_with_respect_to_player = 1.0;",
+          "v.riding_y_offset_on_vehicle_where_other_entites_can_stand = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat', 'minecraft:strider') ? -3.0 : 0.0;",
+          "v.unscaled_riding_y_offset = v.riding_y_offset_with_respect_to_player + v.riding_y_offset_on_vehicle_where_other_entites_can_stand;",
+          "v.riding_y_offset = v.riding_y_offset_baby_scaling * math.abs(v.unscaled_riding_y_offset) + v.unscaled_riding_y_offset + v.riding_y_offset_baby_scaling * 0.2f;",
 
           // Melee spear
           "v.melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
@@ -109,7 +116,8 @@
         "swimming_controller": "controller.animation.zombie.swimming",
         "melee_spear_use": "animation.zombie.melee_spear_use",
         "melee_spear_hold": "animation.zombie.melee_spear_hold",
-        "melee_spear_controller": "controller.animation.humanoid.melee_spear"
+        "melee_spear_controller": "controller.animation.humanoid.melee_spear",
+        "baby_zombie_attack_bare_hand": "animation.zombie.baby_attack_bare_hand"
       },
       "render_controllers": [ "controller.render.zombie.v2" ],
       "enable_attachables": true

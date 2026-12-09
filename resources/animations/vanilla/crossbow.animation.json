@@ -5,18 +5,8 @@
       "loop": true,
       "bones": {
         "rightitem": {
-          "position": [ "c.is_first_person ? -1.13 : -2.0", "c.is_first_person ? 3.2 : -6.0", "c.is_first_person ? 1.13 : -3.1" ],
-          "rotation": [ "c.is_first_person ? 180.0 : -90.0", "c.is_first_person ? -125.0 : 0.0", "c.is_first_person ? 0.0 : -120.0" ],
-          "scale": "c.is_first_person ? 0.68 : 0.9"
-        }
-      }
-    },
-    "animation.crossbow.wield_offhand": {
-      "loop": true,
-      "bones": {
-        "rightitem": {
-          "position": [ "c.is_first_person ? 1.13 : 2.0", "c.is_first_person ? 3.2 : -6.0", "c.is_first_person ? 1.13 : -3.1" ],
-          "rotation": [ "c.is_first_person ? 180.0 : -90.0", "c.is_first_person ? -145.0 : 0.0", "c.is_first_person ? 0.0 : -150.0" ],
+          "position": [ "(c.item_slot == 'off_hand' ? -1.0 : 1.0) * (c.is_first_person ? -1.13 : -2.0)", "c.is_first_person ? 3.2 : -6.0", "c.is_first_person ? 1.13 : -3.1" ],
+          "rotation": [ "c.is_first_person ? 180.0 : -90.0", "c.is_first_person ? (c.item_slot == 'off_hand' ? -145.0 : -125.0) : 0.0", "c.is_first_person ? 0.0 : (c.item_slot == 'off_hand' ? -150.0 : -120.0)" ],
           "scale": "c.is_first_person ? 0.68 : 0.9"
         }
       }
@@ -27,7 +17,7 @@
       "bones": {
         "rightitem": {
           "position": [ 0, 3.2, 1.5980613254 ],
-          "rotation": [ 180.0, -80.0, 0.0 ],
+          "rotation": [ 180.0, "c.item_slot == 'off_hand' ? 170.0 : -80.0", 0.0 ],
           "scale": 0.68
         }
       }

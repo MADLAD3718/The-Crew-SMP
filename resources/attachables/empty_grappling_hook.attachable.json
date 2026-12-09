@@ -15,8 +15,7 @@
         "default": "geometry.empty_grappling_hook"
       },
       "animations": {
-        "wield": "animation.crossbow.wield",
-        "wield_offhand": "animation.crossbow.wield_offhand"
+        "wield": "animation.crossbow.wield"
       },
       "scripts": {
         "parent_setup": "c.item_slot == 'main_hand' ? { v.use_attachable_animations_main_hand = 1.0; } : { v.use_attachable_animations_off_hand = 1.0; };",
@@ -29,9 +28,6 @@
         "animate": [
           {
             "wield": "c.item_slot == 'main_hand'"
-          },
-          {
-            "wield_offhand": "v.is_in_offhand"
           }
         ]
       },

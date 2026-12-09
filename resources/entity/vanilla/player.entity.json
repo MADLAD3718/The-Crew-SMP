@@ -1,9 +1,9 @@
 {
-  "format_version": "1.26.40",
+  "format_version": "1.26.0",
   "minecraft:client_entity": {
     "description": {
       "identifier": "minecraft:player",
-      "min_engine_version": "1.26.40",
+      "min_engine_version": "1.8.0",
       "materials": {
         "default": "entity_alphatest",
         "cape": "entity_alphatest",
@@ -21,6 +21,7 @@
       "scripts": {
         "scale": "0.9375",
         "variables": {
+          "variable.charge_amount": "public",
           "variable.attack_time": "public",
           "variable.item_use_normalized": "public",
           "variable.has_detached_system": "public"
@@ -30,26 +31,11 @@
           "v.is_holding_right = 0.0;",
           "v.is_blinking = 0.0;",
           "v.last_blink_time = 0.0;",
+          "v.hand_bob = 0.0;",
           "v.riding_y_offset = 0.0;",
           "v.is_upside_down = 0.0;",
           "v.inversion_factor = 1.0;",
-
-          // Items
-          "v.item_swap_time_main_hand = 1.0;",
-          "v.item_swap_time_off_hand = 1.0;",
-          "v.valid_third_person_timer = 0.0;",
-          "!q.is_in_ui && !v.is_paperdoll && !(q.graphics_mode_is_any('deferred') && v.is_first_person) ? {",
-          "  v.main_hand_item_equipped = q.is_item_equipped('main_hand');",
-          "  v.main_hand_map_equipped = q.is_item_name_any('slot.weapon.mainhand', 'minecraft:filled_map', 'minecraft:map');",
-          "  v.off_hand_item_equipped = q.is_item_equipped('off_hand');",
-          "  v.off_hand_map_equipped = q.is_item_name_any('slot.weapon.offhand', 'minecraft:filled_map', 'minecraft:map');",
-          "  v.main_hand_shield_equipped = q.is_item_name_any('slot.weapon.mainhand', 'minecraft:shield', 'tcsmp:tnt_shield');",
-          "  v.off_hand_shield_equipped = q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield', 'tcsmp:tnt_shield');",
-          "  v.previous_arm_height = 0.0;",
-          "  v.previous_offhand_arm_height = 0.0;",
-          "  v.previous_held_item_main_hand = '';",
-          "  v.previous_held_item_off_hand = '';",
-          "};",
+          "v.left_arm_attack_time = 0.0;",
 
           // Melee spear
           "v.kinetic_weapon_forward_movement = 0.38;",
@@ -58,9 +44,7 @@
           "v.melee_spear_attack_recover_start = 0.4;",
 
           // Attachables
-          "v.has_detached_system = 1.0;",
-          "v.use_attachable_animations_main_hand = 0.0;",
-          "v.use_attachable_animations_off_hand = 0.0;"
+          "v.has_detached_system = 1.0;"
         ],
         "pre_animation": [
           // Layers
@@ -70,28 +54,31 @@
           "v.chest_layer_visible = 1.0;",
 
           // Body
-          "v.attack_body_rot_y = math.sin(math.sqrt(v.attack_time) * 360.0) * 11.46;",
-          "v.tcos0 = (math.cos(q.modified_distance_moved * 38.17) * q.modified_move_speed / v.gliding_speed_value) * 57.3;",
-          "v.first_person_y_rotation_factor = -45.0 + math.sin(math.sqrt(v.attack_time) * 180.0) * -70.0;",
-          "v.first_person_z_rotation_factor = math.sin(math.pow(v.attack_time, 2.0) * 180.0) * 20.0;",
-          "v.first_person_item_rotation_factor = math.sin((1 - v.attack_time) * 180.0);",
-          "v.hand_bob = q.life_time < 0.01 ? 0.0 : (v.hand_bob ?? 0.0) + ((q.is_on_ground && q.is_alive ? math.clamp(math.sqrt(math.pow(q.position_delta(0), 2.0) + math.pow(q.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - (v.hand_bob ?? 0.0)) * 0.02;",
+          "v.attack_body_rot_y = math.sin(math.sqrt(variable.attack_time) * 360.0) * 11.46;",
+          "v.tcos0 = (math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "v.first_person_item_rotation_factor = math.sin((1 - variable.attack_time) * 180.0);",
+          "v.hand_bob = query.life_time < 0.01 ? 0.0 : variable.hand_bob + ((query.is_on_ground && query.is_alive ? math.clamp(math.sqrt(math.pow(query.position_delta(0), 2.0) + math.pow(query.position_delta(2), 2.0)), 0.0, 0.1) : 0.0) - variable.hand_bob) * 0.02;",
 
           // Items
-          "v.map_angle = -math.cos(math.clamp(1.0 - v.player_x_rotation / 45.0 + 0.1, 0.0, 1.0) * 180.0) * 0.5 + 0.5;",
-          "v.item_use_duration = q.main_hand_item_use_duration > 0.0 ? (q.main_hand_item_max_duration - (q.main_hand_item_use_duration - q.frame_alpha + 1.0)) : 0.0;",
-          "v.item_use_normalized = q.main_hand_item_use_duration / q.main_hand_item_max_duration;",
+          "v.mainhand_map_or_photo = !v.is_paperdoll ? q.is_item_name_any('slot.weapon.mainhand', 'minecraft:filled_map', 'minecraft:map', 'minecraft:photo_item');",
+          "v.offhand_map_or_photo = !v.is_paperdoll ? q.is_item_name_any('slot.weapon.offhand', 'minecraft:filled_map', 'minecraft:map', 'minecraft:photo_item');",
+          "v.two_handed_map = !v.is_paperdoll ? v.mainhand_map_or_photo && q.is_item_name_any('slot.weapon.offhand', '');",
+          "v.map_angle = -math.cos(math.clamp(1.0 - variable.player_x_rotation / 45.0 + 0.1, 0.0, 1.0) * 180.0) * 0.5 + 0.5;",
+          "v.item_use_duration = query.item_remaining_use_duration('off_hand') > 0.0 ? (query.item_max_use_duration('off_hand') - query.item_remaining_use_duration('off_hand')) / 20.0 + query.frame_alpha - 1.0 : query.item_remaining_use_duration('main_hand') > 0.0 ? (query.item_max_use_duration('main_hand') - query.item_remaining_use_duration('main_hand')) / 20.0 + query.frame_alpha - 1.0 : 0.0;",
+          "v.item_use_normalized = query.main_hand_item_use_duration / query.main_hand_item_max_duration;",
           "v.bow_charge_amount = math.clamp((math.pow(v.item_use_duration / 20.0, 2.0) + v.item_use_duration / 10.0) / 3.0, 0.0, 1.0f);",
           "v.bow_shake_amount = v.bow_charge_amount > 0.1 ? math.sin((v.item_use_duration - 0.1) * 74.484513367) * (v.bow_charge_amount - 0.1) : 0.0;",
-          "v.crossbow_charge_amount = math.clamp(v.item_use_duration / q.main_hand_item_max_duration, 0.0, 1.0f);",
+          "v.crossbow_charge_amount = math.clamp(v.item_use_duration * 20.0 / query.item_max_use_duration(query.item_remaining_use_duration('off_hand') > 0.0 ? 'off_hand' : 'main_hand'), 0.0, 1.0f);",
           "v.crossbow_shake_amount = v.crossbow_charge_amount > 0.1 ? math.sin((v.item_use_duration - 0.1) * 74.484513367) * (v.crossbow_charge_amount - 0.1) : 0.0;",
-          "v.trident_charge_amount = math.clamp(v.item_use_duration / 10.0, 0.0, 1.0f);",
-          "v.trident_shake_amount = v.trident_charge_amount > 0.1 ? math.sin((v.item_use_duration - 0.1) * 74.484513367) * (v.trident_charge_amount - 0.1) : 0.0;",
+          "v.trident_charge_amount = math.clamp(variable.item_use_duration / 10.0, 0.0, 1.0f);",
+          "v.trident_shake_amount = variable.trident_charge_amount > 0.1 ? math.sin((variable.item_use_duration - 0.1) * 74.484513367) * (variable.trident_charge_amount - 0.1) : 0.0;",
 
           // Melee spear
-          "v.melee_spear_equipped = q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
-          "(v.melee_spear_equipped) ? {",
-          "  v.tp_melee_spear_base_arm_rotation_x = -44.16 + (-100.0 - q.target_x_rotation * v.inversion_factor) * math.clamp(v.swim_amount + q.is_gliding, 0.0, 1.0);",
+          "v.melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_spear');",
+          "v.offhand_melee_spear_equipped = query.equipped_item_any_tag('slot.weapon.offhand', 'minecraft:is_spear') && (query.item_remaining_use_duration('off_hand') > 0.0 || (!v.melee_spear_equipped && !((query.get_equipped_item_name == 'bow' && query.item_remaining_use_duration('main_hand') > 0.0) || (query.get_equipped_item_name == 'crossbow' && (query.item_remaining_use_duration('main_hand') > 0.0 || query.item_is_charged('main_hand'))))));",
+
+          "v.tp_melee_spear_base_arm_rotation_x = -44.16 + (-100.0 - q.target_x_rotation * (v.inversion_factor ?? 1.0)) * math.clamp(variable.swim_amount ?? 0.0 + query.is_gliding, 0.0, 1.0);",
+          "(v.melee_spear_equipped || v.offhand_melee_spear_equipped) ? {",
 
           // Melee spear use
           "  t.melee_spear_use_finish_raise_tick = q.kinetic_weapon_delay;",
@@ -113,68 +100,22 @@
           "  v.melee_spear_use_hit_feedback_amount = q.ticks_since_last_kinetic_weapon_hit >= 10.0 ? 0.0 : math.ease_out_quart(0.0, 0.4, math.clamp(math.inverse_lerp(1.0, 3.0, q.ticks_since_last_kinetic_weapon_hit + q.frame_alpha), 0.0, 1.0)) - math.ease_out_sine(0.0, 0.4, math.clamp(math.inverse_lerp(3.0, 10.0, q.ticks_since_last_kinetic_weapon_hit + q.frame_alpha), 0.0, 1.0));",
 
           // Melee spear attack
-          "  t.melee_spear_attack_raise_progress = math.clamp(math.inverse_lerp(0.0, v.melee_spear_attack_raise_end, v.attack_time), 0.0, 1.0);",
-          "  t.melee_spear_attack_thrust_progress = math.clamp(math.inverse_lerp(v.melee_spear_attack_raise_end, v.melee_spear_attack_thrust_end, v.attack_time), 0.0, 1.0);",
-          "  t.melee_spear_attack_recover_progress = math.clamp(math.inverse_lerp(v.melee_spear_attack_recover_start, 1.0, v.attack_time), 0.0, 1.0);",
-          "  v.melee_spear_attack_raise_scale = math.ease_in_out_sine(0.0, 1.0, t.melee_spear_attack_raise_progress);",
-          "  v.melee_spear_attack_thrust_scale = math.ease_in_quad(0.0, 1.0, t.melee_spear_attack_thrust_progress);",
-          "  v.fp_melee_spear_attack_thrust_scale = math.ease_out_back(0.0, 1.0, t.melee_spear_attack_thrust_progress);",
-          "  v.melee_spear_attack_recover_scale = math.ease_in_out_expo(0.0, 1.0, t.melee_spear_attack_recover_progress);",
-          "  v.tp_melee_spear_attack_forward_movement = -16.0 * v.kinetic_weapon_forward_movement * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale);",
+          "    v.attack_time > 0.0 ? {",
+          "    t.melee_spear_attack_raise_progress = math.clamp(math.inverse_lerp(0.0, v.melee_spear_attack_raise_end, v.attack_time), 0.0, 1.0);",
+          "    t.melee_spear_attack_thrust_progress = math.clamp(math.inverse_lerp(v.melee_spear_attack_raise_end, v.melee_spear_attack_thrust_end, v.attack_time), 0.0, 1.0);",
+          "    t.melee_spear_attack_recover_progress = math.clamp(math.inverse_lerp(v.melee_spear_attack_recover_start, 1.0, v.attack_time), 0.0, 1.0);",
+          "    v.melee_spear_attack_raise_scale = math.ease_in_out_sine(0.0, 1.0, t.melee_spear_attack_raise_progress);",
+          "    v.melee_spear_attack_thrust_scale = math.ease_in_quad(0.0, 1.0, t.melee_spear_attack_thrust_progress);",
+          "    v.fp_melee_spear_attack_thrust_scale = math.ease_out_back(0.0, 1.0, t.melee_spear_attack_thrust_progress);",
+          "    v.melee_spear_attack_recover_scale = math.ease_in_out_expo(0.0, 1.0, t.melee_spear_attack_recover_progress);",
+          "    v.tp_melee_spear_attack_forward_movement = -16.0 * v.kinetic_weapon_forward_movement * (v.melee_spear_attack_thrust_scale - v.melee_spear_attack_recover_scale);",
+          "  };",
           "};",
 
-          "t.is_valid_player = !q.is_in_ui && !v.is_paperdoll;",
-          "t.is_valid_player ? { v.valid_third_person_timer = v.is_first_person ? 0.0 : v.valid_third_person_timer + 1; };",
-          "t.is_first_person_player_shadow = t.is_valid_player && q.graphics_mode_is_any('deferred') && v.valid_third_person_timer < 2 && !v.is_first_person;",
-          "t.is_valid_player = t.is_valid_player && !t.is_first_person_player_shadow;",
-          "t.is_valid_player ? {",
-
-          // Attachables
-          "  q.get_equipped_item_name('main_hand') != v.previous_held_item_main_hand ? {",
-          "    v.use_attachable_animations_main_hand = 0.0;",
-          "    v.item_swap_time_main_hand = 0.0;",
-          "  } : {",
-          "    v.item_swap_time_main_hand = v.item_swap_time_main_hand + q.delta_time;",
-          "  };",
-          "  q.get_equipped_item_name('off_hand') != v.previous_held_item_off_hand ? {",
-          "    v.use_attachable_animations_off_hand = 0.0;",
-          "    v.item_swap_time_off_hand = 0.0;",
-          "  } : {",
-          "    v.item_swap_time_off_hand = v.item_swap_time_off_hand + q.delta_time;",
-          "  };",
-
-          // Item swapping
-          "  v.is_first_person ? {",
-          "    v.player_arm_height < 0.1 || v.player_arm_height > v.previous_arm_height ? {",
-          "      v.main_hand_item_equipped = q.is_item_equipped('main_hand');",
-          "      v.main_hand_map_equipped = q.is_item_name_any('slot.weapon.mainhand', 'minecraft:filled_map', 'minecraft:map');",
-          "    };",
-          "    c.player_offhand_arm_height < 0.2 || c.player_offhand_arm_height > v.previous_offhand_arm_height ? {",
-          "      v.off_hand_item_equipped = q.is_item_equipped('off_hand');",
-          "      v.off_hand_map_equipped = q.is_item_name_any('slot.weapon.offhand', 'minecraft:filled_map', 'minecraft:map');",
-          "      v.main_hand_shield_equipped = q.is_item_name_any('slot.weapon.mainhand', 'minecraft:shield', 'tcsmp:tnt_shield');",
-          "      v.off_hand_shield_equipped = q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield', 'tcsmp:tnt_shield');",
-          "    };",
-          "    v.main_hand_item_visible = v.item_swap_time_main_hand > 0.05 && (v.player_arm_height >= v.previous_arm_height || v.player_arm_height < 0.1);",
-          "    v.off_hand_item_visible = v.item_swap_time_off_hand > 0.05 && (c.player_offhand_arm_height >= v.previous_offhand_arm_height || c.player_offhand_arm_height < 0.2);",
-          "    v.previous_arm_height = v.player_arm_height;",
-          "    v.previous_offhand_arm_height = (c.player_offhand_arm_height ?? 1.0);",
-          "  } : {",
-          "    v.item_swap_time_main_hand > 0.125 ? {",
-          "      v.main_hand_item_equipped = q.is_item_equipped('main_hand');",
-          "      v.main_hand_map_equipped = q.is_item_name_any('slot.weapon.mainhand', 'minecraft:filled_map', 'minecraft:map');",
-          "    };",
-          "    v.item_swap_time_off_hand > 0.1 ? {",
-          "      v.off_hand_item_equipped = q.is_item_equipped('off_hand');",
-          "      v.off_hand_map_equipped = q.is_item_name_any('slot.weapon.offhand', 'minecraft:filled_map', 'minecraft:map');",
-          "      v.main_hand_shield_equipped = q.is_item_name_any('slot.weapon.mainhand', 'minecraft:shield', 'tcsmp:tnt_shield');",
-          "      v.off_hand_shield_equipped = q.is_item_name_any('slot.weapon.offhand', 'minecraft:shield', 'tcsmp:tnt_shield');",
-          "    };",
-          "  };",
-
-          "  v.previous_held_item_main_hand = q.get_equipped_item_name('main_hand');",
-          "  v.previous_held_item_off_hand = q.get_equipped_item_name('off_hand');",
-          "};",
+          // Early animation variable instantiation
+          "v.is_player_entity = !v.is_paperdoll && !v.map_face_icon;",
+          "v.offhand_bow_active = v.is_player_entity ? (q.is_item_name_any('slot.weapon.offhand', 'minecraft:bow') && q.item_remaining_use_duration('off_hand') > 0.0) : 0.0;",
+          "v.offhand_crossbow_active = v.is_player_entity ? (q.is_item_name_any('slot.weapon.offhand', 'minecraft:crossbow') && q.item_remaining_use_duration('off_hand') > 0.0) : 0.0;",
 
           // Grappling Hook
           "v.grappling_hook_max_use = 1.0;", // Must match grappling_hook.attachable.json
@@ -210,15 +151,20 @@
         "move.legs": "animation.player.move.legs",
         "swimming": "animation.player.swim",
         "swimming.no_right_arm": "animation.player.swim.no_right_arm",
+        "swimming.no_left_arm": "animation.player.swim.no_left_arm",
+        "swimming.no_arms": "animation.player.swim.no_arms",
         "swimming.legs": "animation.player.swim.legs",
         "crawling": "animation.player.crawl",
         "crawling.no_right_arm": "animation.player.crawl.no_right_arm",
+        "crawling.no_left_arm": "animation.player.crawl.no_left_arm",
+        "crawling.no_arms": "animation.player.crawl.no_arms",
         "crawling.legs": "animation.player.crawl.legs",
         "riding.root": "animation.player.riding.root",
         "riding.arms": "animation.player.riding.arms",
         "riding.legs": "animation.player.riding.legs",
         "holding": "animation.player.holding",
         "holding_heavy_core": "animation.player.holding_heavy_core",
+        "holding_heavy_core_offhand": "animation.player.holding_heavy_core_offhand",
         "brandish_spear": "animation.humanoid.brandish_spear",
         "holding_spyglass": "animation.humanoid.holding_spyglass",
         "charging": "animation.humanoid.charging",
@@ -229,6 +175,7 @@
         "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
         "bow_and_arrow": "animation.humanoid.bow_and_arrow",
         "use_item_progress": "animation.humanoid.use_item_progress",
+        "use_item_progress_offhand": "animation.humanoid.use_item_progress_offhand",
         "skeleton_attack": "animation.skeleton.attack",
         "sleeping": "animation.player.sleeping",
         "first_person_base_pose": "animation.player.first_person.base_pose",
@@ -253,12 +200,12 @@
         "first_person_map_hold_attack": "animation.player.first_person.map_hold_attack",
         "first_person_map_hold_off_hand": "animation.player.first_person.map_hold_off_hand",
         "first_person_map_hold_main_hand": "animation.player.first_person.map_hold_main_hand",
-        "first_person_bow_equipped": "animation.player.first_person.bow_equipped",
         "first_person_crossbow_equipped": "animation.player.first_person.crossbow_equipped",
-        "first_person_crossbow_hold": "animation.player.first_person.crossbow_hold",
-        "first_person_trident_equipped": "animation.player.first_person.trident_equipped",
         "third_person_crossbow_equipped": "animation.player.crossbow_equipped",
+        "first_person_crossbow_hold": "animation.player.first_person.crossbow_hold",
+        "first_person_bow_equipped": "animation.player.first_person.bow_equipped",
         "third_person_bow_equipped": "animation.player.bow_equipped",
+        "first_person_trident_equipped": "animation.player.first_person.trident_equipped",
         "first_person_melee_spear_use": "animation.player.first_person.melee_spear_use",
         "first_person_melee_spear_hold": "animation.player.first_person.melee_spear_hold",
         "first_person_melee_spear_attack": "animation.player.first_person.melee_spear_attack",
@@ -273,8 +220,10 @@
         "shield_block_off_hand": "animation.player.shield_block_off_hand",
         "blink": "controller.animation.persona.blink",
         "tooting_goat_horn": "animation.humanoid.tooting_goat_horn",
+        "tooting_goat_horn_offhand": "animation.humanoid.tooting_goat_horn_offhand",
         "holding_brush": "animation.humanoid.holding_brush",
         "brushing": "animation.humanoid.brushing",
+        "brushing_offhand": "animation.humanoid.brushing_offhand",
 
         "grappling_hook_controller": "controller.animation.player.grappling_hook",
         "third_person_grappling_hook_equipped": "animation.player.grappling_hook_equipped",
@@ -286,6 +235,7 @@
         "first_person_katana_dash": "animation.player.first_person.katana.dash",
         "katana_controller": "controller.animation.player.katana",
         "third_person_katana_charge": "animation.player.katana.charge",
+        "third_person_katana_charge_leftarm": "animation.player.katana.charge_leftarm",
         "third_person_katana_dash": "animation.player.katana.dash",
         
         "riding.seal": "animation.player.riding.seal"
