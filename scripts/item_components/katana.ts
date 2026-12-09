@@ -1,5 +1,5 @@
 import { Vec3 } from "@madlad3718/mcveclib";
-import { Entity, EntityDamageCause, GameMode, ItemComponentTypes, ItemCustomComponent, ItemLockMode, ItemStack, MolangVariableMap, system, TicksPerSecond, world } from "@minecraft/server";
+import { Entity, EntityDamageCause, EquipmentSlot, GameMode, ItemComponentTypes, ItemCustomComponent, ItemLockMode, ItemStack, MolangVariableMap, system, TicksPerSecond, world } from "@minecraft/server";
 import { MinecraftEnchantmentTypes } from "@minecraft/vanilla-data";
 import KatanaDefinition from "../../behaviours/items/katana.item.json";
 
@@ -119,6 +119,11 @@ const katanaComponent: ItemCustomComponent = {
         const { dimension } = player;
         ParticleIntervals[player.id] = system.runInterval(() => {
             if (!player.isValid) return system.clearRun(ParticleIntervals[player.id]);
+
+            const heldItem = player.equipment.getEquipment(EquipmentSlot.Mainhand);
+            if (!heldItem?.hasComponent("tcsmp:katana"))
+                return system.clearRun(ParticleIntervals[player.id]);
+
             if (dimension.isChunkLoaded(player.location))
                 dimension.spawnParticle("tcsmp:katana_charge", player.location);
         }, 2);
