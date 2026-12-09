@@ -172,6 +172,9 @@
     },
     "sailboat_pale_oak": {
       "textures": "textures/items/sailboats/sailboat_pale_oak"
+    },
+    "sailboat_poplar": {
+      "textures": "textures/items/sailboats/sailboat_poplar"
     }
   }
 }

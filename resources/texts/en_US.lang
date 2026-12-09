@@ -40,6 +40,7 @@ item.tcsmp:jungle_sailboat.name=Jungle Sailboat
 item.tcsmp:acacia_sailboat.name=Acacia Sailboat
 item.tcsmp:dark_oak_sailboat.name=Dark Oak Sailboat
 item.tcsmp:mangrove_sailboat.name=Mangrove Sailboat
+item.tcsmp:poplar_sailboat.name=Poplar Sailboat
 item.tcsmp:cherry_sailboat.name=Cherry Sailboat
 item.tcsmp:pale_oak_sailboat.name=Pale Oak Sailboat
 
@@ -136,6 +137,7 @@ action.hint.exit.tcsmp:jungle_sailboat=Press :_input_key.jump: to exit the sailb
 action.hint.exit.tcsmp:acacia_sailboat=Press :_input_key.jump: to exit the sailboat
 action.hint.exit.tcsmp:dark_oak_sailboat=Press :_input_key.jump: to exit the sailboat
 action.hint.exit.tcsmp:mangrove_sailboat=Press :_input_key.jump: to exit the sailboat
+action.hint.exit.tcsmp:poplar_sailboat=Press :_input_key.jump: to exit the sailboat
 action.hint.exit.tcsmp:cherry_sailboat=Press :_input_key.jump: to exit the sailboat
 action.hint.exit.tcsmp:pale_oak_sailboat=Press :_input_key.jump: to exit the sailboat
 
