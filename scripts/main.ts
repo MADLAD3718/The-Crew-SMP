@@ -1,6 +1,5 @@
 import { DisplaySlotId, system, world } from "@minecraft/server";
 import block_components from "./block_components/export";
-import "./block_events/export";
 import custom_command_enums from "./custom_commands/enums";
 import custom_commands from "./custom_commands/export";
 import "./entity_events/export";
@@ -9,6 +8,7 @@ import item_components from "./item_components/export";
 import "./player_movement/export";
 import { AuraTracking } from "./systems/aura";
 import { FactionRegistry } from "./systems/factions";
+import "./systems/jukebox_message";
 import { NameRegistry } from "./systems/names";
 import { PersistentCooldowns } from "./systems/persistent_cooldowns";
 import { WaypointManager } from "./systems/waypoints";

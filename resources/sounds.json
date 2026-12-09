@@ -194,36 +194,6 @@
                 "volume": 1.0,
                 "pitch": 1.0
             },
-            "lt.reaction.epaste2": {
-                "sound": "record.drop_it",
-                "pitch": 1.0,
-                "volume": 1.0
-            },
-            "balloonpop": {
-                "sound": "record.crackas",
-                "pitch": 1.0,
-                "volume": 1.0
-            },
-            "elemconstruct.open": {
-                "sound": "record.puma_pants",
-                "pitch": 1.0,
-                "volume": 1.0
-            },
-            "icebomb.hit": {
-                "sound": "record.based_boys",
-                "pitch": 1.0,
-                "volume": 1.0
-            },
-            "lt.reaction.icebomb": {
-                "sound": "record.obama",
-                "pitch": 1.0,
-                "volume": 1.0
-            },
-            "lt.reaction.bleach": {
-                "sound": "record.straight_facts",
-                "pitch": 1.0,
-                "volume": 1.0
-            },
             "lt.reaction.epaste": {
                 "sound": "bottle.lightning",
                 "pitch": 1.0,

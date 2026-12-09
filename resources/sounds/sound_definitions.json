@@ -250,7 +250,7 @@
          ],
          "subtitle": "subtitles.entity.gerbil.hurt"
       },
-      "record.drop_it": {
+      "lt.reaction.epaste2": {
          "__use_legacy_max_distance" : "true",
          "category" : "record",
          "max_distance" : 64.0,
@@ -265,7 +265,7 @@
          ],
          "broadcast_range": 64.0
       },
-      "record.crackas": {
+      "balloonpop": {
          "__use_legacy_max_distance" : "true",
          "category" : "record",
          "max_distance" : 64.0,
@@ -277,9 +277,10 @@
                "stream" : true,
                "volume" : 0.50
             }
-         ]
+         ],
+         "broadcast_range": 64.0
       },
-      "record.puma_pants": {
+      "elemconstruct.open": {
          "__use_legacy_max_distance" : "true",
          "category" : "record",
          "max_distance" : 64.0,
@@ -291,9 +292,10 @@
                "stream" : true,
                "volume" : 0.50
             }
-         ]
+         ],
+         "broadcast_range": 64.0
       },
-      "record.based_boys": {
+      "icebomb.hit": {
          "__use_legacy_max_distance" : "true",
          "category" : "record",
          "max_distance" : 64.0,
@@ -305,9 +307,10 @@
                "stream" : true,
                "volume" : 0.50
             }
-         ]
+         ],
+         "broadcast_range": 64.0
       },
-      "record.obama": {
+      "lt.reaction.icebomb": {
          "__use_legacy_max_distance" : "true",
          "category" : "record",
          "max_distance" : 64.0,
@@ -319,9 +322,10 @@
                "stream" : true,
                "volume" : 0.50
             }
-         ]
+         ],
+         "broadcast_range": 64.0
       },
-      "record.straight_facts": {
+      "lt.reaction.bleach": {
          "__use_legacy_max_distance" : "true",
          "category" : "record",
          "max_distance" : 64.0,
@@ -333,7 +337,8 @@
                "stream" : true,
                "volume" : 0.50
             }
-         ]
+         ],
+         "broadcast_range": 64.0
       },
       "player.wall_jump": {
          "category": "player",
