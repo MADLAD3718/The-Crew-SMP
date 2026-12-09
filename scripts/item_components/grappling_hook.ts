@@ -55,7 +55,7 @@ world.afterEvents.itemReleaseUse.subscribe(event => {
         const hook = slot?.getItem()?.clone("tcsmp:grappling_hook");
         slot?.setItem(hook);
         slot.lockMode = ItemLockMode.none;
-        source.dimension.playSound("leashknot.break", source.getHeadLocation());
+        source.dimension.playSound("leashknot.untied", source.getHeadLocation());
 
         system.clearRun(interval);
     });
@@ -113,7 +113,7 @@ world.afterEvents.projectileHitBlock.subscribe(event => {
                 player.getHeadLocation(),
                 { pitch: 0.9 }
             );
-        else player.dimension.playSound("leashknot.break", player.getHeadLocation());
+        else player.dimension.playSound("leashknot.untied", player.getHeadLocation());
 
         system.clearRun(interval);
     });
@@ -142,7 +142,7 @@ world.afterEvents.playerSpawn.subscribe(event => {
 
         if (!slot?.hasItem())
             player.dimension.playSound("random.break", player.getHeadLocation());
-        else player.dimension.playSound("leashknot.break", player.getHeadLocation());
+        else player.dimension.playSound("leashknot.untied", player.getHeadLocation());
     }, 5);
 });
 
