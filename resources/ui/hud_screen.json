@@ -18,31 +18,6 @@
               "$visible_value": "tongue",
               "texture": "textures/ui/barnacle_effect"
             }
-          },
-          {
-            "flash_storage@title_text_storage": {
-              "$update_key": "flash: "
-            }
-          }
-        ]
-      }
-    ]
-  },
-
-  "centered_gui_elements_at_bottom_middle": {
-    "modifications": [
-      {
-        "array_name": "controls",
-        "operation": "insert_front",
-        "value": [
-          {
-            "heart_over@hud.heart_overlay" : {
-              "offset": [ -1, -32 ],
-              "anchor_from": "bottom_left",
-              "anchor_to": "bottom_left",
-              "$storage_field": "flash_storage",
-              "$visible_value": "on"
-            }
           }
         ]
       }
@@ -111,7 +86,7 @@
           },
           {
             "binding_type": "view",
-            "source_property_name": "((#text - 'overlay: ' - 'flash: ') = #text)",
+            "source_property_name": "((#text - 'overlay: ') = #text)",
             "target_property_name": "#visible"
           }
         ]
@@ -137,38 +112,6 @@
 
   "hud_actionbar_text": {
     "layer": 31
-  },
-
-  "heart_outline": {
-    "type": "image",
-    "texture": "textures/ui/heart_outline",
-    "size": [ 9, 9 ],
-    "anchor_from": "left_middle",
-    "anchor_to": "left_middle",
-    "layer": 2,
-    "bindings": [
-      {
-        "binding_name": "#show_survival_ui",
-        "binding_name_override": "#visible"
-      }
-    ]
-  },
-
-  "heart_overlay@conditional_element": {
-    "type": "panel",
-    "size": [ 81, 9 ],
-    "controls": [
-      { "0@hud.heart_outline": { "offset": [ 0, 0 ] } },
-      { "1@hud.heart_outline": { "offset": [ 8, 0 ] } },
-      { "2@hud.heart_outline": { "offset": [ 16, 0 ] } },
-      { "3@hud.heart_outline": { "offset": [ 24, 0 ] } },
-      { "4@hud.heart_outline": { "offset": [ 32, 0 ] } },
-      { "5@hud.heart_outline": { "offset": [ 40, 0 ] } },
-      { "6@hud.heart_outline": { "offset": [ 48, 0 ] } },
-      { "7@hud.heart_outline": { "offset": [ 56, 0 ] } },
-      { "8@hud.heart_outline": { "offset": [ 64, 0 ] } },
-      { "9@hud.heart_outline": { "offset": [ 72, 0 ] } }
-    ]
   },
 
   "full_progress_bar": {

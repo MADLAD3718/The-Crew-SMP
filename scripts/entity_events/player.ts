@@ -45,19 +45,11 @@ function* handlePlayerHealing(): Generator<void, void, void> {
         const health = player.getComponent(EntityComponentTypes.Health)!;
         if (health.currentValue === health.effectiveMin) {
             FoodTickTimer[player.id] = Infinity;
-            return player.onScreenDisplay.setTitle("flash: off");
+            return;
         }
 
         const foodTickTimer = FoodTickTimer[player.id] ?? 0;
         FoodTickTimer[player.id] = foodTickTimer + 1;
-
-        if (foodTickTimer < 6) {
-            if (Math.floor(foodTickTimer / 2) % 2 === 0)
-                player.onScreenDisplay.setTitle("flash: on");
-            else player.onScreenDisplay.setTitle("flash: off");
-        }
-        else if (foodTickTimer === 6)
-            player.onScreenDisplay.setTitle("flash: off");
 
         if (health.currentValue === health.effectiveMax) continue;
 
@@ -71,7 +63,6 @@ function* handlePlayerHealing(): Generator<void, void, void> {
 
         if (FoodTickTimer[player.id] < healDelay) continue;
         FoodTickTimer[player.id] = 0;
-        player.onScreenDisplay.setTitle("flash: on");
 
         health.setCurrentValue(Math.min(health.currentValue + 1, health.effectiveMax));
 
