@@ -19,6 +19,8 @@ const spellScrollComponent: ItemCustomComponent = {
             pitch: randomRange(0.95, 1.05)
         });
 
+        if (!dimension.isChunkLoaded(head)) return;
+
         const vars = new MolangVariableMap();
         const colour = Vec3.toRGB(Vec3.from(params.spell_colour));
         vars.setColorRGB("colour", colour);
