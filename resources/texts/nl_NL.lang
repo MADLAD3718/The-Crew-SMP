@@ -210,6 +210,9 @@ info.waystone.invalid="%s" is geen geldige waystone-naam
 info.waystone.preexists.global=Waystone "%s" bestaat al
 info.waystone.preexists.private=Privé Waystone "%s" bestaat al
 
+info.waystone.position.invalid=Waystone "%s" heeft geen geldige teleportposities
+info.setup.waystone.position.invalid=Waystone heeft geen geldige teleportposities
+
 info.return_scroll.no_waystones=Je hebt geen beschikbare wegstenen om naar terug te keren
 
 itemGroup.tcsmp:waystones=Wegstenen

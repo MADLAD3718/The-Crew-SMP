@@ -210,6 +210,9 @@ info.waystone.invalid="%s" geçerli bir yol taşı adı değil
 info.waystone.preexists.global=Yoltaşı "%s" zaten mevcut
 info.waystone.preexists.private=Özel Yol Taşı "%s" zaten mevcut
 
+info.waystone.position.invalid=Yoltaşı "%s"nin geçerli bir ışınlanma konumu yok
+info.setup.waystone.position.invalid=Waystone'un geçerli bir ışınlanma konumu yok
+
 info.return_scroll.no_waystones=Geri dönebileceğiniz kullanılabilir yol taşınız yok
 
 itemGroup.tcsmp:waystones=Yol taşları

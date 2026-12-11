@@ -210,6 +210,9 @@ info.waystone.invalid=«%s» не является допустимым имен
 info.waystone.preexists.global=Путевой камень "%s" уже существует.
 info.waystone.preexists.private=Частный путевой камень "%s" уже существует.
 
+info.waystone.position.invalid=Путевой камень "%s" не имеет допустимых позиций телепортации.
+info.setup.waystone.position.invalid=Waystone не имеет действительных позиций телепорта.
+
 info.return_scroll.no_waystones=У вас нет доступных путевых камней, к которым можно вернуться.
 
 itemGroup.tcsmp:waystones=Путевые камни

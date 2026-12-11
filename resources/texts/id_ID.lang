@@ -210,6 +210,9 @@ info.waystone.invalid="%s" bukan nama batu jalan yang valid
 info.waystone.preexists.global=Batu jalan "%s" sudah ada
 info.waystone.preexists.private=Waystone Pribadi "%s" sudah ada
 
+info.waystone.position.invalid=Waystone "%s" tidak memiliki posisi teleportasi yang valid
+info.setup.waystone.position.invalid=Waystone tidak memiliki posisi teleportasi yang valid
+
 info.return_scroll.no_waystones=Anda tidak memiliki batu jalan untuk kembali
 
 itemGroup.tcsmp:waystones=batu jalan

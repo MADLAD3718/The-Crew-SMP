@@ -210,6 +210,9 @@ info.waystone.invalid="%s" не є дійсним ім'ям шляху
 info.waystone.preexists.global=Waystone "%s" вже існує
 info.waystone.preexists.private=Приватний Waystone "%s" вже існує
 
+info.waystone.position.invalid=Waystone "%s" не має дійсних позицій телепортації
+info.setup.waystone.position.invalid=Waystone не має дійсних позицій телепортації
+
 info.return_scroll.no_waystones=У вас немає доступних шляхів, до яких можна повернутися
 
 itemGroup.tcsmp:waystones=Шляхові камені

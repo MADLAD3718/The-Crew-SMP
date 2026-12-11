@@ -210,6 +210,9 @@ info.waystone.invalid=Το "%s" δεν είναι έγκυρο όνομα waysto
 info.waystone.preexists.global=Το Waystone "%s" υπάρχει ήδη
 info.waystone.preexists.private=Το ιδιωτικό Waystone "%s" υπάρχει ήδη
 
+info.waystone.position.invalid=Το Waystone "%s" δεν έχει έγκυρες θέσεις τηλεμεταφοράς
+info.setup.waystone.position.invalid=Η Waystone δεν έχει έγκυρες θέσεις τηλεμεταφοράς
+
 info.return_scroll.no_waystones=Δεν έχετε διαθέσιμους δρόμους για να επιστρέψετε
 
 itemGroup.tcsmp:waystones=Οδόπετρες

@@ -210,6 +210,9 @@ info.waystone.invalid="%s" non è un nome di pietra miliare valido
 info.waystone.preexists.global=La pietra miliare "%s" esiste già
 info.waystone.preexists.private=La Waystone privata "%s" esiste già
 
+info.waystone.position.invalid=La Waystone "%s" non ha posizioni di teletrasporto valide
+info.setup.waystone.position.invalid=Waystone non ha posizioni di teletrasporto valide
+
 info.return_scroll.no_waystones=Non hai pietre miliari disponibili a cui tornare
 
 itemGroup.tcsmp:waystones=Pietre miliari

@@ -210,6 +210,9 @@ info.waystone.invalid="%s" ei ole kelvollinen reittikiven nimi
 info.waystone.preexists.global=Waystone "%s" on jo olemassa
 info.waystone.preexists.private=Yksityinen Waystone "%s" on jo olemassa
 
+info.waystone.position.invalid=Waystonella "%s" ei ole kelvollisia teleporttipaikkoja
+info.setup.waystone.position.invalid=Waystonella ei ole kelvollisia teleporttipaikkoja
+
 info.return_scroll.no_waystones=Sinulla ei ole käytettävissä olevia polkukiviä, joihin palata
 
 itemGroup.tcsmp:waystones=Reittikiviä

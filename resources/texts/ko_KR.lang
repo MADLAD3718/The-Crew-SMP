@@ -210,6 +210,9 @@ info.waystone.invalid="%s"은(는) 유효한 웨이스톤 이름이 아닙니다
 info.waystone.preexists.global=웨이스톤 "%s"이(가) 이미 존재합니다.
 info.waystone.preexists.private=개인 Waystone "%s"이(가) 이미 존재합니다.
 
+info.waystone.position.invalid=Waystone "%s"에는 유효한 순간 이동 위치가 없습니다.
+info.setup.waystone.position.invalid=Waystone에 유효한 순간 이동 위치가 없습니다.
+
 info.return_scroll.no_waystones=돌아갈 수 있는 웨이스톤이 없습니다.
 
 itemGroup.tcsmp:waystones=웨이스톤

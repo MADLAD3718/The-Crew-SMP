@@ -210,6 +210,9 @@ info.waystone.invalid=「%s」は有効なウェイストーン名ではあり�
 info.waystone.preexists.global=ウェイストーン「%s」はすでに存在します
 info.waystone.preexists.private=プライベート ウェイストーン "%s" はすでに存在します
 
+info.waystone.position.invalid=ウェイストーン "%s" には有効なテレポート位置がありません
+info.setup.waystone.position.invalid=ウェイストーンには有効なテレポート位置がありません
+
 info.return_scroll.no_waystones=戻ることができるウェイストーンがありません
 
 itemGroup.tcsmp:waystones=ウェイストーン

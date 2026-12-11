@@ -210,6 +210,9 @@ info.waystone.invalid="%s" no es un nombre de piedra de paso válido
 info.waystone.preexists.global=La piedra de paso "%s" ya existe
 info.waystone.preexists.private=Waystone privado "%s" ya existe
 
+info.waystone.position.invalid=Waystone "%s" no tiene posiciones de teletransporte válidas
+info.setup.waystone.position.invalid=Waystone no tiene posiciones válidas de teletransporte
+
 info.return_scroll.no_waystones=No tienes piedras de ruta disponibles a las que regresar
 
 itemGroup.tcsmp:waystones=Piedras de camino

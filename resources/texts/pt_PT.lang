@@ -210,6 +210,9 @@ info.waystone.invalid="%s" não é um nome de waystone válido
 info.waystone.preexists.global=A pedra de referência "%s" já existe
 info.waystone.preexists.private=A Waystone Privada "%s" já existe
 
+info.waystone.position.invalid=Waystone "%s" não tem posições de teletransporte válidas
+info.setup.waystone.position.invalid=Waystone não tem posições de teletransporte válidas
+
 info.return_scroll.no_waystones=Você não tem pedras de passagem disponíveis para retornar
 
 itemGroup.tcsmp:waystones=Marcos

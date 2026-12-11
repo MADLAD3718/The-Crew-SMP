@@ -210,6 +210,9 @@ info.waystone.invalid="%s" není platný název navigačního kamene
 info.waystone.preexists.global=Waystone "%s" již existuje
 info.waystone.preexists.private=Private Waystone "%s" již existuje
 
+info.waystone.position.invalid=Waystone "%s" nemá žádné platné teleportační pozice
+info.setup.waystone.position.invalid=Waystone nemá žádné platné teleportační pozice
+
 info.return_scroll.no_waystones=Nemáte žádné dostupné průjezdní kameny, ke kterým se můžete vrátit
 
 itemGroup.tcsmp:waystones=Cestovní kameny

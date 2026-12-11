@@ -210,6 +210,9 @@ info.waystone.invalid=“%s”不是有效的路石名称
 info.waystone.preexists.global=路石“%s”已存在
 info.waystone.preexists.private=私人路石“%s”已存在
 
+info.waystone.position.invalid=Waystone“%s”没有有效的传送位置
+info.setup.waystone.position.invalid=Waystone 没有有效的传送位置
+
 info.return_scroll.no_waystones=您没有可用的路标可供返回
 
 itemGroup.tcsmp:waystones=路石

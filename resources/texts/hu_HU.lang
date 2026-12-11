@@ -141,7 +141,7 @@ action.setup.faction_invite.no_factions=Nem vagy tagja egyetlen frakciónak sem!
 action.setup.faction_invite.message=Meghívó üzenet
 action.setup.faction_invite.message_placeholder=Gyere, csatlakozz %s-hoz!
 action.setup.faction_invite.submit=Erősítse meg
-action.setup.faction_invite.cancel=Mégse
+action.setup.faction_invite.cancel=Mégsem
 
 action.join.faction.fail=Máris egy frakcióban vagy!
 action.join.faction.invalid=%s már nem létezik!
@@ -209,6 +209,9 @@ form.interact.waystone.global=Globális
 info.waystone.invalid=A „%s” nem érvényes útkőnév
 info.waystone.preexists.global=A Waystone "%s" már létezik
 info.waystone.preexists.private=A privát Waystone "%s" már létezik
+
+info.waystone.position.invalid=A Waystone "%s" nem rendelkezik érvényes teleport pozíciókkal
+info.setup.waystone.position.invalid=A Waystone-nak nincs érvényes teleport pozíciója
 
 info.return_scroll.no_waystones=Nincsenek elérhető útkövek, amelyekhez visszatérhetne
 

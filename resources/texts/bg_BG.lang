@@ -210,6 +210,9 @@ info.waystone.invalid=„%s“ не е валидно име на пътен к�
 info.waystone.preexists.global=Waystone "%s" вече съществува
 info.waystone.preexists.private=Частен Waystone "%s" вече съществува
 
+info.waystone.position.invalid=Waystone "%s" няма валидни позиции за телепортиране
+info.setup.waystone.position.invalid=Waystone няма валидни позиции за телепортиране
+
 info.return_scroll.no_waystones=Нямате налични пътни камъни, към които да се върнете
 
 itemGroup.tcsmp:waystones=Пътни камъни

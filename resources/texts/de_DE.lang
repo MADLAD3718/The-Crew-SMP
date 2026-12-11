@@ -210,6 +210,9 @@ info.waystone.invalid=„%s“ ist kein gültiger Waystone-Name
 info.waystone.preexists.global=Waystone „%s“ existiert bereits
 info.waystone.preexists.private=Der private Wegstein „%s“ existiert bereits
 
+info.waystone.position.invalid=Wegstein „%s“ hat keine gültigen Teleportpositionen
+info.setup.waystone.position.invalid=Waystone hat keine gültigen Teleportpositionen
+
 info.return_scroll.no_waystones=Ihnen stehen keine Wegsteine zur Verfügung, zu denen Sie zurückkehren können
 
 itemGroup.tcsmp:waystones=Wegsteine

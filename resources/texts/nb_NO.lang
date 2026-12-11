@@ -210,6 +210,9 @@ info.waystone.invalid="%s" er ikke et gyldig waystone-navn
 info.waystone.preexists.global=Waystone "%s" eksisterer allerede
 info.waystone.preexists.private=Private Waystone "%s" eksisterer allerede
 
+info.waystone.position.invalid=Waystone "%s" har ingen gyldige teleporteringsposisjoner
+info.setup.waystone.position.invalid=Waystone har ingen gyldige teleporteringsposisjoner
+
 info.return_scroll.no_waystones=Du har ingen tilgjengelige veisteiner å gå tilbake til
 
 itemGroup.tcsmp:waystones=Veisteiner

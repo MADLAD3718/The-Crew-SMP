@@ -210,6 +210,9 @@ info.waystone.invalid=„%s” nie jest prawidłową nazwą kamienia orientacyjn
 info.waystone.preexists.global=Kamień Waystone „%s” już istnieje
 info.waystone.preexists.private=Prywatny kamień nawigacyjny „%s” już istnieje
 
+info.waystone.position.invalid=Kamień Waystone „%s” nie ma prawidłowych pozycji teleportacji
+info.setup.waystone.position.invalid=Waystone nie ma prawidłowych pozycji teleportacyjnych
+
 info.return_scroll.no_waystones=Nie masz dostępnych kamieni milowych, do których możesz wrócić
 
 itemGroup.tcsmp:waystones=Kamienie drogi

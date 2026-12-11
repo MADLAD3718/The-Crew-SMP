@@ -210,6 +210,9 @@ info.waystone.invalid="%s" is not a valid waystone name
 info.waystone.preexists.global=Waystone "%s" already exists
 info.waystone.preexists.private=Private Waystone "%s" already exists
 
+info.waystone.position.invalid=Waystone "%s" has no valid teleport positions
+info.setup.waystone.position.invalid=Waystone has no valid teleport positions
+
 info.return_scroll.no_waystones=You have no available waystones to return to
 
 itemGroup.tcsmp:waystones=Waystones
