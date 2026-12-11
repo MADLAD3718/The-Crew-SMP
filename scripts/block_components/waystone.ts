@@ -58,16 +58,16 @@ const waystoneComponent: BlockCustomComponent = {
 export default waystoneComponent;
 
 function setupWaystone(base: Block, top: Block, player: Player): void {
-    const name_input = new ObservableString("", { clientWritable: true });
-    const is_private = new ObservableBoolean(false, { clientWritable: true });
+    const nameInput = new ObservableString("", { clientWritable: true });
+    const isPrivate = new ObservableBoolean(false, { clientWritable: true });
     const form = new CustomForm(player, { translate: "form.setup.waystone.title" })
-        .textField({ translate: "form.setup.waystone.name" }, name_input)
-        .toggle({ translate: "form.setup.waystone.private" }, is_private)
+        .textField({ translate: "form.setup.waystone.name" }, nameInput)
+        .toggle({ translate: "form.setup.waystone.private" }, isPrivate)
         .divider().button({ translate: "form.setup.waystone.submit" }, () => {
             form.close();
 
-            const name = name_input.getData();
-            const owner = is_private.getData() ? player.id : "";
+            const name = nameInput.getData();
+            const owner = isPrivate.getData() ? player.id : "";
 
             const waystone: WaystoneRegister = {
                 name,
@@ -84,6 +84,11 @@ function setupWaystone(base: Block, top: Block, player: Player): void {
                 return player.onScreenDisplay.setActionBar({
                     translate: waystone.owner ? "info.waystone.preexists.private" : "info.waystone.preexists.global",
                     with: [waystone.name]
+                });
+
+            if (!findValidTeleportPosition(base.dimension, base.location))
+                return player.onScreenDisplay.setActionBar({
+                    translate: "info.setup.waystone.position.invalid"
                 });
 
             player.dimension.playSound("use.waystone", base.center());
