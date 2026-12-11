@@ -1,5 +1,5 @@
 import { Vec3 } from "@madlad3718/mcveclib";
-import { Block, BlockCustomComponent, Player } from "@minecraft/server";
+import { Block, BlockCustomComponent, Dimension, Direction, Player, Vector3, world } from "@minecraft/server";
 import { CustomForm, ObservableBoolean, ObservableString } from "@minecraft/server-ui";
 
 import { BlockEntityRegistry } from "../systems/block_entities";
@@ -38,7 +38,7 @@ const waystoneComponent: BlockCustomComponent = {
         if (player.isSneaking && waystone?.placer === player.id)
             return editWaystone(waystone, player);
 
-        return useWaystone(base, player!);
+        return useWaystone(base, player);
     },
 
     // Break is just triggered once for the multi-block part the player broke
@@ -104,7 +104,12 @@ function useWaystone(base: Block, player: Player): void {
         if (Vec3.equal(waystone.location, base.location)) continue;
         form.button(waystone.name, () => {
             form.close();
-            teleportToWaystone(player, waystone);
+            tryTeleportToWaystone(player, waystone).then(teleported => {
+                if (!teleported) player.onScreenDisplay.setActionBar({
+                    translate: "info.waystone.position.invalid",
+                    with: [waystone.name]
+                });
+            });
         }, {
             tooltip: {
                 translate: waystone.owner ? "form.interact.waystone.private" : "form.interact.waystone.global",
@@ -152,7 +157,26 @@ function editWaystone(waystone: WaystoneRegister, player: Player): void {
     form.show();
 }
 
-function teleportToWaystone(player: Player, waystone: WaystoneRegister): void {
+/**
+ * Attempts to teleport a `player` to a `waystone`, finding a valid open spot 
+ * and sending them there. If no valid spot is found the teleport will not occur.
+ * @param player The player to teleport.
+ * @param waystone The waystone to teleport `player` to.
+ * @returns `true` if the player was successfully teleported, `false` otherwise.
+ */
+async function tryTeleportToWaystone(player: Player, waystone: WaystoneRegister): Promise<boolean> {
+    const { dimension } = player, center = waystone.location;
+    await world.tickingAreaManager.createTickingArea(waystone.name, {
+        dimension, from: Vec3.add(center, Vec3.from(-1, 0, -1)),
+        to: Vec3.add(center, Vec3.from(1, 0, 1))
+    });
+
+    const location = findValidTeleportPosition(dimension, center);
+    if (!location) {
+        world.tickingAreaManager.removeTickingArea(waystone.name);
+        return false;
+    }
+
     player.playSound("waystone.teleport");
     player.camera.fade({
         fadeColor: { red: 0.914, green: 0.882, blue: 0.851 },
@@ -162,5 +186,38 @@ function teleportToWaystone(player: Player, waystone: WaystoneRegister): void {
             fadeOutTime: 0.8
         }
     });
-    player.teleport(waystone.location);
+    player.teleport(location);
+
+    world.tickingAreaManager.removeTickingArea(waystone.name);
+    return true;
+}
+
+/**
+ * Locates a valid position to teleport to surrounding a center point.
+ * 
+ * @throws This function will throw errors if the chunks surrounding
+ * `location` are not loaded.
+ * @param dimension The dimension the target location is in.
+ * @param location The location of the teleportation target.
+ * @returns A valid position to teleport to if it exists, else `undefined`.
+ */
+function findValidTeleportPosition(dimension: Dimension, location: Vector3): Vector3 | undefined {
+    for (let dx = -1; dx <= 1; ++dx)
+        for (let dz = -1; dz <= 1; ++dz) {
+            if (dx === 0 && dz === 0) continue;
+
+            const candidate = Vec3.add(location, Vec3.from(dx + 0.5, 1, dz + 0.5));
+
+            const rayCast = dimension.getBlockFromRay(candidate, Vec3.Down, {
+                maxDistance: 2,
+                includeLiquidBlocks: false,
+                includePassableBlocks: false
+            });
+
+            if (rayCast && rayCast.face === Direction.Up &&
+                candidate.y - rayCast.block.location.y === 2)
+                return Vec3.above(rayCast.block.bottomCenter());
+        }
+
+    return undefined;
 }
