@@ -1,5 +1,5 @@
 import { Vec3 } from "@madlad3718/mcveclib";
-import { EntityDamageCause, EntityProjectileComponent, GameMode, ItemCustomComponent, ItemLockMode, ItemStack, Player, system, TicksPerSecond, world } from "@minecraft/server";
+import { EntityDamageCause, GameMode, ItemCustomComponent, ItemLockMode, ItemStack, Player, system, TicksPerSecond, world } from "@minecraft/server";
 import Definition from "../../behaviours/items/grappling_hook/grappling_hook.item.json";
 import { clamp } from "../util";
 
@@ -23,43 +23,41 @@ world.afterEvents.itemReleaseUse.subscribe(event => {
 
     source.entityRidingOn?.ejectRider(source);
 
-    const slot = inventory.container?.getSlot(source.selectedSlotIndex);
+    const slot = inventory.container.getSlot(source.selectedSlotIndex);
 
     const empty_hook = itemStack.clone("tcsmp:empty_grappling_hook");
     empty_hook.lockMode = ItemLockMode.slot;
-    slot?.setItem(empty_hook);
+    slot.setItem(empty_hook);
 
     const view = source.getViewDirection(), head = source.getHeadLocation();
     const stake = dimension.spawnEntity("tcsmp:grappling_hook_stake", head);
-    const seat = dimension.spawnEntity("tcsmp:grappling_hook_seat", location);
-    const seat2 = dimension.spawnEntity("tcsmp:grappling_hook_seat", location);
+    const seatEntity = dimension.spawnEntity("tcsmp:grappling_hook_seat", location);
+    const playerSeat = dimension.spawnEntity("tcsmp:grappling_hook_seat", location);
 
-    seat.addRider(seat2);
-    seat.leashTo(stake);
-    stake.setDynamicProperty("seat", seat.id);
+    seatEntity.addRider(playerSeat);
+    seatEntity.leashTo(stake);
+    stake.setDynamicProperty("seat", seatEntity.id);
 
-    const projectile = stake.projectile as EntityProjectileComponent;
+    const projectile = stake.projectile!;
     projectile.owner = source;
     projectile.shoot(Vec3.mul(view, 2));
     source.dimension.playSound("grappling_hook.shoot", head);
 
     const interval = system.runInterval(() => {
-        if (Vec3.distance(stake.location, source.getHeadLocation()) <= 48) {
-            seat.teleport(source.location);
-            return;
-        }
-        seat.remove();
-        stake.remove();
-        seat2.remove();
+        if (Vec3.distance(stake.location, source.getHeadLocation()) <= 48)
+            return seatEntity.teleport(source.location);
 
-        const hook = slot?.getItem()?.clone("tcsmp:grappling_hook");
-        slot?.setItem(hook);
+        for (const entity of [seatEntity, playerSeat, stake])
+            if (entity.isValid) entity.remove();
+
+        const hook = slot.getItem()!.clone("tcsmp:grappling_hook");
+        slot.setItem(hook);
         slot.lockMode = ItemLockMode.none;
         source.dimension.playSound("leashknot.untied", source.getHeadLocation());
 
         system.clearRun(interval);
     });
-    stake.setDynamicProperty("interval", interval);
+    stake.setDynamicProperty("rangeInterval", interval);
 });
 
 world.beforeEvents.entityHurt.subscribe(event => {
@@ -71,29 +69,34 @@ world.beforeEvents.entityHurt.subscribe(event => {
 }, { allowedDamageCauses: [EntityDamageCause.projectile] });
 
 world.afterEvents.projectileHitBlock.subscribe(event => {
-    const { projectile: stake, source: player } = event;
+    const { projectile: stake, source: player, dimension } = event;
     if (!stake.isValid || !player?.isValid || !(player instanceof Player) ||
         !stake.matches({ type: "tcsmp:grappling_hook_stake" })) return;
 
-    system.clearRun(stake.getDynamicProperty("interval") as number);
+    // Only run the retraction trigger on first block hit.
+    const rangeInterval = stake.getDynamicProperty("rangeInterval") as number | undefined;
+    if (!rangeInterval) return;
 
-    const seat = world.getEntity(stake.getDynamicProperty("seat") as string);
-    seat?.teleport(Vec3.above(seat.location, 0.1));
+    system.clearRun(rangeInterval);
+    stake.setDynamicProperty("rangeInterval");
 
-    const playerSeat = seat?.getRiders()[0];
-    playerSeat?.addRider(player);
+    const seatEntity = world.getEntity(stake.getDynamicProperty("seat") as string)!;
+    seatEntity.teleport(Vec3.above(seatEntity.location, 0.1));
+
+    const playerSeat = seatEntity.getRiders()[0];
+    playerSeat.addRider(player);
 
     const head = player.getHeadLocation();
-    player.dimension.playSound("leashknot.place", head);
-    seat?.triggerEvent("tcsmp:retract");
+    dimension.playSound("leashknot.place", head);
+    seatEntity.triggerEvent("tcsmp:retract");
 
     const dist = Vec3.distance(stake.location, head);
     const sound = GRAPPLE_SOUNDS[clamp(Math.floor(3 * dist / 48), 0, 2)];
     player.playSound(sound);
 
     const interval = system.runInterval(() => {
-        if (playerSeat?.isValid && (playerSeat?.getRiders().length ?? 0) > 0) return;
-        for (const entity of [playerSeat, seat, stake])
+        if (playerSeat?.isValid && playerSeat.getRiders().length > 0) return;
+        for (const entity of [playerSeat, seatEntity, stake])
             if (entity?.isValid) entity.remove();
 
         if (!player.isValid) return system.clearRun(interval);
@@ -104,16 +107,12 @@ world.afterEvents.projectileHitBlock.subscribe(event => {
 
         const hook = slot.getItem()!.clone("tcsmp:grappling_hook");
         hook.lockMode = ItemLockMode.none;
-        slot.setItem(hook);
         slot.setItem(player.getGameMode() === GameMode.Creative ? hook : hook.damage());
 
-        if (!slot?.hasItem())
-            player.dimension.playSound(
-                "random.break",
-                player.getHeadLocation(),
-                { pitch: 0.9 }
-            );
-        else player.dimension.playSound("leashknot.untied", player.getHeadLocation());
+        if (!slot.hasItem()) dimension.playSound(
+            "random.break", player.getHeadLocation(), { pitch: 0.9 }
+        );
+        else dimension.playSound("leashknot.untied", player.getHeadLocation());
 
         system.clearRun(interval);
     });
