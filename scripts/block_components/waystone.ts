@@ -1,5 +1,5 @@
 import { Vec3 } from "@madlad3718/mcveclib";
-import { Block, BlockCustomComponent, Dimension, Direction, Player, Vector3, world } from "@minecraft/server";
+import { Block, BlockCustomComponent, ButtonState, Dimension, Direction, InputButton, Player, Vector3, world } from "@minecraft/server";
 import { CustomForm, ObservableBoolean, ObservableString } from "@minecraft/server-ui";
 
 import { BlockEntityRegistry } from "../systems/block_entities";
@@ -88,7 +88,7 @@ function setupWaystone(base: Block, top: Block, player: Player): void {
                 });
 
             if (!findValidTeleportPosition(base.dimension, base.location))
-                return player.onScreenDisplay.setActionBar({
+                player.onScreenDisplay.setActionBar({
                     translate: "info.setup.waystone.position.invalid"
                 });
 
@@ -155,6 +155,11 @@ function editWaystone(waystone: WaystoneRegister, player: Player): void {
                     with: [waystone.name]
                 });
 
+            if (!findValidTeleportPosition(player.dimension, waystone.location))
+                player.onScreenDisplay.setActionBar({
+                    translate: "info.setup.waystone.position.invalid"
+                });
+
             player.dimension.playSound("use.waystone", Vec3.add(waystone.location, Vec3.from(0.5)));
 
             WaystoneRegistry.remove(waystone);
@@ -208,22 +213,26 @@ async function tryTeleportToWaystone(player: Player, waystone: WaystoneRegister)
  * @returns A valid position to teleport to if it exists, else `undefined`.
  */
 function findValidTeleportPosition(dimension: Dimension, location: Vector3): Vector3 | undefined {
-    for (let dx = -1; dx <= 1; ++dx)
+    for (let dx = -1; dx <= 1; ++dx) {
         for (let dz = -1; dz <= 1; ++dz) {
             if (dx === 0 && dz === 0) continue;
 
-            const candidate = Vec3.add(location, Vec3.from(dx + 0.5, 1, dz + 0.5));
+            const origin = Vec3.add(location, Vec3.from(dx + 0.5, 1.96875, dz + 0.5));
 
-            const rayCast = dimension.getBlockFromRay(candidate, Vec3.Down, {
+            const rayCast = dimension.getBlockFromRay(origin, Vec3.Down, {
                 maxDistance: 2,
                 includeLiquidBlocks: false,
                 includePassableBlocks: false
             });
+            if (!rayCast || rayCast.face !== Direction.Up) continue;
 
-            if (rayCast && rayCast.face === Direction.Up &&
-                candidate.y - rayCast.block.location.y === 2)
-                return Vec3.above(rayCast.block.bottomCenter());
+            const hitPoint = Vec3.add(Vec3.One, Vec3.neg(rayCast.faceLocation), rayCast.block.location);
+            const rayLength = origin.y - hitPoint.y;
+
+            if (rayLength <= 2.0 && location.y >= rayCast.block.location.y)
+                return hitPoint;
         }
+    }
 
     return undefined;
 }
