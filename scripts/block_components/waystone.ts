@@ -1,5 +1,5 @@
 import { Vec3 } from "@madlad3718/mcveclib";
-import { Block, BlockCustomComponent, ButtonState, Dimension, Direction, InputButton, Player, Vector3, world } from "@minecraft/server";
+import { Block, BlockCustomComponent, ButtonState, Dimension, Direction, InputButton, Player, system, Vector3, world } from "@minecraft/server";
 import { CustomForm, ObservableBoolean, ObservableString } from "@minecraft/server-ui";
 
 import { BlockEntityRegistry } from "../systems/block_entities";
@@ -34,12 +34,12 @@ const waystoneComponent: BlockCustomComponent = {
         if (!states["tcsmp:active"])
             return setupWaystone(base, top, player);
 
-        const waystone = WaystoneRegistry.find(base);
+        const waystone = WaystoneRegistry.find(base)!;
         const sneakButtonState = player.inputInfo.getButtonState(InputButton.Sneak);
-        if (sneakButtonState === ButtonState.Pressed && waystone?.placer === player.id)
+        if (sneakButtonState === ButtonState.Pressed && waystone.placer === player.id)
             return editWaystone(waystone, player);
 
-        return useWaystone(base, player);
+        return useWaystone(waystone, player);
     },
 
     // Break is just triggered once for the multi-block part the player broke
@@ -102,24 +102,24 @@ function setupWaystone(base: Block, top: Block, player: Player): void {
     form.show();
 }
 
-function useWaystone(base: Block, player: Player): void {
+function useWaystone(originWaystone: WaystoneRegister, player: Player): void {
     const form = new CustomForm(player, { translate: "form.interact.waystone.title" });
 
     const registry = WaystoneRegistry.get(player);
-    for (const waystone of registry) {
-        if (Vec3.equal(waystone.location, base.location)) continue;
-        form.button(waystone.name, () => {
+    for (const targetWaystone of registry) {
+        if (Vec3.equal(targetWaystone.location, originWaystone.location)) continue;
+        form.button(targetWaystone.name, () => {
             form.close();
-            tryTeleportToWaystone(player, waystone).then(teleported => {
+            tryTeleportToWaystone(player, originWaystone, targetWaystone).then(teleported => {
                 if (!teleported) player.onScreenDisplay.setActionBar({
                     translate: "info.waystone.position.invalid",
-                    with: [waystone.name]
+                    with: [targetWaystone.name]
                 });
             });
         }, {
             tooltip: {
-                translate: waystone.owner ? "form.interact.waystone.private" : "form.interact.waystone.global",
-                with: [NameRegistry.getName(waystone.owner) ?? ""]
+                translate: targetWaystone.owner ? "form.interact.waystone.private" : "form.interact.waystone.global",
+                with: [NameRegistry.getName(targetWaystone.owner) ?? ""]
             }
         });
     }
@@ -168,24 +168,36 @@ function editWaystone(waystone: WaystoneRegister, player: Player): void {
     form.show();
 }
 
+const WAYSTONE_TICK_RANGE = Vec3.from(8, 0, 8);
+
 /**
  * Attempts to teleport a `player` to a `waystone`, finding a valid open spot 
  * and sending them there. If no valid spot is found the teleport will not occur.
  * @param player The player to teleport.
- * @param waystone The waystone to teleport `player` to.
+ * @param targetWaystone The waystone to teleport `player` to.
  * @returns `true` if the player was successfully teleported, `false` otherwise.
  */
-async function tryTeleportToWaystone(player: Player, waystone: WaystoneRegister): Promise<boolean> {
-    const { dimension } = player, center = waystone.location;
-    await world.tickingAreaManager.createTickingArea(waystone.name, {
-        dimension, from: Vec3.add(center, Vec3.from(-1, 0, -1)),
-        to: Vec3.add(center, Vec3.from(1, 0, 1))
-    });
+async function tryTeleportToWaystone(player: Player, originWaystone: WaystoneRegister, targetWaystone: WaystoneRegister): Promise<boolean> {
+    const { dimension } = player, center = targetWaystone.location;
+    if (!world.tickingAreaManager.hasTickingArea(targetWaystone.name)) {
+        await world.tickingAreaManager.createTickingArea(targetWaystone.name, {
+            dimension, from: Vec3.sub(center, WAYSTONE_TICK_RANGE),
+            to: Vec3.add(center, WAYSTONE_TICK_RANGE)
+        });
+    }
 
     const location = findValidTeleportPosition(dimension, center);
     if (!location) {
-        world.tickingAreaManager.removeTickingArea(waystone.name);
+        world.tickingAreaManager.removeTickingArea(targetWaystone.name);
         return false;
+    }
+
+    // Create a ticking area around the player to have their pets teleport too.
+    if (!world.tickingAreaManager.hasTickingArea(originWaystone.name)) {
+        await world.tickingAreaManager.createTickingArea(originWaystone.name, {
+            dimension, from: Vec3.sub(player.location, WAYSTONE_TICK_RANGE),
+            to: Vec3.add(player.location, WAYSTONE_TICK_RANGE)
+        });
     }
 
     player.playSound("waystone.teleport");
@@ -199,7 +211,10 @@ async function tryTeleportToWaystone(player: Player, waystone: WaystoneRegister)
     });
     player.teleport(location);
 
-    world.tickingAreaManager.removeTickingArea(waystone.name);
+    system.runTimeout(() => {
+        world.tickingAreaManager.removeTickingArea(originWaystone.name);
+        world.tickingAreaManager.removeTickingArea(targetWaystone.name);
+    }, 5);
     return true;
 }
 
