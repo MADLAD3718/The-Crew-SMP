@@ -35,7 +35,8 @@ const waystoneComponent: BlockCustomComponent = {
             return setupWaystone(base, top, player);
 
         const waystone = WaystoneRegistry.find(base);
-        if (player.isSneaking && waystone?.placer === player.id)
+        const sneakButtonState = player.inputInfo.getButtonState(InputButton.Sneak);
+        if (sneakButtonState === ButtonState.Pressed && waystone?.placer === player.id)
             return editWaystone(waystone, player);
 
         return useWaystone(base, player);
