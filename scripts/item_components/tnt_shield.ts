@@ -4,12 +4,15 @@ import { Entity, EntityDamageCause, EquipmentSlot, GameMode, Player, Vector3, wo
 world.beforeEvents.entityHurt.subscribe(event => {
     const { damageSource, hurtEntity } = event;
     if (!hurtEntity.isValid ||
+        (damageSource.cause !== EntityDamageCause.entityAttack &&
+            damageSource.cause !== EntityDamageCause.projectile) ||
         (!damageSource.damagingEntity?.isValid &&
             !damageSource.damagingProjectile?.isValid)) return;
 
     const view = hurtEntity.getViewDirection();
     const hview = Vec3.normalize(Vec3.from(view.x, 0, view.z));
-    const direction = damageSource.cause == EntityDamageCause.entityAttack ?
+
+    const direction = damageSource.cause === EntityDamageCause.entityAttack ?
         Vec3.normalize(Vec3.sub(hurtEntity.location, damageSource.damagingEntity!.location)) :
         Vec3.normalize(damageSource.damagingProjectile!.getVelocity());
 
