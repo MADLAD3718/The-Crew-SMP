@@ -44,7 +44,8 @@ world.afterEvents.itemReleaseUse.subscribe(event => {
     source.dimension.playSound("grappling_hook.shoot", head);
 
     const interval = system.runInterval(() => {
-        if (Vec3.distance(stake.location, source.getHeadLocation()) <= 48)
+        if (stake.dimension.isChunkLoaded(stake.location) &&
+            Vec3.distance(stake.location, source.getHeadLocation()) <= 48)
             return seatEntity.teleport(source.location);
 
         for (const entity of [seatEntity, playerSeat, stake])
