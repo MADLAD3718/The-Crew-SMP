@@ -34,14 +34,14 @@
         }
       },
       "minecraft:particle_appearance_tinting": {
-        "color": [ 0.2, 0.3, 1.0, 1.0 ]
+        "color": [ 0.51171875, 0.03125, 0.890625, 1.0 ]
       },
       "minecraft:particle_initial_speed": 0,
       "minecraft:particle_lifetime_expression": {
         "max_lifetime": "variable.stuck_time + math.random(3.2, 16.0)"
       },
       "minecraft:particle_motion_collision": {
-        "collision_radius": 0.01,
+        "collision_radius": 0.005,
         "expire_on_contact": true,
         "events": {
           "event": "hit_ground"
