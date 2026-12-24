@@ -1,5 +1,5 @@
 import { Vec3 } from "@madlad3718/mcveclib";
-import { EntityDamageCause, GameMode, ItemCustomComponent, ItemLockMode, ItemStack, Player, system, TicksPerSecond, world } from "@minecraft/server";
+import { EntityDamageCause, GameMode, ItemCustomComponent, ItemLockMode, Player, system, TicksPerSecond, world } from "@minecraft/server";
 import Definition from "../../behaviours/items/grappling_hook/grappling_hook.item.json";
 import { clamp } from "../util";
 
@@ -120,29 +120,30 @@ world.afterEvents.projectileHitBlock.subscribe(event => {
 
 world.afterEvents.playerSpawn.subscribe(event => {
     const { player, initialSpawn } = event;
-    if (!player.isValid || !initialSpawn) return;
+    if (!initialSpawn) return;
 
-    system.runTimeout(() => {
-        if (!player.entityRidingOn?.matches({ type: "tcsmp:grappling_hook_seat" })) return;
+    const interval = system.runInterval(() => {
+        if (!player.isValid) return;
+        system.clearRun(interval);
+
+        const inventory = player.inventory.container;
+        const slot = inventory.firstMatch(item => item.typeId === "tcsmp:empty_grappling_hook");
+        if (!slot) return;
+
         const playerSeat = player.entityRidingOn;
-        const seat = playerSeat.entityRidingOn;
+        const seat = playerSeat?.entityRidingOn;
         const stake = seat?.leashHolder;
 
-        playerSeat.ejectRider(player);
+        playerSeat?.ejectRider(player);
 
         for (const entity of [playerSeat, seat, stake])
             if (entity?.isValid) entity.remove();
 
-        const slot = player.inventory.container?.firstMatch(item => item.typeId === "tcsmp:empty_grappling_hook");
-
-        let hook = slot?.getItem()?.clone("tcsmp:grappling_hook") as ItemStack;
+        const hook = slot.getItem()!.clone("tcsmp:grappling_hook");
         hook.lockMode = ItemLockMode.none;
-        slot?.setItem(player.getGameMode() === GameMode.Creative ? hook : hook.damage());
 
-        if (!slot?.hasItem())
-            player.dimension.playSound("random.break", player.getHeadLocation());
-        else player.dimension.playSound("leashknot.untied", player.getHeadLocation());
-    }, 5);
+        slot.setItem(hook);
+    });
 });
 
 const grapplingHookComponent: ItemCustomComponent = {
