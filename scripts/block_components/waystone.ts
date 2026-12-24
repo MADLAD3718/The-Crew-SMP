@@ -212,9 +212,12 @@ async function tryTeleportToWaystone(player: Player, originWaystone: WaystoneReg
     player.teleport(location);
 
     system.runTimeout(() => {
-        world.tickingAreaManager.removeTickingArea(originWaystone.name);
-        world.tickingAreaManager.removeTickingArea(targetWaystone.name);
-    }, 5);
+        if (world.tickingAreaManager.hasTickingArea(originWaystone.name))
+            world.tickingAreaManager.removeTickingArea(originWaystone.name);
+
+        if (world.tickingAreaManager.hasTickingArea(targetWaystone.name))
+            world.tickingAreaManager.removeTickingArea(targetWaystone.name);
+    }, 20);
     return true;
 }
 
