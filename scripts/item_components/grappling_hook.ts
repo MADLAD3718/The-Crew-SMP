@@ -87,6 +87,12 @@ world.afterEvents.projectileHitBlock.subscribe(event => {
     const playerSeat = seatEntity.getRiders()[0];
     playerSeat.addRider(player);
 
+    if (event.getBlockHit().block.typeId === "minecraft:end_gateway") {
+        stake.teleport(player.location);
+        dimension.playSound("leashknot.untied", player.getHeadLocation());
+        return restoreGrapplingHook(player);
+    }
+
     const head = player.getHeadLocation();
     dimension.playSound("leashknot.place", head);
     seatEntity.triggerEvent("tcsmp:retract");
@@ -127,25 +133,33 @@ world.afterEvents.playerSpawn.subscribe(event => {
         if (!player.isValid) return;
         system.clearRun(interval);
 
-        const inventory = player.inventory.container;
-        const slot = inventory.firstMatch(item => item.typeId === "tcsmp:empty_grappling_hook");
-        if (!slot) return;
-
-        const playerSeat = player.entityRidingOn;
-        const seat = playerSeat?.entityRidingOn;
-        const stake = seat?.leashHolder;
-
-        playerSeat?.ejectRider(player);
-
-        for (const entity of [playerSeat, seat, stake])
-            if (entity?.isValid) entity.remove();
-
-        const hook = slot.getItem()!.clone("tcsmp:grappling_hook");
-        hook.lockMode = ItemLockMode.none;
-
-        slot.setItem(hook);
+        restoreGrapplingHook(player);
     });
 });
+
+/**
+ * Finds and restores an empty Grappling Hook in a player's inventory.
+ * @param player The player to restore a Grappling Hook for.
+ */
+function restoreGrapplingHook(player: Player): void {
+    const inventory = player.inventory.container;
+    const slot = inventory.firstMatch(item => item.typeId === "tcsmp:empty_grappling_hook");
+    if (!slot) return;
+
+    const playerSeat = player.entityRidingOn;
+    const seat = playerSeat?.entityRidingOn;
+    const stake = seat?.leashHolder;
+
+    playerSeat?.ejectRider(player);
+
+    for (const entity of [playerSeat, seat, stake])
+        if (entity?.isValid) entity.remove();
+
+    const hook = slot.getItem()!.clone("tcsmp:grappling_hook");
+    hook.lockMode = ItemLockMode.none;
+
+    slot.setItem(hook);
+}
 
 const grapplingHookComponent: ItemCustomComponent = {
     onUse({ source }) {

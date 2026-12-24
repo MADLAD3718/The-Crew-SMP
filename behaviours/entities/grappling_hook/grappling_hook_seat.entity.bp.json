@@ -31,7 +31,7 @@
           "presets": [{
             "soft_distance": 0,
             "hard_distance": 1,
-            "max_distance": 64
+            "max_distance": 65535
           }]
         }
       }
@@ -72,7 +72,7 @@
         "presets": [{
           "hard_distance": 128,
           "soft_distance": 128,
-          "max_distance": 256
+          "max_distance": 65535
         }]
       },
       "minecraft:rideable": {
